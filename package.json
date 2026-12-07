@@ -1,6 +1,6 @@
 {
   "name": "kifa-tdvnh",
-  "version": "0.5.0-rc.1",
+  "version": "0.6.0-rc.1",
   "private": true,
   "type": "module",
   "description": "Thuật toán KiFa cho tín hiệu tam phân, SDK nén KTF1 và bộ gõ tiếng Việt theo ngữ cảnh",
@@ -27,6 +27,10 @@
     "./general": {
       "types": "./src/general.d.ts",
       "import": "./src/general.js"
+    },
+    "./reconstruction": {
+      "types": "./src/reconstruction.d.ts",
+      "import": "./src/reconstruction.js"
     }
   },
   "bin": {
@@ -48,7 +52,8 @@
     "bench:signal": "node examples/signal-suite.js",
     "test:conformance": "node scripts/conformance.mjs",
     "test:fuzz": "node scripts/fuzz-codec.mjs",
-    "gate:stable": "node scripts/stable-gate.mjs"
+    "gate:stable": "node scripts/stable-gate.mjs",
+    "bench:reconstruction": "node examples/reconstruction-bench.mjs"
   },
   "engines": {
     "node": ">=20"
