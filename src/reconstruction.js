@@ -77,6 +77,7 @@ export async function reconstructDecode(frame,{shared,adapter}={}){
  if(mode===0)out=p.slice();else if(mode===1){const raw=bytes(shared);if(raw.length>8+4096*256)throw Error("dictionary byte budget");const snapshot=raw.slice();const d=dictionary(snapshot);if(!eq(await digest(snapshot),side))throw Error("dictionary digest mismatch");out=expand(p,d,n);}
  else if(mode===2){if(!p.length||p.length>64||p.length>=n)throw Error("period bounds");out=Uint8Array.from({length:n},(_,i)=>p[i%p.length]);}
  else if(mode===3||mode===4){const s=b27decode(p);if(mode===4){if(!eq(adapterId(adapter),side))throw Error("converter digest mismatch");out=te.encode(adapter.decode(s));}else out=te.encode(s);}
- else if(mode===5){if(!eq(adapterId(adapter),side))throw Error("converter digest mismatch");out=residualDecode(p,adapter,n);}\n else throw Error("unknown mode");if(out.length!==n||!eq(await digest(out),frame.subarray(41,73)))throw Error("reconstruction digest/length mismatch");return out;
+ else if(mode===5){if(!eq(adapterId(adapter),side))throw Error("converter digest mismatch");out=residualDecode(p,adapter,n);}
+ else throw Error("unknown mode");if(out.length!==n||!eq(await digest(out),frame.subarray(41,73)))throw Error("reconstruction digest/length mismatch");return out;
 }
 export const RECONSTRUCTION_LIMITS=Object.freeze({maxInputBytes:MAX,headerBytes:HEADER,maxDictionaryEntries:4096});
