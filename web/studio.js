@@ -296,3 +296,7 @@ showPulse();
 resetCodec();
 showSignal();
 showIME();
+
+// Direct navigation to the IME tab, including bookmarked links.
+function routeHash(){if(location.hash==="#tab-ime")activate(byId("tab-ime"));}
+window.addEventListener("hashchange",routeHash);routeHash();

@@ -187,3 +187,5 @@ Lõi tìm kiếm, học, đóng gói và bộ gõ trong kho này được viết
 
 ## Published Vcorplus model — Public RC
 The actual trained model is committed at `models/vcorplus.json` (10,153,087 bytes, SHA-256 `6f5a03f8df70b3439027b907630ef9607ba9c764d67ab32fd3bbf7f8c71db0c3`), alongside manifest and full report. The browser automatically loads and verifies it when opening Bộ gõ; default plain mode uses this model, not a sample. Fail closed if model fails; sample only by explicit selection or other typing modes. Held-out sample 773 spans / 7,671 units: SER 8.02%, folded SER synthetic typo 2.18%, candidate recall 99.78%. Targets <5% and <2% not met. Model assets CC BY-SA 4.0 as described in models/README.md; source code MIT. This is not Stable.
+
+Quality promotion: `npm run gate:quality` checks the report against the actual model SHA-256 and exits nonzero unless both SER <5% and synthetic folded SER <2%. Current RC intentionally fails quality promotion. Even PASS on this benchmark is not a guarantee on arbitrary documents; fresh human GOLD and independent review remain required.
