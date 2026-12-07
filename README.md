@@ -204,3 +204,6 @@ Native reference: [C11 MAP ABI](native/c/README.md), checked against the Python 
 [Research profile](docs/reconstruction.md) · [KRF1/KRD1 specification](spec/0006-reconstruction.md). Exact reconstruction with shared fixed blocks, sparse residual, bounded periodic recipe, Base27/KTF1 and reversible CVNSS4.0. Run npm run bench:reconstruction. No claim to reproduce Jan Sloot or exceed information bounds.
 
 Measured reconstruction: [8 exact roundtrips](models/reconstruction-benchmark.json), 49 tests and five CI jobs passed (47763091145). CVNSS converter SHA-256 matches supplied version 5.0.0-audit-safe. Shared exact 32768→1609 bytes plus 4104-byte KRD1; random 32768→32841; CVNSS residual 16966→8200, Brotli 480. Do not claim general superiority. 
+
+### v0.7 predictive profile
+KRP1 uses deterministic N-gram or integer HMM, modulo-three residual and KTF1. Exact model SHA-256 and output SHA-256. [Specification](spec/0007-predictive.md).
