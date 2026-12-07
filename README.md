@@ -26,6 +26,7 @@ git clone --branch main https://github.com/xulytiengviet/kifa.git
 cd kifa
 npm test
 npm run test:package
+npm run test:language-package
 npm run demo
 npm run bench
 ~~~

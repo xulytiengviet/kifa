@@ -19,3 +19,6 @@ node scripts/model-manifest.mjs
 npm test
 ```
 No held-out text redistribution. CI stages assets in data branch. Targets SER <5%, folded SER <2% synthetic noise, candidate recall >=99%; human GOLD, domain scores and independent security review still required for Stable. Readiness 8–9/10 not established by code alone.
+
+## SDK distribution acceptance
+Run `npm run test:language-package` to exercise the private package from a fresh consumer directory without network access; `-- --types` additionally checks declarations. CI checks Node 20/22/24 on Linux and Node 22 on Windows/macOS. This is not a public npm release. Model artifacts are not included in the package. A separately reviewed distribution policy is required for the supplied converter.\n
