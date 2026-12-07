@@ -45,9 +45,13 @@ async function render(width) {
 
   id("tab-codec").dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
   check(doc.activeElement === id("tab-ime") && !id("panel-ime").hidden, "ArrowRight and focus");
-  check(text("cqn") === "tôi yêu tiếng Việt", "initial IME");
-  id("ime-mode").value = "plain"; event(id("ime-mode"), "change"); enter("typing", "toi yeu tieng Viet");
-  check(text("cqn")==="tôi yêu tiếng Việt" && text("ime-detail").includes("Trigram"), "context engine");
+  check(id("ime-mode").value==="plain"&&id("ime-algorithm").value==="vcor","trained model defaults");
+  const deadline=Date.now()+12000;
+  while(!text("vcor-status").includes("ĐÃ NẠP")&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));
+  check(text("vcor-status").includes("ĐÃ NẠP")&&text("ime-detail").includes("Vcorplus-20M"),"real model loading and active inference");
+  enter("typing","toi yeu tieng Viet API_v2");check(text("cqn")!=="—"&&text("cqn").includes("API_v2"),"trained inference preserves ID");
+  id("ime-algorithm").value="context";event(id("ime-algorithm"),"change");enter("typing","toi yeu tieng Viet");
+  check(text("cqn")==="tôi yêu tiếng Việt" && text("ime-detail").includes("Trigram mẫu"), "explicit sample control");
   enter("ime-reference","tôi yêu tiếng Việt");
   check(text("ime-score").includes("0/4"),"reference metrics");
   id("ime-mode").value = "cvss"; event(id("ime-mode"), "change"); enter("typing", "ses");

@@ -30,7 +30,8 @@
     "demo": "node examples/vietnamese.js",
     "bench:ime": "node examples/ime-benchmark.js",
     "bench:vcor": "node scripts/benchmark-vcor.mjs",
-    "test:language-package": "node scripts/check-language.mjs"
+    "test:language-package": "node scripts/check-language.mjs",
+    "test:vcor-release": "node scripts/check-vcor-release.mjs"
   },
   "engines": {
     "node": ">=20"

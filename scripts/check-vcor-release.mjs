@@ -1,0 +1,6 @@
+import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {createHash} from "node:crypto";import {readVerifiedModel,KiFa} from "../src/language.js";
+const base=new URL("../models/",import.meta.url),bytes=readFileSync(new URL("vcorplus.json",base)),manifest=JSON.parse(readFileSync(new URL("vcorplus-manifest.json",base))),report=JSON.parse(readFileSync(new URL("vcorplus-report.json",base)));
+const sha=createHash("sha256").update(bytes).digest("hex");assert.equal(bytes.length,manifest.bytes);assert.equal(sha,manifest.sha256);assert.equal(sha,report.modelSha256);
+const model=await readVerifiedModel(bytes,sha);assert.equal(model.training.records,365222);assert.equal(model.training.sentences,940718);assert.equal(model.training.sourceWords,19196879);const k=new KiFa({model,smoothing:manifest.smoothing});const r=k.process("toi yeu tieng Viet API_v2");assert.equal(r.model,"Vcorplus-20M/1.0.0");assert(r.text.includes("API_v2"));assert(r.tokens.length>=4);
+assert.equal(report.targets.restoreSER,report.test.trigram.bySource.all.ser<.05);assert.equal(report.targets.syntheticFoldedSER,report.test.syntheticTypo.bySource.all.foldedSER<.02);
+console.log("Vcorplus release model verified, actual inference; gates:",report.targets);
