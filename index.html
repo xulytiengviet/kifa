@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="Dùng thử thuật toán KiFa để khôi phục tín hiệu tam phân và gõ tiếng Việt qua Telex, VNI, chữ không dấu hoặc CVNSS4.0.">
+  <title>Thuật toán KiFa · Giải mã tam phân và bộ gõ tiếng Việt</title>
+  <link rel="stylesheet" href="./web/site.css">
+  <script type="module" src="./web/studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="#noi-dung" aria-label="KiFa, đầu trang"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>KiFa</a>
+    <nav aria-label="Điều hướng chính"><a href="#thu-nghiem">Dùng thử</a><a href="#cach-dung">Cách dùng</a><a href="#ung-dung">Ứng dụng</a><a class="repo" href="https://github.com/xulytiengviet/kifa">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main id="noi-dung">
+    <div class="wrap hero">
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow"><span class="rule"></span> Xử lý tín hiệu tam phân</p>
+        <h1 id="title">Thuật toán <em>KiFa</em></h1>
+        <p class="lead">Khôi phục chuỗi tín hiệu bị nhiễu và nhận diện tiếng Việt theo ngữ cảnh trên ba trạng thái <b>−1, 0, +1</b>.</p>
+        <div class="intro-actions"><a class="primary" href="#cach-dung">Xem cách dùng <span aria-hidden="true">↓</span></a><button class="text-action" id="try-ime" type="button">Thử bộ gõ <span aria-hidden="true">↗</span></button></div>
+        <p class="intro-note">Chạy trực tiếp trong trình duyệt. Dữ liệu nhập được xử lý trên thiết bị.</p>
+      </section>
+
+      <section class="console" id="thu-nghiem" aria-label="Dùng thử KiFa">
+        <div class="console-top"><div class="tabs" role="tablist" aria-label="Chọn thử nghiệm">
+          <button id="tab-signal" role="tab" aria-selected="true" aria-controls="panel-signal" type="button">Tín hiệu trit</button>
+          <button id="tab-ime" role="tab" aria-selected="false" aria-controls="panel-ime" tabindex="-1" type="button">Bộ gõ tiếng Việt</button>
+        </div></div>
+        <noscript><p>Hãy bật JavaScript để dùng thử, hoặc chạy các lệnh Node.js ở phần cách dùng.</p></noscript>
+        <section id="panel-signal" role="tabpanel" aria-labelledby="tab-signal">
+          <div class="panel-heading"><h2>Khôi phục tín hiệu</h2><button class="sample" id="signal-reset" type="button">Nạp mẫu</button></div>
+          <div class="legend"><span><i class="obs-key"></i>Quan sát</span><span><i class="map-key"></i>Sau giải mã</span></div>
+          <div class="chart"><canvas id="scope" role="img" aria-label="Đồ thị trit theo vị trí. Chuỗi tương ứng hiển thị bên dưới."></canvas></div>
+          <div class="controls"><label>Chuỗi quan sát<input id="observed" type="text" autocomplete="off" spellcheck="false" aria-describedby="signal-error" value="----0---000+00++++0+++---0---"></label>
+            <label>Bộ giải mã<select id="method"><option value="astar">A*</option><option value="viterbi">Viterbi</option><option value="dijkstra">Dijkstra</option></select></label></div>
+          <p class="error" id="signal-error" role="status" hidden></p>
+          <div class="result-line"><span>Đường giải mã</span><output class="mono" id="path">…</output></div>
+          <dl class="metrics"><div><dt>Vị trí thay đổi</dt><dd id="changes">—</dd></div><div><dt>Nút đã mở</dt><dd id="expanded">—</dd></div><div><dt>Khung KTF1</dt><dd id="bytes">—</dd></div></dl>
+        </section>
+        <section id="panel-ime" role="tabpanel" aria-labelledby="tab-ime" hidden>
+          <div class="panel-heading"><h2>Nhận diện tiếng Việt</h2><button class="sample" id="ime-reset" type="button">Nạp mẫu</button></div>
+          <label>Văn bản đầu vào<textarea id="typing" rows="2" maxlength="2000" spellcheck="false">tooi ye6u tieng Vidf</textarea></label>
+          <div class="ime-settings"><label>Kiểu gõ<select id="ime-mode"><option value="auto">Tự nhận diện</option><option value="telex">Telex</option><option value="vni">VNI</option><option value="plain">Không dấu</option><option value="cvss">CVNSS4.0</option><option value="unicode">Quốc ngữ</option></select></label>
+          <label class="check"><input type="checkbox" id="correct"> Sửa lỗi một ký tự</label></div>
+          <div class="ime-result"><span>Quốc ngữ</span><output id="cqn">…</output><span>CVNSS4.0</span><output class="mono" id="cvss">…</output></div>
+          <div class="suggest"><span>Gợi ý tiếp</span><div id="suggestions"></div></div>
+          <p class="ambiguity" id="ambiguity" hidden></p>
+        </section>
+      </section>
+    </div>
+
+    <section class="band" id="cach-dung"><div class="wrap guide">
+      <div class="section-copy"><p class="eyebrow"><span class="rule"></span> Hướng dẫn</p><h2>Cách dùng KiFa</h2>
+        <p>Trong ô tín hiệu, mỗi dấu <code>−</code>, <code>0</code> hoặc <code>+</code> biểu diễn một trit. Thay một ký hiệu để xem đồ thị và đường giải mã cập nhật. Chọn bộ giải mã khác để so sánh số nút đã mở.</p>
+        <p>Trong bộ gõ, chọn <strong>Tự nhận diện</strong> để nhập lẫn nhiều kiểu. Thử <code>tooi ye6u tieng Vidf</code> hoặc chọn <strong>CVNSS4.0</strong> và nhập <code>ses</code> để xem hai cách đọc.</p>
+        <a class="doc-link" href="https://github.com/xulytiengviet/kifa#readme">Tài liệu kỹ thuật và API <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="terminal"><div class="terminal-head"><span class="terminal-mark" aria-hidden="true">›_</span><h3>Chạy trên máy tính</h3><span class="version">Node.js 20+</span></div>
+        <pre><code>git clone https://github.com/xulytiengviet/kifa.git
+cd kifa
+npm test
+npm run demo
+npm run bench</code></pre>
+        <div class="terminal-note">Giải mã một chuỗi bằng A*</div>
+        <pre><code>node bin/kifa.js decode "-0++" --method astar</code></pre>
+      </div>
+    </div></section>
+
+    <section class="wrap applications" id="ung-dung"><p class="eyebrow"><span class="rule"></span> Áp dụng</p><h2>Từ tín hiệu đến văn bản</h2>
+      <div class="cards">
+        <article><span class="app-icon" aria-hidden="true">− 0 +</span><h3>Cảm biến ba trạng thái</h3><p>Ví dụ, quy đổi mực nước thành thấp, bình thường và cao theo ngưỡng của trạm. Học N-gram từ chuỗi sạch, dùng Baum–Welch với chuỗi quan sát rồi giải mã bằng KiFa.</p><p class="detail">Đánh giá trên các đợt đo riêng có nhãn trước khi dùng kết quả vận hành.</p></article>
+        <article><span class="app-icon" aria-hidden="true">ă â ê</span><h3>Bộ gõ theo ngữ cảnh</h3><p>Nhận Telex, VNI, chữ không dấu hoặc mã CVNSS4.0. KiFa chấm điểm cả chuỗi âm tiết để chọn Quốc ngữ và đưa ra gợi ý tiếp theo.</p><p class="detail">Dùng <code>--corpus sentences.txt</code> để thay ngữ liệu mẫu bằng các câu của lĩnh vực cần nhập.</p></article>
+        <article><span class="app-icon" aria-hidden="true">KTF1</span><h3>Truyền và lưu trữ</h3><p>Chuyển mã CVNSS4.0 chữ thường sang Base27, ba trit cho mỗi ký hiệu. Ở máy nhận, khôi phục đường đi rồi đóng gói thành khung nhị phân KTF1.</p><p class="detail"><code>decodeFrame</code> lấy lại chính xác chuỗi trit đã đóng gói. Cách viết hoa và lựa chọn từ cần ngữ cảnh riêng.</p></article>
+      </div>
+    </section>
+
+    <section class="band" id="kiem-chung"><div class="wrap guide bottom">
+      <div class="section-copy"><p class="eyebrow"><span class="rule"></span> Kiểm chứng</p><h2>Ba cách tìm cùng chi phí tối ưu</h2>
+        <p>KiFa kết hợp xác suất chuyển của HMM với N-gram. Viterbi duyệt theo lớp, Dijkstra mở nút có chi phí nhỏ nhất, còn A* dùng thêm cận dưới của phần tín hiệu còn lại.</p>
+        <p>Forward–Backward ước lượng xác suất từng trit ở từng vị trí. Huffman khối ba trit nén đường đi đã chọn. Bảng bên cạnh dùng tín hiệu mô phỏng có chuỗi sạch đối chiếu.</p>
+        <a class="doc-link" href="https://github.com/xulytiengviet/kifa/blob/main/examples/benchmark.js">Mã tái lập phép đo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="bench"><table><caption>Kết quả trên 3.072 trit mô phỏng</caption><thead><tr><th scope="col">Phương pháp</th><th scope="col">Trit sai</th><th scope="col">Nút mở</th></tr></thead><tbody>
+        <tr><th scope="row">Quan sát ban đầu</th><td>679</td><td>—</td></tr><tr><th scope="row">Viterbi</th><td>420</td><td>27.200</td></tr><tr><th scope="row">Dijkstra</th><td>420</td><td>26.017</td></tr><tr><th scope="row">A*</th><td>420</td><td>25.555</td></tr>
+      </tbody></table><p>Trên cùng chuỗi đã giải mã, khung Huffman chiếm <strong>388 byte</strong>, so với <strong>628 byte</strong> ở dạng thô.</p></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap foot"><span class="brand">KiFa</span><span>TDVNH · v0.1.0</span><a href="https://github.com/xulytiengviet/kifa">Mã nguồn trên GitHub ↗</a></div></footer>
+</body>
+</html>

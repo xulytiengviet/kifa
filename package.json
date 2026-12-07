@@ -1,0 +1,15 @@
+{
+  "name": "kifa-tdvnh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Thuật toán KiFa cho giải mã tín hiệu tam phân, nén Huffman khối và bộ gõ tiếng Việt theo ngữ cảnh",
+  "exports": "./src/index.js",
+  "bin": { "kifa": "./bin/kifa.js" },
+  "scripts": {
+    "test": "node --test",
+    "bench": "node examples/benchmark.js",
+    "demo": "node examples/vietnamese.js"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,162 @@
+# Thuật toán KiFa
+
+KiFa triển khai **Ternary Dijkstra–Viterbi N-Gram Huffman** để khôi phục chuỗi trit nhiễu, ước lượng độ tin cậy của từng vị trí và đóng gói chuỗi đã khôi phục. Ứng dụng tiếng Việt nối bộ gõ Telex, VNI, chữ không dấu và bộ chuyển đổi CVNSS4.0 với cùng lõi tam phân.
+
+Phiên bản 0.1.0 chạy ngoại tuyến trên Node.js 20 trở lên. Thư viện và CLI chỉ dùng các mô-đun có sẵn của Node.js.
+
+[Dùng thử KiFa trên GitHub Pages](https://xulytiengviet.github.io/kifa/) · [Cách dùng](https://xulytiengviet.github.io/kifa/#cach-dung) · [Ứng dụng](https://xulytiengviet.github.io/kifa/#ung-dung)
+
+## Dùng trong trình duyệt
+
+- Chọn **Tín hiệu trit**, nhập chuỗi như `-0++` hoặc `-1,0,+1,+1`, rồi đổi giữa A*, Viterbi và Dijkstra. Đường bậc thang hiển thị các trit quan sát và trit sau giải mã. **Vị trí thay đổi** đếm chỗ hai chuỗi khác nhau. Muốn đo số lỗi thật, cần một chuỗi sạch đối chiếu.
+- Chọn **Bộ gõ tiếng Việt** và thử `tooi ye6u tieng Vidf` ở chế độ **Tự nhận diện**. Chọn **CVNSS4.0** rồi nhập `ses` để xem cả hai cách đọc. Bấm một gợi ý để nối âm tiết tiếp theo.
+- Trang dùng cùng mã nguồn với CLI. Dữ liệu nhập và quá trình suy luận ở trên thiết bị. Để chạy trang từ bản tải về, mở máy chủ tĩnh ở thư mục gốc, chẳng hạn `python -m http.server 8000`, rồi truy cập `http://localhost:8000/`.
+
+## Chạy ngay
+
+~~~sh
+git clone https://github.com/xulytiengviet/kifa.git
+cd kifa
+npm test
+npm run demo
+npm run bench
+~~~
+
+Ví dụ `npm run demo` gõ `tooi yeeu tieengs Vieetj` thành **tôi yêu tiếng Việt**, đưa mã `toiy iwy tizb vidf` lên kênh Base27 rồi cố ý đổi một trong 54 trit. Máy thu nhận `toiy iwy tgzb vidf`. A* tìm lại `toiy iwy tizb vidf` và bộ đọc sinh **tôi yêu tiếng việt**. Demo loại cả câu đích khỏi tập dạy N-gram và bộ gõ. Kênh Base27 dùng chữ thường.
+
+~~~sh
+node bin/kifa.js decode "-1,0,+1,+1" --method astar
+node bin/kifa.js infer "-0++"
+node bin/kifa.js ime "tooi ye6u tieng Vidf"
+node bin/kifa.js ime "tiengg Viet" --mode plain --correct
+node bin/kifa.js predict "sinh" --limit 3
+node bin/kifa.js pack "-0++" sample.ktf
+node bin/kifa.js unpack sample.ktf
+~~~
+
+## Mô hình xác suất
+
+Mỗi bước có một trạng thái ẩn $s_t$ và một quan sát $o_t$ trong $\{-1,0,+1\}$. Các hàng và cột của `initial` ($\pi$), `transition` ($A$) và `emission` ($B$) luôn theo thứ tự `[-1, 0, +1]`. $B_{ij}$ là xác suất quan sát ký hiệu $j$ khi trạng thái thật là $i$.
+
+Tại vị trí đầu tiên dùng $\pi$. Ở các vị trí sau, phân phối chuyển tiếp là
+
+$$
+q(s_t\mid h_t)=(1-\lambda) A_{s_{t-1},s_t}+\lambda G(s_t\mid h_t).
+$$
+
+$G$ là N-gram đếm trên các chuỗi trit sạch, làm trơn cộng $\alpha$ và lùi về hậu tố dài nhất đã gặp. Lịch sử được đặt lại đầu mỗi chuỗi. Trên lưới trạng thái, KiFa giữ cả trit trước và tối đa $N-1$ trit cần cho $G$. Hai tiền tố chỉ được gộp khi có cùng lịch sử cần cho tương lai. `weight` là $\lambda$. Giá trị mặc định 0 cho HMM bậc một.
+
+Ba bộ giải mã cực tiểu hóa cùng một đại lượng, tức log âm của xác suất đồng thời của đường đi và quan sát.
+
+$$
+C(s,o)=-\log\pi_{s_1}-\sum_{t=1}^T\log B_{s_t,o_t}
+       -\sum_{t=2}^T\log q(s_t\mid h_t).
+$$
+
+| Phương pháp | Cách tính | Kết quả |
+|---|---|---|
+| Viterbi | Quy hoạch động theo từng lớp thời gian, lưu liên kết truy vết | Một đường đi MAP và chi phí |
+| Dijkstra | Mở nút có chi phí tích lũy thấp nhất, sinh cạnh khi cần | Cùng chi phí tối ưu |
+| A* | Ưu tiên chi phí tích lũy cộng cận dưới cho phần còn lại | Cùng chi phí tối ưu |
+| Forward–Backward | Cộng xác suất các đường đi bằng log-sum-exp và chuẩn hóa theo thời điểm | `logLikelihood` của quan sát và `posterior[t]` cho cả ba trit |
+| Baum–Welch | Lặp kỳ vọng và cực đại hóa trên nhiều chuỗi quan sát độc lập | Tham số mới và lịch sử log-likelihood |
+
+Cận dưới của A* sau khi đã tiêu thụ $t$ quan sát là $h(t)=\sum_{u=t+1}^{T}-\log\max_s B_{s,o_u}$. Mỗi cạnh có chi phí chuyển không âm và chi phí phát xạ ít nhất bằng số hạng tương ứng. Vì vậy cận dưới nhất quán và bằng 0 ở đích. Cạnh có xác suất 0 được bỏ qua. Khi nhiều đường đồng hạng, từng phương pháp có thể chọn một đường tối ưu khác. Chuỗi rỗng có chi phí 0. Quan sát bất khả thi sinh `NoPathError`.
+
+Với $K$ lịch sử đến được trên một lớp, Viterbi và Forward–Backward xét tối đa $3TK$ cạnh. Khi bật N-gram, $K\leq 3^{\max(1,N-1)}$. Dijkstra và A* có thể mở ít nút hơn, đồng thời phải duy trì hàng đợi ưu tiên. Trường `expanded` đếm số nút chưa tới đích được lấy ra để duyệt cạnh.
+
+### Học từ dữ liệu
+
+`trainNGram` học $G$ trên chuỗi **sạch**. `baumWelch` dùng chuỗi **quan sát** để cập nhật $\pi,A,B$, giữ cố định $G$ và $\lambda$. Khi trộn hai nguồn, số đếm kỳ vọng cho $A_{ij}$ trên một cạnh được nhân với trách nhiệm của thành phần HMM, $(1-\lambda)A_{ij}/q(j\mid h_t)$. Hàng chưa nhận khối lượng xác suất giữ tham số ở vòng trước. Thuật toán dừng theo ngưỡng tăng log-likelihood hoặc số vòng tối đa.
+
+Lưu mỗi tập dưới dạng mảng JSON gồm các chuỗi trit, ví dụ `[[-1,-1,0,1],[1,1,0]]`. Lệnh sau ghi cả mô hình lẫn lịch sử học ra JSON. `--model` đọc được trực tiếp tệp kết quả.
+
+~~~sh
+node bin/kifa.js train observations.json --clean clean-trits.json --order 3 --weight 0.35 --iterations 10 > fit.json
+node bin/kifa.js decode "-0++" --model fit.json --method astar
+~~~
+
+## Bộ gõ và cầu nối CVNSS4.0
+
+| Đầu vào | Ví dụ | Kết quả |
+|---|---|---|
+| Telex | `tooi yeeu tieengs Vieetj` | tôi yêu tiếng Việt |
+| VNI | `to6i ye6u tie6ng1 Vie6t5` | tôi yêu tiếng Việt |
+| Không dấu | `toi yeu tieng Viet` | tôi yêu tiếng Việt |
+| CVNSS4.0 | `toiy iwy tizb Vidf` | tôi yêu tiếng Việt |
+| Sửa một lỗi khi bật `correct` | `tiengg Viet` | tiếng Việt |
+| Dự đoán âm tiết kế tiếp | `sinh` | viên đứng đầu với corpus mẫu |
+
+Bộ gõ sinh ứng viên từ quy tắc nhập, từ vựng và bảng mã CVNSS4.0. Viterbi ở tầng văn bản chọn cả chuỗi theo mô hình bigram âm tiết có làm trơn, kết hợp chi phí kiểu gõ. Cùng chuỗi `ma` có thể chọn `ma` sau `con` hoặc `má` sau `ba` nếu corpus có hai ngữ cảnh ấy. Sửa lỗi dùng khoảng cách Levenshtein một phép chèn, xóa hoặc thay ký tự. Chế độ `auto` có thể nhận nhiều kiểu gõ trong một câu. `--corpus sentences.txt` thay corpus mẫu bằng dữ liệu UTF-8 của người dùng, mỗi dòng một câu.
+
+Bộ chuyển đổi đính kèm phiên bản `5.0.0-audit-safe` có 758 dòng vần gốc, 336 mục vá và 56 nhóm mơ hồ theo `audit()`. Chế độ `cvss` trả các ứng viên gốc và cách đọc chuẩn trong `tokens`. Ví dụ `ses` có `sẽ` và `soec`. Mô hình ngữ cảnh có thể chọn cách đọc khác quy ước mặc định. [Bộ chuyển đổi và hàm tự kiểm tra](vendor/cvnss4-converter.js)
+
+`textToSignal` trả đồng thời văn bản Unicode, mã CVNSS4.0, chuỗi Base27 chữ thường và dãy trit. Bảng Base27 là `abcdefghijklmnopqrstuvwxyz ` với khoảng trắng ở vị trí 26. Mỗi ký hiệu dùng ba chữ số cơ số 3, từ cao xuống thấp, trừ 1 cho từng chữ số để chuyển sang trit cân bằng. `signalToText` giải mã tín hiệu, đóng gói đường đi và đọc lại tiếng Việt. Bộ gõ bảo toàn khoảng cách và dấu câu trong văn bản. Cầu nối tín hiệu yêu cầu chuỗi sau chuyển mã chỉ gồm `a–z` và khoảng trắng, và báo lỗi nếu gặp ký tự khác. [Quy ước của B27](https://github.com/xulytiengviet/B27/blob/main/b27.cjs)
+
+~~~js
+import { trainNGram, DEFAULT_MODEL, recover, decodeFrame, forwardBackward } from "./src/index.js";
+
+const clean = [[-1, -1, 0, 1], [0, 1, 1, 1]];
+const model = { ...DEFAULT_MODEL, ngram: trainNGram(clean, { order: 3 }), weight: 0.35 };
+const received = [-1, 0, 1, 1];
+const { path, cost, frame } = recover(received, model, { method: "astar" });
+const { posterior, logLikelihood } = forwardBackward(received, model);
+console.log(path, cost, decodeFrame(frame), posterior, logLikelihood);
+~~~
+
+## Áp dụng vào dự án
+
+| Bài toán | Dữ liệu và thao tác | Kết quả cần kiểm tra |
+|---|---|---|
+| Làm sạch chuỗi trạng thái cảm biến | Quy đổi số đo về ba trạng thái với ngưỡng đã hiệu chỉnh tại trạm. Dùng chuỗi sạch cho N-gram và các chuỗi quan sát riêng cho Baum–Welch. Chạy `decode` hoặc `infer` trên các đợt đo mới. | So đường MAP với nhãn thực địa, đo tỷ lệ sai trước/sau giải mã. Dùng hậu nghiệm để xem lại các vị trí còn mơ hồ. |
+| Gợi ý khi nhập liệu tiếng Việt | Chuẩn bị `sentences.txt` có dấu, mỗi dòng một câu của lĩnh vực. Chạy `node bin/kifa.js ime "ba ma" --corpus sentences.txt` hoặc `predict "sinh" --corpus sentences.txt`. | Đối chiếu chính tả và thứ tự gợi ý với câu đã gán nhãn trên tập kiểm tra riêng. |
+| Truyền và lưu chuỗi Base27 | Dùng `textToSignal` ở đầu phát, `signalToText` ở đầu nhận. Trường `frame` chứa đường giải mã ở dạng KTF1. Với dữ liệu trit đã sạch, dùng trực tiếp `encodeFrame`. | So `decodeFrame(frame)` với đường đã đóng gói. Đo tổng số byte, gồm cả tiêu đề và bảng mã. |
+
+Trong một trang web khác, có thể nhập mô-đun ES trực tiếp từ bản Pages. Ví dụ sau chạy trong thẻ `<script type="module">`.
+
+~~~js
+import { createIME, decode } from "https://xulytiengviet.github.io/kifa/src/index.js";
+
+const ime = createIME(["con ma đi", "ba má về", "ba má tôi"]);
+console.log(ime.restore("ba ma", { mode: "plain" }).text); // ba má
+console.log(decode([-1, 0, 1, 1], undefined, { method: "astar" }).path);
+~~~
+
+## Định dạng nén KTF1
+
+Với đủ ba ký hiệu nguồn, cây Huffman ba nhánh cho từng trit chỉ tạo từ mã dài một chữ số. KiFa gom **ba trit thành một ký hiệu** trong bảng 27 phần tử, rồi học mã Huffman ba nhánh theo tần suất khối. Bảng có số lá chẵn được bổ sung một lá giả có tần suất 0. Từ mã có độ dài thay đổi và dùng chữ số `0,1,2`. Năm chữ số được đóng vào một byte. Chế độ `auto` so sánh toàn bộ kích thước khung, kể cả bảng mã, và chọn dạng thô nếu bằng nhau.
+
+| Vị trí byte | Kiểu | Nội dung |
+|---|---|---|
+| 0–3 | ASCII | `KTF1` |
+| 4 | u8 | 0 cho dạng thô, 1 cho Huffman khối |
+| 5–8 | u32 big-endian | Số trit nguồn |
+| 9–12 | u32 big-endian | Số chữ số tam phân trong payload |
+| Từ 13, riêng chế độ 1 | u8 rồi các cặp u8 | Số ký hiệu, sau đó từng cặp (ID khối, độ dài mã) theo ID tăng dần |
+| Phần còn lại | byte | Năm chữ số mỗi byte, chữ số đầu có trọng số 81, đệm 0 bên phải |
+
+Mã chính tắc được cấp theo thứ tự (độ dài, ID), bắt đầu từ 0. Bảng có một ký hiệu dùng mã `0`. Khối cuối thiếu trit được đệm chữ số 0 và cắt lại theo độ dài nguồn. `decodeFrame(encodeFrame(path))` trả chính xác `path`. Tín hiệu trước khi nhiễu và chính tả Quốc ngữ gốc là các đại lượng cần suy đoán. Các dãy byte mẫu, các trường hợp cắt cụt và kiểm tra đệm nằm trong [kiểm thử KTF1](test/codec.test.js).
+
+## Kiểm chứng và số đo
+
+Bộ kiểm thử vét cạn cả 81 chuỗi quan sát dài bốn trit. Với mỗi quan sát, nó liệt kê đủ 81 đường ẩn và đối chiếu chi phí MAP, tổng xác suất quan sát và từng hàng hậu nghiệm. Một phép vét cạn riêng đối chiếu trực tiếp ba bảng tham số sau một bước EM. [Kiểm thử HMM](test/hmm.test.js)
+
+Benchmark dùng 24 chuỗi sạch để học N-gram và 32 chuỗi kiểm tra độc lập, mỗi chuỗi 96 trit. Nguồn mô phỏng dùng HMM có xác suất giữ trạng thái 0,85 và xác suất phát đúng trit 0,78. Hai hạt giống lần lượt là `20261206` và `20261207`.
+
+| Trên 3.072 trit kiểm tra | Số trit sai so với chuỗi sạch | Số nút mở |
+|---|---:|---:|
+| Quan sát đầu vào | 679 (22,10%) | — |
+| Viterbi | 420 (13,67%) | 27.200 |
+| Dijkstra | 420 (13,67%) | 26.017 |
+| A* | 420 (13,67%) | 25.555 |
+
+Gộp các đường đã khôi phục vào một khung cho **388 byte** ở dạng Huffman và **628 byte** ở dạng thô, tính cả tiêu đề. Các số liệu này mô tả bộ tín hiệu tổng hợp có hạt giống cố định. Chất lượng gõ tiếng Việt trên corpus độc lập và độ chính xác trên dữ liệu cảm biến thực tế chưa được đo. [Mã tái lập benchmark](examples/benchmark.js)
+
+## Tài liệu tham khảo
+
+- HMM, Viterbi và ước lượng tham số bằng EM. [Jurafsky & Martin, Hidden Markov Models](https://web.stanford.edu/~jurafsky/slp3/A.pdf)
+- Tìm đường Viterbi bằng Dijkstra và chi phí log âm. [Valhalla Meili, Algorithms](https://valhalla.github.io/valhalla/meili/algorithms/)
+- HMM ba trạng thái trong Rust. [SuperInstance, ternary-viterbi](https://github.com/SuperInstance/ternary-viterbi/blob/master/src/lib.rs)
+- Quy ước gõ tiếng Việt. [Hướng dẫn UniKey](https://www.unikey.org/support/ukmanual.html)
+
+Lõi tìm kiếm, học, đóng gói và bộ gõ trong kho này được viết cho KiFa. Tệp converter được giữ nguyên theo bản cung cấp, SHA-256 `8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708`.
