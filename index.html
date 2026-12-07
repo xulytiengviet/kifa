@@ -17,16 +17,30 @@
     <a class="brand" href="#noi-dung"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>KiFa</a>
     <nav aria-label="Điều hướng chính"><a href="#nguyen-ly">Nguyên lý</a><a href="#thu-nghiem">Thử nghiệm</a><a href="#cach-dung">SDK</a><a href="https://github.com/xulytiengviet/kifa">GitHub ↗</a></nav>
   </div></header>
-  <main id="noi-dung" class="wrap">
+  <main id="noi-dung" class="wrap desktop">
+    <aside class="desktop-rail" aria-label="Lối tắt KiFa">
+      <p class="rail-label">WORKSPACE / 01</p>
+      <a href="#title"><span aria-hidden="true">▣</span>KiFa</a>
+      <a href="#nguyen-ly"><span aria-hidden="true">∿</span>Thuật toán</a>
+      <a href="#thu-nghiem"><span aria-hidden="true">▤</span>Studio</a>
+      <a href="#kiem-chung"><span aria-hidden="true">▥</span>Kiểm chứng</a>
+      <a href="#ung-dung"><span aria-hidden="true">▧</span>Ứng dụng</a>
+      <a href="#cach-dung"><span aria-hidden="true">&gt;_</span>SDK</a>
+      <a href="https://github.com/xulytiengviet/kifa"><span aria-hidden="true">↗</span>Mã nguồn</a>
+    </aside>
+    <div class="desktop-content">
     <div class="hero">
-      <section class="intro" aria-labelledby="title">
+      <section class="intro window" aria-labelledby="title">
+        <div class="bar"><span class="mini-icon" aria-hidden="true">K</span><span>kifa.exe</span><span class="window-tag">01 / CORE</span></div>
+        <div class="window-body">
         <p class="kicker">Xử lý tín hiệu tam phân</p>
         <h1 id="title">Thuật toán <strong>KiFa</strong></h1>
         <p class="lead">Khi một mẫu tín hiệu đổi từ −1 sang 0, đó là nhiễu hay một lần chuyển trạng thái? KiFa dùng các mẫu lân cận để tìm đường đi có xác suất cao nhất, rồi nén đường đi thành khung KTF1.</p>
         <div class="actions"><a class="button primary" href="#nguyen-ly">Xem nguyên lý ↓</a><a class="button" href="#thu-nghiem">Thử trên tín hiệu</a></div>
+        </div>
       </section>
       <section class="window hero-window" aria-labelledby="pulse-title">
-        <div class="bar"><span class="mini-icon" aria-hidden="true">∿</span><h2 id="pulse-title">Một xung giữa chuỗi</h2></div>
+        <div class="bar"><span class="mini-icon" aria-hidden="true">∿</span><h2 id="pulse-title">Một xung giữa chuỗi</h2><span class="window-tag">02</span></div>
         <div class="window-body">
           <fieldset class="seg"><legend>Độ dài đoạn 0</legend><label><input type="radio" name="pulse" value="short" checked> Một mẫu</label><label><input type="radio" name="pulse" value="long"> Ba mẫu</label></fieldset>
           <div id="pulse-grid" class="pulse-grid" aria-label="Quan sát và đường giải mã theo thứ tự mẫu"></div>
@@ -55,7 +69,7 @@
       <div><h2 id="lab-title">Thử nghiệm KiFa</h2><p>Nhập một chuỗi hoặc thay đổi một trit trong mẫu để xem kết quả. Mọi phép tính chạy ngay trên thiết bị.</p>
         <ul class="guide-list"><li><b>Giải mã</b> cho thấy vị trí bị đổi và số nút tìm kiếm đã mở.</li><li><b>Nén KTF1</b> đo số byte thật và giải nén lại để đối chiếu từng trit.</li><li><b>Bộ gõ</b> cho thử ứng viên Telex, VNI và CVNSS4.0 theo ngữ cảnh âm tiết.</li></ul>
       </div>
-      <div class="window lab"><div class="bar"><span class="mini-icon" aria-hidden="true">›</span><span>Bàn thử KiFa</span></div>
+      <div class="window lab"><div class="bar"><span class="mini-icon" aria-hidden="true">›</span><span>Bàn thử KiFa</span><span class="window-tag">03 / LAB</span></div>
         <div class="tabs" role="tablist" aria-label="Chọn phép thử">
           <button id="tab-signal" role="tab" aria-selected="true" aria-controls="panel-signal" type="button">Giải mã</button>
           <button id="tab-codec" role="tab" aria-selected="false" aria-controls="panel-codec" tabindex="-1" type="button">Nén KTF1</button>
@@ -102,7 +116,7 @@
       <article><h3>Lưu trữ trên thiết bị</h3><p>Khung KTF1 giải nén đúng từng trit đã đưa vào bộ nén. Khối lặp thường tiết kiệm dung lượng. Với chuỗi ngắn, tiền tố và bảng mã có thể tốn nhiều byte hơn phần tiết kiệm được.</p></article>
     </div></section>
     <section class="section two-col" id="cach-dung"><div><h2>Dùng SDK nén KTF1</h2><p>SDK ESM hoạt động độc lập trên Node.js 20+ và trình duyệt. Có khai báo TypeScript và giới hạn số trit, số byte cho mỗi khung. Bản 0.2.0-rc.1 dành cho đánh giá trước phát hành.</p><p>Ở thư mục gốc của bản đánh giá, chạy <code>npm pack ./packages/codec</code> để tạo gói cài nội bộ. Chạy <code>npm run bench</code> để tái lập bảng số liệu.</p></div>
-      <div class="window"><div class="bar"><span class="mini-icon" aria-hidden="true">›</span><h3>Ví dụ dùng SDK trong kho mã</h3></div>
+      <div class="window"><div class="bar"><span class="mini-icon" aria-hidden="true">›</span><h3>Ví dụ dùng SDK trong kho mã</h3><span class="window-tag">04</span></div>
         <pre><code>import { encodeFrame, decodeFrame,
   inspectFrame } from "./packages/codec/index.js";
 
@@ -112,6 +126,7 @@ inspectFrame(frame).frameBytes; // 32 byte
 decodeFrame(frame);             // 240 trit</code></pre>
       </div>
     </section>
+    </div>
   </main>
-  <footer><div class="wrap foot"><a class="brand" href="#noi-dung">KiFa</a><span>0.2.0-rc.1 · Bản đánh giá</span><a href="https://github.com/xulytiengviet/kifa">Kho mã nguồn ↗</a></div></footer>
+  <footer><div class="wrap foot"><a class="task-start" href="#noi-dung"><span aria-hidden="true">▣</span> KiFa / Start</a><div class="task-links"><a href="#thu-nghiem">Studio</a><a href="#cach-dung">SDK</a></div><span class="task-status">0.2.0-rc.1 · Bản đánh giá</span><a href="https://github.com/xulytiengviet/kifa">Kho mã nguồn ↗</a></div></footer>
 </body></html>

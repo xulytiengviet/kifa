@@ -138,3 +138,65 @@ footer { border-top: 1px solid var(--edge); }
   .foot { justify-content: start; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* DevOS desktop — presentation only; no new script or network dependency. */
+:root {
+  --desk: #b9c9cf; --paper: #eeeeee; --card: #f6f7f4;
+  --ink: #1b211e; --edge: #53636a; --blue: #173cb7;
+  --sans: var(--mono);
+  font-family: var(--mono);
+}
+.top, footer { background: var(--desk); }
+.nav { min-height: 58px; }
+.brand { letter-spacing: -.06em; }
+.desktop { display: grid; grid-template-columns: 102px minmax(0, 1fr); gap: 22px; align-items: start; }
+.desktop-content { min-width: 0; }
+.desktop-rail { padding-top: 3rem; display: grid; gap: 1.15rem; align-content: start; }
+.rail-label { margin: 0; font-size: .62rem; letter-spacing: .06em; color: var(--muted); }
+.desktop-rail a { display: grid; justify-items: center; text-align: center; gap: .35rem; padding: .45rem .2rem; font-size: .76rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+.desktop-rail a span { display: grid; place-items: center; width: 42px; height: 38px; background: #eee; border: 2px solid; border-color: white var(--edge) var(--edge) white; box-shadow: 2px 2px var(--edge); color: var(--blue); font-size: 1.25rem; }
+.desktop-rail a:hover { background: #edf0ef; color: var(--blue); }
+.hero { align-items: start; gap: clamp(1.15rem, 3vw, 2.4rem); padding: 3rem 0 3.5rem; }
+.window { box-shadow: 7px 7px 0 var(--edge); border-color: white #748288 #748288 white; }
+.window-tag { margin-left: auto; flex: 0 0 auto; font-size: .65rem; letter-spacing: .06em; color: #fff; }
+.bar { min-height: 34px; padding: .4rem .65rem; }
+.intro .window-body { padding: clamp(1rem, 2.5vw, 1.8rem); }
+.intro h1 { font-size: clamp(1.9rem, 3.3vw, 3.55rem); }
+.intro h1 strong { font-size: 1.65em; }
+.lead { font-size: .98rem; }
+.section { padding-block: clamp(2.25rem, 4vw, 3.3rem); }
+.architecture { gap: 12px; border: 0; background: transparent; }
+.architecture article, .architecture article + article { border: 1px solid var(--edge); background: var(--paper); padding: 1rem; }
+.math, .paper { background: var(--paper); }
+.lab-layout { grid-template-columns: minmax(0,.55fr) minmax(0,1fr); gap: clamp(1.2rem, 3vw, 2.5rem); }
+.tabs button { min-height: 40px; }
+.button, button { min-height: 36px; }
+.panel label, .guide-list { overflow-wrap: anywhere; }
+.metrics dt { overflow-wrap: anywhere; }
+.paper th, .paper td { overflow-wrap: anywhere; }
+.foot { min-height: 58px; padding-block: .7rem; }
+.task-start, .task-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 36px; padding: .35rem .7rem; background: #eee; border: 2px solid; border-color: white var(--edge) var(--edge) white; }
+.task-start span { color: var(--blue); }
+.task-links { display: flex; flex-wrap: wrap; gap: .45rem; }
+.task-status { color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 1020px) {
+  .desktop { grid-template-columns: 1fr; gap: 0; }
+  .desktop-rail { display: none; }
+}
+@media (max-width: 820px) {
+  .hero, .lab-layout { grid-template-columns: minmax(0, 1fr); }
+  .intro { max-width: none; }
+}
+@media (max-width: 540px) {
+  .hero { padding: 1.6rem 0 2.5rem; }
+  .window { box-shadow: 4px 4px 0 var(--edge); }
+  .window-tag { font-size: .58rem; }
+  .bar { gap: .4rem; font-size: .78rem; }
+  .intro .window-body { padding: 1rem; }
+  .pulse-grid { grid-template-columns: minmax(0, 1fr); }
+  .pulse-row { gap: 2px; }
+  .tabs { padding-inline: .65rem; }
+  .tabs button { font-size: .76rem; padding-inline: .55rem; }
+  .paper { padding: .65rem; }
+  table { font-size: .78rem; }
+}
