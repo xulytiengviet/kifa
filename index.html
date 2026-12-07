@@ -16,7 +16,7 @@
   <a class="skip" href="#noi-dung">Đến nội dung</a>
   <header class="top"><div class="wrap nav">
     <a class="brand" href="#noi-dung"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>KiFa</a>
-    <nav aria-label="Điều hướng chính"><a href="#nguyen-ly">Nguyên lý</a><a href="#thu-nghiem">Studio</a><a href="#kiem-chung">Benchmark</a><a href="#cach-dung">SDK</a><a href="#phat-hanh">Phát hành</a><a href="https://github.com/xulytiengviet/kifa">GitHub ↗</a></nav>
+    <nav aria-label="Điều hướng chính"><a href="#nguyen-ly">Giới thiệu</a><a href="#thuat-toan">Thuật toán</a><a href="#thu-nghiem">Studio</a><a href="#kiem-chung">Benchmark</a><a href="#cach-dung">SDK</a><a href="#phat-hanh">Phát hành</a><a href="https://github.com/xulytiengviet/kifa">GitHub ↗</a></nav>
   </div></header>
   <main id="noi-dung" class="wrap desktop">
     <aside class="desktop-rail" aria-label="Lối tắt KiFa">
@@ -34,7 +34,7 @@
       <section class="intro window" aria-labelledby="title">
         <div class="bar"><span class="mini-icon" aria-hidden="true">K</span><span>kifa.exe</span><span class="window-tag">01 / CORE</span></div>
         <div class="window-body">
-        <p class="kicker">Xử lý tín hiệu tam phân</p>
+        <p class="kicker">Xử lý tín hiệu tam phân</p><p class="fine">Phát triển: Long Ngo · <a href="https://github.com/xulytiengviet/kifa/blob/main/LICENSE">MIT</a> (mã nguồn KiFa)</p>
         <p class="fine">0.2.0-rc.1 · Bản đánh giá công khai</p>
         <h1 id="title">Thuật toán <strong>KiFa</strong></h1>
         <p class="lead">KiFa (Ternary Dijkstra–Viterbi N-Gram Huffman) kết hợp HMM và N-gram để tìm đường trạng thái tam phân có xác suất cao nhất (MAP), ước lượng hậu nghiệm và đóng gói chuỗi đã khôi phục thành KTF1. Bộ gõ tiếng Việt và cầu nối CVNSS4.0/Base27 là các ứng dụng của lõi này.</p>
@@ -53,7 +53,7 @@
     </div>
 
     <section class="section" id="nguyen-ly" aria-labelledby="principle-title">
-      <h2 id="principle-title">KiFa quyết định như thế nào?</h2>
+      <h2 id="principle-title">Giới thiệu Thuật toán KiFa</h2><p>Thuật toán KiFa do <strong>Long Ngo</strong> phát triển, kết hợp mô hình xác suất, tìm đường tối ưu và nén tam phân. Mã nguồn KiFa phát hành theo giấy phép MIT; thành phần chuyển đổi CVNSS4.0 giữ nguyên thông báo nguồn gốc riêng.</p>
       <div class="architecture">
         <article><h3>Mô hình tín hiệu</h3><p>Trạng thái thật là −1, 0 hoặc +1. HMM mô tả khả năng đổi trạng thái và khả năng cảm biến đọc từng giá trị. N-gram bổ sung tần suất chuyển theo lịch sử trit sạch.</p></article>
         <article><h3>Tìm đường tối ưu</h3><p>Trên lưới thời gian, mỗi cạnh mang chi phí log âm. Viterbi, Dijkstra và A* cùng tìm đường có tổng chi phí nhỏ nhất. A* dùng cận dưới nhất quán cho đoạn quan sát còn lại. Khi có đồng hạng, các phương pháp có thể chọn đường khác nhau nhưng cùng chi phí tối ưu.</p></article>
@@ -67,6 +67,15 @@
       </div></details>
     </section>
 
+    <section class="section" id="thuat-toan" aria-labelledby="algorithm-title">
+      <h2 id="algorithm-title">Thuật toán KiFa — tối ưu theo ngữ cảnh</h2>
+      <div class="architecture">
+        <article><h3>01 / Sinh ứng viên</h3><p>Chuẩn hóa NFC, tách âm tiết, tra từ vựng không dấu. Nếu bật sửa lỗi, chỉ tìm lân cận một phép chèn, xóa, thay hoặc đảo hai ký tự liền kề cho từ ngoài từ vựng. Chỉ mục xóa giúp giảm phạm vi tra cứu.</p></article>
+        <article><h3>02 / Xếp hạng</h3><p>Trộn unigram, bigram và trigram bằng làm trơn phân cấp. Chi phí là −ln xác suất ngữ cảnh cộng phạt sửa ký tự. Viterbi giữ hai âm tiết trước, tìm đường tốt nhất trên tối đa 16 ứng viên mỗi âm tiết.</p></article>
+        <article><h3>03 / Kiểm chứng</h3><p>Giữ từ lạ, số và định dạng khi không đủ bằng chứng; hiển thị ứng viên và lựa chọn đã suy ra. Đối chiếu văn bản chuẩn để tính tỷ lệ sai âm tiết; bỏ dấu ở cả hai phía để đo riêng lỗi chính tả nền.</p></article>
+      </div>
+      <p class="fine">Tối ưu chi phí trên lưới ứng viên không đồng nghĩa luôn đúng ý người viết. Mục tiêu nghiên cứu: SER &lt; 5%, SER không dấu &lt; 2% trên tập độc lập. Chưa xác nhận đạt các ngưỡng này. Dữ liệu mẫu bổ sung không phải corpus kiểm định.</p>
+    </section>
     <section class="section lab-layout" id="thu-nghiem" aria-labelledby="lab-title">
       <div><h2 id="lab-title">Thử nghiệm KiFa</h2><p>Nhập một chuỗi hoặc thay đổi một trit trong mẫu để xem kết quả. Mọi phép tính chạy ngay trên thiết bị, không gửi dữ liệu nhập lên máy chủ.</p>
         <ul class="guide-list"><li><b>Giải mã</b> cho thấy vị trí bị đổi và số nút tìm kiếm đã mở.</li><li><b>Nén KTF1</b> đo số byte thật và giải nén lại để đối chiếu từng trit.</li><li><b>Bộ gõ</b> cho thử ứng viên Telex, VNI và CVNSS4.0 theo ngữ cảnh âm tiết.</li></ul>
@@ -97,10 +106,14 @@
         </section>
         <section class="panel" id="panel-ime" role="tabpanel" aria-labelledby="tab-ime" hidden>
           <div class="panel-head"><h3>Nhận diện tiếng Việt</h3><button id="ime-reset" type="button">Nạp mẫu</button></div>
-          <label>Văn bản đầu vào<textarea id="typing" rows="2" maxlength="500" spellcheck="false">tooi ye6u tieng Vidf</textarea></label>
+          <label>Văn bản đầu vào<textarea id="typing" rows="4" maxlength="2000" spellcheck="false">tooi ye6u tieng Vidf</textarea></label>
+          <label>Thuật toán<select id="ime-algorithm"><option value="context">Thuật toán KiFa · Ngữ cảnh trigram</option><option value="legacy">KiFa · Bigram cơ sở</option></select></label>
+          <p class="fine">Với câu hoặc đoạn không dấu, chọn kiểu gõ Không dấu và bật sửa lỗi nếu cần.</p>
+          <div class="result-line ime-result">Kết quả Thuật toán KiFa <output id="cqn" aria-live="polite">…</output></div><div class="result-line">CVNSS4.0 <output id="cvss">…</output></div>
+          <p id="ime-detail" class="fine" role="status"></p>
           <div class="controls"><label>Kiểu gõ<select id="ime-mode"><option value="auto">Tự nhận diện</option><option value="telex">Telex</option><option value="vni">VNI</option><option value="plain">Không dấu</option><option value="cvss">CVNSS4.0</option><option value="unicode">Quốc ngữ</option></select></label>
           <label class="check"><input type="checkbox" id="correct"> Sửa lỗi một ký tự</label></div>
-          <div class="result-line">Quốc ngữ <output id="cqn">…</output></div><div class="result-line">CVNSS4.0 <output id="cvss">…</output></div>
+          <details class="math"><summary>Đo tỷ lệ sai bằng văn bản chuẩn</summary><label>Văn bản chuẩn đối chứng<textarea id="ime-reference" rows="3" maxlength="2000" placeholder="Dán câu hoặc đoạn có dấu đúng"></textarea></label><p id="ime-score" role="status" class="readout">Chưa có văn bản đối chứng — chưa đo.</p><p class="fine">SER = khoảng cách Levenshtein theo âm tiết / số âm tiết chuẩn. SER không dấu bỏ thanh và dấu chữ, không đo riêng precision/recall sửa lỗi. Mục tiêu lần lượt &lt; 5% và &lt; 2%.</p></details>
           <div class="suggest">Gợi ý tiếp <div id="suggestions"></div></div><p class="fine" id="ambiguity" role="status" hidden></p><p class="fine">Hỗ trợ Telex, VNI, không dấu, CVNSS4.0 và Unicode. Từ điển mẫu và ngữ cảnh không bảo đảm khôi phục đúng mọi văn bản.</p>
         </section>
       </div>
@@ -139,5 +152,5 @@ decodeFrame(frame);             // 240 trit</code></pre>
     </section>
     </div>
   </main>
-  <footer><div class="wrap foot"><a class="task-start" href="#noi-dung"><span aria-hidden="true">▣</span> KiFa / Start</a><div class="task-links"><a href="#thu-nghiem">Studio</a><a href="#cach-dung">SDK</a></div><span class="task-status">0.2.0-rc.1 · Bản đánh giá công khai</span><a href="https://github.com/xulytiengviet/kifa">Kho mã nguồn ↗</a></div></footer>
+  <footer><div class="wrap foot"><a class="task-start" href="#noi-dung"><span aria-hidden="true">▣</span> KiFa / Start</a><div class="task-links"><a href="#thu-nghiem">Studio</a><a href="#cach-dung">SDK</a></div><span class="task-status">0.2.0-rc.1 · Long Ngo · MIT (mã nguồn KiFa)</span><a href="https://github.com/xulytiengviet/kifa">Kho mã nguồn ↗</a></div></footer>
 </body></html>

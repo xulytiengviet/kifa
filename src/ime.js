@@ -1,5 +1,6 @@
 import converter from "./converter.js";
 import { demoCorpus } from "./corpus.js";
+import { contextCorpus } from "./context-corpus.js";
 import { search } from "./search.js";
 import { fold, oneEdit, productiveCandidates, typingKeys } from "./typing.js";
 
@@ -26,16 +27,19 @@ function indexWord(index, key, word) {
   index.get(key).add(word);
 }
 
-export function createIME(sentences = demoCorpus) {
+export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
   const unigrams = new Map();
   const bigrams = new Map();
   const outgoing = new Map();
+  const triples = new Map();
+  const pairTotals = new Map();
+  const pairKey = (a,b) => a + "\u0000" + b;
   let total = 0;
   for (const sentence of sentences) {
-    let previous = BOS;
+    let previous = BOS, older = BOS;
     for (const part of partsOf(sentence.toLowerCase())) {
       if (!isWord(part)) {
-        if (boundary(part)) previous = BOS;
+        if (boundary(part)) previous = older = BOS;
         continue;
       }
       unigrams.set(part, (unigrams.get(part) ?? 0) + 1);
@@ -43,7 +47,13 @@ export function createIME(sentences = demoCorpus) {
       const row = bigrams.get(previous);
       row.set(part, (row.get(part) ?? 0) + 1);
       outgoing.set(previous, (outgoing.get(previous) ?? 0) + 1);
+      const pair = pairKey(older, previous);
+      if (!triples.has(pair)) triples.set(pair, new Map());
+      const tri = triples.get(pair);
+      tri.set(part, (tri.get(part) ?? 0) + 1);
+      pairTotals.set(pair, (pairTotals.get(pair) ?? 0) + 1);
       total++;
+      older = previous;
       previous = part;
     }
   }
@@ -60,6 +70,22 @@ export function createIME(sentences = demoCorpus) {
     return ((bigrams.get(previous)?.get(word) ?? 0) + 2 * unigram) / ((outgoing.get(previous) ?? 0) + 2);
   }
 
+  function contextualProbability(older, previous, word) {
+    const pair = pairKey(older, previous);
+    return ((triples.get(pair)?.get(word) ?? 0) + 3 * probability(previous, word)) / ((pairTotals.get(pair) ?? 0) + 3);
+  }
+  const editIndex = new Map();
+  const deletes = word => new Set([word, ...Array.from(word, (_, i) => word.slice(0,i)+word.slice(i+1))]);
+  if (contextual) for (const key of keys.plain.keys()) if (/^[a-z]{2,24}$/.test(key)) for (const variant of deletes(key)) indexWord(editIndex, variant, key);
+  function nearby(word) {
+    const found = new Set();
+    for (const variant of deletes(word)) for (const key of editIndex.get(variant) ?? []) if (oneEdit(word,key)) found.add(key);
+    for (let i=0;i<word.length-1;i++) {
+      const key=word.slice(0,i)+word[i+1]+word[i]+word.slice(i+2);
+      if (key!==word && keys.plain.has(key)) found.add(key);
+    }
+    return [...found].sort((a,b)=>a.localeCompare(b,"vi")).slice(0,64);
+  }
   function candidates(input, mode, correct) {
     const word = input.toLowerCase();
     const choices = new Map();
@@ -94,7 +120,10 @@ export function createIME(sentences = demoCorpus) {
           }
         }
       }
-      if (correct && !choices.size && word.length >= 3 && /^[a-z]+$/.test(word) &&
+      if (contextual && correct && !choices.size && /^[a-z]{3,24}$/.test(word) && (mode === "auto" || mode === "plain")) {
+        for (const key of nearby(word)) for (const item of keys.plain.get(key)) add(item, "edit", 2.5);
+        add(word, "literal", 0);
+      } else if (correct && !choices.size && word.length >= 3 && /^[a-z]+$/.test(word) &&
           (mode === "auto" || mode === "plain")) {
         for (const [key, values] of keys.plain) {
           if (oneEdit(word, key)) for (const item of values) add(item, "edit", 1.5);
@@ -103,6 +132,13 @@ export function createIME(sentences = demoCorpus) {
       }
     }
     if (!choices.size) add(word, "literal");
+    if (contextual && choices.size > 16) {
+      const ranked = [...choices.values()].sort((a,b)=> a.penalty-b.penalty || (unigrams.get(b.word)??0)-(unigrams.get(a.word)??0) || a.word.localeCompare(b.word,"vi"));
+      const literal = choices.get(word);
+      const keep = ranked.slice(0, literal ? 15 : 16);
+      if (literal && !keep.includes(literal)) keep.push(literal);
+      choices.clear(); for (const c of keep) choices.set(c.word,c);
+    }
     return { input, choices, audit };
   }
 
@@ -123,7 +159,14 @@ export function createIME(sentences = demoCorpus) {
           }));
         }
       };
-      const { path } = search(graph);
+      // Exact Viterbi on the bounded candidate lattice, retaining two prior syllables.
+      const contextualGraph = { length: group.length, start: pairKey(BOS,BOS),
+        edges(t, state) {
+          const [older, previous] = state.split("\u0000");
+          return Array.from(group[t].choices.values(), ({word,penalty}) => ({label:word,state:pairKey(previous,word),cost:penalty-Math.log(contextualProbability(older,previous,word))}));
+        }
+      };
+      const { path } = search(contextual ? contextualGraph : graph);
       group.forEach(({ index, input, choices, audit }, i) => {
         const selected = choices.get(path[i]);
         const literal = selected.source === "literal";
@@ -152,3 +195,6 @@ export function createIME(sentences = demoCorpus) {
   }
   return { restore, predictNext };
 }
+
+// Optional contextual engine; legacy createIME() remains unchanged for existing consumers.
+export function createContextIME(sentences = [...demoCorpus, ...contextCorpus]) { return createIME(sentences, {contextual:true}); }

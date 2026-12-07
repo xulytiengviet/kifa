@@ -46,6 +46,10 @@ async function render(width) {
   id("tab-codec").dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
   check(doc.activeElement === id("tab-ime") && !id("panel-ime").hidden, "ArrowRight and focus");
   check(text("cqn") === "tôi yêu tiếng Việt", "initial IME");
+  id("ime-mode").value = "plain"; event(id("ime-mode"), "change"); enter("typing", "toi yeu tieng Viet");
+  check(text("cqn")==="tôi yêu tiếng Việt" && text("ime-detail").includes("Trigram"), "context engine");
+  enter("ime-reference","tôi yêu tiếng Việt");
+  check(text("ime-score").includes("0/4"),"reference metrics");
   id("ime-mode").value = "cvss"; event(id("ime-mode"), "change"); enter("typing", "ses");
   check(text("ambiguity").includes("sẽ") && text("ambiguity").includes("soec"), "CVNSS alternatives");
   fit();

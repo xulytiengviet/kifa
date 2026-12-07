@@ -1,5 +1,7 @@
 # KiFa Codec SDK
 
+Phát triển: Long Ngo · [MIT](LICENSE).
+
 Bộ nén một khung KTF1 cho chuỗi trit cân bằng `−1, 0, +1`. SDK độc lập với mô hình HMM, bộ gõ và từ điển. **KiFa 0.2.0-rc.1 · Bản đánh giá công khai**. Chưa được chứng nhận pentest độc lập, không phải Stable và chưa phát hành lên npm. Dùng ESM trong Node.js 20+ hoặc trình duyệt hiện đại, có khai báo TypeScript đi kèm.
 
 ## Tích hợp bản đánh giá

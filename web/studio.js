@@ -1,4 +1,4 @@
-import { DEFAULT_MODEL, createIME, decode, formatTrits, forwardBackward, parseTrits, recover, trainNGram } from "../src/index.js";
+import { DEFAULT_MODEL, createIME, createContextIME, evaluateText, decode, formatTrits, forwardBackward, parseTrits, recover, trainNGram } from "../src/index.js";
 import { decodeFrame, encodeFrame, inspectFrame } from "../packages/codec/index.js";
 
 const byId = id => document.getElementById(id);
@@ -6,6 +6,7 @@ const signal = byId("observed");
 const typing = byId("typing");
 const method = byId("method");
 const ime = createIME();
+const contextIME = createContextIME();
 const reference = ["-------0000++++000----", "0000++++++000----0000", "++0000-----000+++++"];
 const model = { ...DEFAULT_MODEL, weight: 0.35, ngram: trainNGram(reference.map(parseTrits), { order: 3 }) };
 const canvas = byId("scope");
@@ -132,19 +133,28 @@ function showIME() {
     byId("suggestions").replaceChildren();
     ambiguity.textContent = "Bàn thử nhận tối đa " + typing.maxLength + " ký tự.";
     ambiguity.hidden = false;
+    byId("ime-detail").textContent = "";
+    byId("ime-score").textContent = "Đầu vào vượt giới hạn.";
     return;
   }
   typing.setAttribute("aria-invalid", "false");
   const mode = byId("ime-mode").value;
   const options = { mode, correct: byId("correct").checked };
-  const out = ime.restore(typing.value, options);
+  // Preserve legacy mixed/explicit key decoding; contextual lattice targets plain text.
+  const enhanced = byId("ime-algorithm").value === "context" && mode === "plain";
+  const engine = enhanced ? contextIME : ime;
+  const out = engine.restore(typing.value, options);
   byId("cqn").textContent = out.text || "—";
   byId("cvss").textContent = out.cvss || "—";
+  const edits = out.tokens.filter(t => t.source === "edit").length;
+  const ambiguous = out.tokens.filter(t => t.candidates.length > 1).length;
+  byId("ime-detail").textContent = (enhanced ? "Trigram" : "Bigram") + " · " + out.tokens.length + " âm tiết/từ · " + edits + " đề xuất sửa ký tự · " + ambiguous + " vị trí nhiều ứng viên (không phải tỷ lệ sai).";
+  showIMEScore();
   const explanations = out.tokens.filter(t => t.cvss?.candidates.length > 1);
   ambiguity.textContent = explanations.map(t => t.input + " → " + t.cvss.candidates.join(" / ")).join(" · ");
   ambiguity.hidden = !explanations.length;
   const suggestions = byId("suggestions");
-  const buttons = ime.predictNext(typing.value, { ...options, limit: 3 }).map(({ word }) => {
+  const buttons = engine.predictNext(typing.value, { ...options, limit: 3 }).map(({ word }) => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = word;
@@ -161,6 +171,16 @@ function showIME() {
   suggestions.replaceChildren(...buttons);
 }
 
+function showIMEScore() {
+  const reference = byId("ime-reference").value;
+  const score = byId("ime-score");
+  if (!reference.trim() || !typing.value.trim()) { score.textContent = "Chưa có văn bản đối chứng — chưa đo."; return; }
+  try {
+    const m = evaluateText(byId("cqn").textContent,reference);
+    if (m.ser===null) {score.textContent="Văn bản chuẩn cần có âm tiết/từ.";return;}
+    score.textContent = "SER: " + percent.format(m.ser) + " (" + m.errors + "/" + m.referenceCount + ") · SER không dấu: " + percent.format(m.spellingSer) + " (" + m.spellingErrors + "/" + m.referenceCount + "). " + (m.ser<.05 && m.spellingSer<.02 ? "Đạt mục tiêu trên mẫu đối chứng này." : "Chưa đạt mục tiêu trên mẫu đối chứng này.");
+  } catch { score.textContent = "Văn bản vượt giới hạn đo."; }
+}
 const codecInput = byId("codec-input");
 const codecMode = byId("codec-mode");
 function showCodec() {
@@ -226,11 +246,14 @@ byId("signal-reset").addEventListener("click", () => {
   showSignal();
 });
 typing.addEventListener("input", showIME);
-for (const id of ["ime-mode", "correct"]) byId(id).addEventListener("change", showIME);
+byId("ime-reference").addEventListener("input", showIMEScore);
+for (const id of ["ime-mode", "correct", "ime-algorithm"]) byId(id).addEventListener("change", showIME);
 byId("ime-reset").addEventListener("click", () => {
   typing.value = typing.defaultValue;
   byId("ime-mode").value = "auto";
   byId("correct").checked = false;
+  byId("ime-algorithm").value = "context";
+  byId("ime-reference").value = "";
   showIME();
 });
 new ResizeObserver(drawChart).observe(canvas.parentElement);

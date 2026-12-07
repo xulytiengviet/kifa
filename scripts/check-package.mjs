@@ -21,7 +21,7 @@ function npm(args, cwd) {
 }
 try {
   const [packed] = JSON.parse(npm(["pack", "./packages/codec", "--offline", "--ignore-scripts", "--json", "--pack-destination", dir], root));
-  assert.deepEqual(packed.files.map(f => f.path).sort(), ["README.md", "index.d.ts", "index.js", "package.json"]);
+  assert.deepEqual(packed.files.map(f => f.path).sort(), ["LICENSE", "README.md", "index.d.ts", "index.js", "package.json"]);
   writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "kifa-qa-consumer", type: "module", private: true }));
   npm(["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "--package-lock=false", "./" + packed.filename], dir);
   const manifest = JSON.parse(readFileSync(join(dir, "node_modules", packed.name, "package.json"), "utf8"));

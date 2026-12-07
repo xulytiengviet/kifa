@@ -1,5 +1,7 @@
 # Thuật toán KiFa
 
+**Phát triển: Long Ngo · Giấy phép MIT** (mã nguồn KiFa; xem [LICENSE](LICENSE) và [NOTICE](NOTICE) cho thành phần đi kèm).
+
 KiFa triển khai **Ternary Dijkstra–Viterbi N-Gram Huffman** để khôi phục chuỗi trit nhiễu, ước lượng độ tin cậy của từng vị trí và đóng gói chuỗi đã khôi phục. Ứng dụng tiếng Việt nối bộ gõ Telex, VNI, chữ không dấu và bộ chuyển đổi CVNSS4.0 với cùng lõi tam phân.
 
 Nhánh `main` chứa **KiFa 0.2.0-rc.1 · Bản đánh giá công khai**, gồm giao diện DevOS Desktop và SDK nén KTF1 độc lập cho Node.js 20+ và trình duyệt. Lõi, SDK và CLI chạy ngoại tuyến, có 0 phụ thuộc npm lúc chạy. GitHub Pages lấy nguồn từ `gh-pages`. Bản RC được công khai theo quyết định của người quản lý dự án, chưa được chứng nhận pentest độc lập và không phải Stable. Quy trình nghiệm thu chính thức vẫn yêu cầu báo cáo pentest đạt toàn bộ phạm vi đã thống nhất cho đúng commit. [Hồ sơ nghiệm thu](docs/security-review.md) · [Tích hợp SDK](packages/codec/README.md)
@@ -80,6 +82,12 @@ Lưu mỗi tập dưới dạng mảng JSON gồm các chuỗi trit, ví dụ `[
 node bin/kifa.js train observations.json --clean clean-trits.json --order 3 --weight 0.35 --iterations 10 > fit.json
 node bin/kifa.js decode "-0++" --model fit.json --method astar
 ~~~
+
+## Thuật toán KiFa — bộ gõ theo ngữ cảnh
+
+`createContextIME()` bổ sung corpus mẫu tự viết, chỉ mục xóa cho lỗi một ký tự/đảo hai ký tự kề nhau, trigram làm trơn phân cấp và Viterbi giữ hai âm tiết trước. Tối đa 16 ứng viên mỗi vị trí; tối ưu chính xác trên lưới đã giới hạn, không bảo đảm đúng ý định. `createIME()` vẫn tương thích với bigram cũ. Studio chọn **Không dấu** để dùng chế độ trigram; các kiểu gõ khác giữ bộ giải mã cũ. Có ô văn bản chuẩn để đo SER và SER không dấu, không hiển thị tỷ lệ chính xác khi thiếu đối chứng.
+
+Mục tiêu nghiên cứu: SER < 5%, SER không dấu < 2% trên tập độc lập. SER là khoảng cách Levenshtein theo âm tiết chia số âm tiết chuẩn, SER không dấu đo trên chuỗi đã bỏ dấu. Cần thêm precision/recall sửa lỗi trên tập lỗi gán nhãn để đánh giá năng lực sửa lỗi. Chạy `npm run bench:ime` để so sánh hai phương pháp trên bộ câu giữ lại nhỏ; đây là smoke benchmark, không phải chứng nhận đạt mục tiêu trên tiếng Việt tổng quát. Corpus mẫu hiện không đủ để cam kết ngưỡng.
 
 ## Bộ gõ và cầu nối CVNSS4.0
 
