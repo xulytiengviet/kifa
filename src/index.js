@@ -8,6 +8,7 @@ export { DEFAULT_MODEL, trainNGram } from "./model.js";
 export { encodeFrame, decodeFrame } from "./codec.js";
 export { createIME, createContextIME } from "./ime.js";
 export { evaluateText } from "./ime-evaluation.js";
+export { KiFa, createVcorIME, validateModel, readVerifiedModel } from "./language.js";
 export { NoPathError } from "./search.js";
 export { demoCorpus } from "./corpus.js";
 export { default as converter } from "./converter.js";

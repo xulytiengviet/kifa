@@ -1,0 +1,65 @@
+name: KiFa Vcorplus model build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-vcor.py'
+      - 'scripts/benchmark-vcor.mjs'
+      - 'scripts/model-manifest.mjs'
+      - 'src/language.js'
+      - 'src/ime.js'
+      - '.github/workflows/vcorplus.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: xulytiengviet/Vcorplus
+          ref: 12755876b4e60dd2d1e502696ea312471c023020
+          path: .vcor-upstream
+          sparse-checkout: |
+            data/v1
+            corpus20
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: python3 .vcor-upstream/corpus20/verify.py .vcor-upstream/data/v1
+      - run: python3 scripts/build-vcor.py .vcor-upstream/data/v1 models/vcorplus.json "$RUNNER_TEMP/heldout.json"
+      - run: npm run bench:vcor -- models/vcorplus.json "$RUNNER_TEMP/heldout.json" models/vcorplus-report.json
+      - run: node scripts/model-manifest.mjs
+      - run: npm test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vcorplus-model
+          path: |
+            models/vcorplus.json
+            models/vcorplus-manifest.json
+            models/vcorplus-report.json
+          if-no-files-found: error
+  stage:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: vcorplus-model
+          path: models
+      - run: |
+          node scripts/model-manifest.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/vcorplus.json models/vcorplus-manifest.json models/vcorplus-report.json
+          git commit -m "data: build Vcorplus aggregate model and held-out report"
+          git push origin "HEAD:refs/heads/data/vcorplus-${GITHUB_SHA:0:12}"

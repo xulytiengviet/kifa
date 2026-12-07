@@ -27,7 +27,8 @@ function indexWord(index, key, word) {
   index.get(key).add(word);
 }
 
-export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
+export function createIME(sentences = demoCorpus, { contextual = false, counts = null, smoothing = [2,3], maxCandidates = 16, correctKnown = false } = {}) {
+  if (!Array.isArray(smoothing) || smoothing.length!==2 || smoothing.some(v=>!Number.isFinite(v)||v<=0) || !Number.isInteger(maxCandidates) || maxCandidates<2 || maxCandidates>32) throw new RangeError("invalid language model parameters");
   const unigrams = new Map();
   const bigrams = new Map();
   const outgoing = new Map();
@@ -57,6 +58,12 @@ export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
       previous = part;
     }
   }
+  if (counts) {
+    const vocab=counts.words.map(row=>row[0]);
+    for(let i=1;i<vocab.length;i++){unigrams.set(vocab[i],counts.words[i][1]);total+=counts.words[i][1];}
+    for(const [a,b,n] of counts.bigrams){const prev=vocab[a],word=vocab[b];if(!bigrams.has(prev))bigrams.set(prev,new Map());bigrams.get(prev).set(word,n);outgoing.set(prev,(outgoing.get(prev)??0)+n);}
+    for(const [a,b,c,n] of counts.trigrams){const pair=pairKey(vocab[a],vocab[b]);if(!triples.has(pair))triples.set(pair,new Map());triples.get(pair).set(vocab[c],n);pairTotals.set(pair,(pairTotals.get(pair)??0)+n);}
+  }
   const keys = { plain: new Map(), telex: new Map(), vni: new Map() };
   for (const word of unigrams.keys()) {
     indexWord(keys.plain, fold(word), word);
@@ -67,16 +74,16 @@ export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
 
   function probability(previous, word) {
     const unigram = ((unigrams.get(word) ?? 0) + 0.5) / (total + 0.5 * (unigrams.size + 1));
-    return ((bigrams.get(previous)?.get(word) ?? 0) + 2 * unigram) / ((outgoing.get(previous) ?? 0) + 2);
+    return ((bigrams.get(previous)?.get(word) ?? 0) + smoothing[0] * unigram) / ((outgoing.get(previous) ?? 0) + smoothing[0]);
   }
 
   function contextualProbability(older, previous, word) {
     const pair = pairKey(older, previous);
-    return ((triples.get(pair)?.get(word) ?? 0) + 3 * probability(previous, word)) / ((pairTotals.get(pair) ?? 0) + 3);
+    return ((triples.get(pair)?.get(word) ?? 0) + smoothing[1] * probability(previous, word)) / ((pairTotals.get(pair) ?? 0) + smoothing[1]);
   }
   const editIndex = new Map();
   const deletes = word => new Set([word, ...Array.from(word, (_, i) => word.slice(0,i)+word.slice(i+1))]);
-  if (contextual) for (const key of keys.plain.keys()) if (/^[a-z]{2,24}$/.test(key)) for (const variant of deletes(key)) indexWord(editIndex, variant, key);
+  if (contextual || counts) for (const key of keys.plain.keys()) if (/^[a-z]{2,24}$/.test(key)) for (const variant of deletes(key)) indexWord(editIndex, variant, key);
   function nearby(word) {
     const found = new Set();
     for (const variant of deletes(word)) for (const key of editIndex.get(variant) ?? []) if (oneEdit(word,key)) found.add(key);
@@ -84,7 +91,7 @@ export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
       const key=word.slice(0,i)+word[i+1]+word[i]+word.slice(i+2);
       if (key!==word && keys.plain.has(key)) found.add(key);
     }
-    return [...found].sort((a,b)=>a.localeCompare(b,"vi")).slice(0,64);
+    return [...found].sort((a,b)=>Math.max(...[...keys.plain.get(b)].map(w=>unigrams.get(w)??0))-Math.max(...[...keys.plain.get(a)].map(w=>unigrams.get(w)??0)) || a.localeCompare(b,"vi")).slice(0,64);
   }
   function candidates(input, mode, correct) {
     const word = input.toLowerCase();
@@ -120,9 +127,10 @@ export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
           }
         }
       }
-      if (contextual && correct && !choices.size && /^[a-z]{3,24}$/.test(word) && (mode === "auto" || mode === "plain")) {
-        for (const key of nearby(word)) for (const item of keys.plain.get(key)) add(item, "edit", 2.5);
-        add(word, "literal", 0);
+      if ((contextual || counts) && correct && (!choices.size || correctKnown) && /^[a-z]{3,24}$/.test(word) && (mode === "auto" || mode === "plain")) {
+        const known=choices.size>0;
+        for (const key of nearby(word)) for (const item of keys.plain.get(key)) add(item, "edit", known?7:2.5);
+        if(!known) add(word, "literal", 0);
       } else if (correct && !choices.size && word.length >= 3 && /^[a-z]+$/.test(word) &&
           (mode === "auto" || mode === "plain")) {
         for (const [key, values] of keys.plain) {
@@ -132,11 +140,11 @@ export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
       }
     }
     if (!choices.size) add(word, "literal");
-    if (contextual && choices.size > 16) {
+    if ((contextual || counts) && choices.size > maxCandidates) {
       const ranked = [...choices.values()].sort((a,b)=> a.penalty-b.penalty || (unigrams.get(b.word)??0)-(unigrams.get(a.word)??0) || a.word.localeCompare(b.word,"vi"));
       const literal = choices.get(word);
-      const keep = ranked.slice(0, literal ? 15 : 16);
-      if (literal && !keep.includes(literal)) keep.push(literal);
+      const keep=ranked.slice(0,maxCandidates);
+      if(literal&&!keep.includes(literal))keep[keep.length-1]=literal;
       choices.clear(); for (const c of keep) choices.set(c.word,c);
     }
     return { input, choices, audit };
@@ -185,12 +193,15 @@ export function createIME(sentences = demoCorpus, { contextual = false } = {}) {
     return { text: cqn.join(""), cvss: cvss.join(""), tokens };
   }
 
+  const frequent=[...unigrams.keys()].sort((a,b)=>unigrams.get(b)-unigrams.get(a)||a.localeCompare(b,"vi")).slice(0,256);
   function predictNext(text, { limit = 5, ...options } = {}) {
     if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError("invalid suggestion limit");
     const parts = partsOf(restore(text, options).text.replace(/[\p{Zs}\t]+$/u, ""));
     const last = parts.at(-1);
     const previous = last && isWord(last) ? last.toLowerCase() : BOS;
-    return Array.from(unigrams.keys(), word => ({ word, probability: probability(previous, word) }))
+    const older=previous&&parts.length>=3&&!boundary(parts.at(-2))&&isWord(parts.at(-3))?parts.at(-3).toLowerCase():BOS;
+    const pool=contextual&&limit<=256?new Set([...frequent,...(bigrams.get(previous)?.keys()??[]),...(triples.get(pairKey(older,previous))?.keys()??[])]):unigrams.keys();
+    return Array.from(pool, word => ({ word, probability: contextual?contextualProbability(older,previous,word):probability(previous,word) }))
       .sort((a, b) => b.probability - a.probability || a.word.localeCompare(b.word, "vi")).slice(0, limit);
   }
   return { restore, predictNext };
