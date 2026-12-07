@@ -1,4 +1,4 @@
-import { DEFAULT_MODEL, createIME, createContextIME, evaluateText, decode, formatTrits, forwardBackward, parseTrits, recover, trainNGram } from "../src/index.js";
+import { DEFAULT_MODEL, createIME, createContextIME, KiFa, readVerifiedModel, evaluateText, decode, formatTrits, forwardBackward, parseTrits, recover, trainNGram } from "../src/index.js";
 import { decodeFrame, encodeFrame, inspectFrame } from "../packages/codec/index.js";
 
 const byId = id => document.getElementById(id);
@@ -7,6 +7,8 @@ const typing = byId("typing");
 const method = byId("method");
 const ime = createIME();
 const contextIME = createContextIME();
+let vcor=null;
+const MAX_MODEL=24*1024*1024;
 const reference = ["-------0000++++000----", "0000++++++000----0000", "++0000-----000+++++"];
 const model = { ...DEFAULT_MODEL, weight: 0.35, ngram: trainNGram(reference.map(parseTrits), { order: 3 }) };
 const canvas = byId("scope");
@@ -141,20 +143,20 @@ function showIME() {
   const mode = byId("ime-mode").value;
   const options = { mode, correct: byId("correct").checked };
   // Preserve legacy mixed/explicit key decoding; contextual lattice targets plain text.
-  const enhanced = byId("ime-algorithm").value === "context" && mode === "plain";
-  const engine = enhanced ? contextIME : ime;
-  const out = engine.restore(typing.value, options);
+  const choice=byId("ime-algorithm").value,enhanced=choice!=="legacy"&&mode==="plain",useVcor=enhanced&&choice==="vcor"&&vcor;
+  const engine=enhanced?contextIME:ime;
+  const out=useVcor?vcor.process(typing.value,options):engine.restore(typing.value,options);
   byId("cqn").textContent = out.text || "—";
   byId("cvss").textContent = out.cvss || "—";
   const edits = out.tokens.filter(t => t.source === "edit").length;
   const ambiguous = out.tokens.filter(t => t.candidates.length > 1).length;
-  byId("ime-detail").textContent = (enhanced ? "Trigram" : "Bigram") + " · " + out.tokens.length + " âm tiết/từ · " + edits + " đề xuất sửa ký tự · " + ambiguous + " vị trí nhiều ứng viên (không phải tỷ lệ sai).";
+  byId("ime-detail").textContent = (useVcor?"Vcorplus · Trigram":enhanced?"Trigram mẫu":"Bigram") + " · " + out.tokens.length + " âm tiết/từ · " + edits + " đề xuất sửa ký tự · " + ambiguous + " vị trí nhiều ứng viên (không phải tỷ lệ sai).";
   showIMEScore();
   const explanations = out.tokens.filter(t => t.cvss?.candidates.length > 1);
   ambiguity.textContent = explanations.map(t => t.input + " → " + t.cvss.candidates.join(" / ")).join(" · ");
   ambiguity.hidden = !explanations.length;
   const suggestions = byId("suggestions");
-  const buttons = engine.predictNext(typing.value, { ...options, limit: 3 }).map(({ word }) => {
+  const buttons = (useVcor?vcor.predict(typing.value,{...options,limit:3}):engine.predictNext(typing.value,{...options,limit:3})).map(({ word }) => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = word;
@@ -171,6 +173,21 @@ function showIME() {
   suggestions.replaceChildren(...buttons);
 }
 
+async function loadVcor(){
+ const status=byId("vcor-status"),button=byId("vcor-load");button.disabled=true;status.textContent="Đang tải mô hình tĩnh và kiểm tra SHA-256…";
+ try{
+  const base=new URL("../models/",import.meta.url),m=await fetch(new URL("vcorplus-manifest.json",base),{cache:"no-cache",redirect:"error"});if(!m.ok)throw Error("manifest unavailable");
+  const manifest=await m.json();if(manifest.schema!=="kifa-model-manifest-v1"||!Number.isSafeInteger(manifest.bytes)||manifest.bytes<1||manifest.bytes>MAX_MODEL)throw Error("manifest invalid");
+  const response=await fetch(new URL("vcorplus.json",base),{redirect:"error"});if(!response.ok||!response.body)throw Error("model unavailable");
+  const reader=response.body.getReader(),bytes=new Uint8Array(manifest.bytes);let offset=0;
+  while(true){const {done,value}=await reader.read();if(done)break;if(offset+value.length>bytes.length){await reader.cancel();throw Error("model size mismatch");}bytes.set(value,offset);offset+=value.length;}
+  if(offset!==bytes.length)throw Error("model size mismatch");
+  vcor=new KiFa({model:await readVerifiedModel(bytes,manifest.sha256),smoothing:manifest.smoothing});
+  status.textContent="Vcorplus 1.0.0 · Mô hình đã nạp, SHA-256 khớp manifest. Xem báo cáo benchmark.";
+  byId("ime-algorithm").value="vcor";byId("ime-mode").value="plain";showIME();
+ }catch{status.textContent="Chưa có mô hình Vcorplus hợp lệ hoặc tải thất bại. Đang dùng mẫu; chưa tuyên bố huấn luyện 20M.";}
+ finally{button.disabled=false;}
+}
 function showIMEScore() {
   const reference = byId("ime-reference").value;
   const score = byId("ime-score");
@@ -246,6 +263,8 @@ byId("signal-reset").addEventListener("click", () => {
   showSignal();
 });
 typing.addEventListener("input", showIME);
+byId("vcor-load").addEventListener("click",loadVcor);
+byId("ime-algorithm").addEventListener("change",()=>{if(byId("ime-algorithm").value==="vcor"&&!vcor)byId("vcor-status").textContent="Chưa nạp mô hình Vcorplus; nhấn nút nạp. Kết quả hiện dùng mẫu."});
 byId("ime-reference").addEventListener("input", showIMEScore);
 for (const id of ["ime-mode", "correct", "ime-algorithm"]) byId(id).addEventListener("change", showIME);
 byId("ime-reset").addEventListener("click", () => {

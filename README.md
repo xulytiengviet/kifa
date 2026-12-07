@@ -4,9 +4,12 @@
 
 KiFa triển khai **Ternary Dijkstra–Viterbi N-Gram Huffman** để khôi phục chuỗi trit nhiễu, ước lượng độ tin cậy của từng vị trí và đóng gói chuỗi đã khôi phục. Ứng dụng tiếng Việt nối bộ gõ Telex, VNI, chữ không dấu và bộ chuyển đổi CVNSS4.0 với cùng lõi tam phân.
 
-Nhánh `main` chứa **KiFa 0.2.0-rc.1 · Bản đánh giá công khai**, gồm giao diện DevOS Desktop và SDK nén KTF1 độc lập cho Node.js 20+ và trình duyệt. Lõi, SDK và CLI chạy ngoại tuyến, có 0 phụ thuộc npm lúc chạy. GitHub Pages lấy nguồn từ `gh-pages`. Bản RC được công khai theo quyết định của người quản lý dự án, chưa được chứng nhận pentest độc lập và không phải Stable. Quy trình nghiệm thu chính thức vẫn yêu cầu báo cáo pentest đạt toàn bộ phạm vi đã thống nhất cho đúng commit. [Hồ sơ nghiệm thu](docs/security-review.md) · [Tích hợp SDK](packages/codec/README.md)
+Nhánh `main` chứa **KiFa 0.3.0-rc.1 · Bản đánh giá công khai**, gồm giao diện DevOS Desktop và SDK nén KTF1 độc lập cho Node.js 20+ và trình duyệt. Lõi, SDK và CLI chạy ngoại tuyến, có 0 phụ thuộc npm lúc chạy. GitHub Pages lấy nguồn từ `gh-pages`. Bản RC được công khai theo quyết định của người quản lý dự án, chưa được chứng nhận pentest độc lập và không phải Stable. Quy trình nghiệm thu chính thức vẫn yêu cầu báo cáo pentest đạt toàn bộ phạm vi đã thống nhất cho đúng commit. [Hồ sơ nghiệm thu](docs/security-review.md) · [Tích hợp SDK](packages/codec/README.md)
 
 [Trang công khai hiện hành](https://xulytiengviet.github.io/kifa/) · [Ứng dụng](https://xulytiengviet.github.io/kifa/#ung-dung)
+
+## Data Intelligence · Vcorplus-20M
+Nguồn khóa [Vcorplus 1.0.0](https://github.com/xulytiengviet/Vcorplus/tree/12755876b4e60dd2d1e502696ea312471c023020), SHA-256 manifest `50a66f01521b5384aae5275b1fb32f87d9b7ea3fd5278d2df4f0a38a2d9a0bf5`. Train 19.196.879 từ; validation 399.152; test 403.969. Pipeline xác minh shard, chia âm tiết từ segmented, đếm và cắt bảng N-gram; chọn smoothing trên validation, đánh giá test riêng theo nguồn. [Model card](models/README.md) · [SDK ngôn ngữ](docs/language-sdk.md) · [CI model](https://github.com/xulytiengviet/kifa/actions/workflows/vcorplus.yml). Chỉ khi có artifact mô hình và báo cáo thực tế mới tuyên bố đã huấn luyện. Kho dữ liệu chủ yếu Wikipedia, không phải GOLD lỗi chính tả.
 
 ## Dùng trong trình duyệt
 

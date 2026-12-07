@@ -1,6 +1,6 @@
 {
   "name": "kifa-tdvnh",
-  "version": "0.2.0-rc.1",
+  "version": "0.3.0-rc.1",
   "private": true,
   "type": "module",
   "description": "Thuật toán KiFa cho tín hiệu tam phân, SDK nén KTF1 và bộ gõ tiếng Việt theo ngữ cảnh",
@@ -10,6 +10,11 @@
       "types": "./packages/codec/index.d.ts",
       "import": "./packages/codec/index.js",
       "default": "./packages/codec/index.js"
+    },
+    "./language": {
+      "types": "./src/language.d.ts",
+      "import": "./src/language.js",
+      "default": "./src/language.js"
     }
   },
   "bin": {
@@ -23,11 +28,21 @@
     "release:pages": "node scripts/release.mjs pages",
     "bench": "node examples/benchmark.js",
     "demo": "node examples/vietnamese.js",
-    "bench:ime": "node examples/ime-benchmark.js"
+    "bench:ime": "node examples/ime-benchmark.js",
+    "bench:vcor": "node scripts/benchmark-vcor.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "author": "Long Ngo",
-  "license": "MIT"
+  "license": "MIT",
+  "files": [
+    "src",
+    "vendor",
+    "packages/codec",
+    "bin",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ]
 }
