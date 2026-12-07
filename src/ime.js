@@ -83,7 +83,7 @@ export function createIME(sentences = demoCorpus, { contextual = false, counts =
   }
   const editIndex = new Map();
   const deletes = word => new Set([word, ...Array.from(word, (_, i) => word.slice(0,i)+word.slice(i+1))]);
-  if (contextual) for (const key of keys.plain.keys()) if (/^[a-z]{2,24}$/.test(key)) for (const variant of deletes(key)) indexWord(editIndex, variant, key);
+  if (contextual || counts) for (const key of keys.plain.keys()) if (/^[a-z]{2,24}$/.test(key)) for (const variant of deletes(key)) indexWord(editIndex, variant, key);
   function nearby(word) {
     const found = new Set();
     for (const variant of deletes(word)) for (const key of editIndex.get(variant) ?? []) if (oneEdit(word,key)) found.add(key);
@@ -127,7 +127,7 @@ export function createIME(sentences = demoCorpus, { contextual = false, counts =
           }
         }
       }
-      if (contextual && correct && (!choices.size || correctKnown) && /^[a-z]{3,24}$/.test(word) && (mode === "auto" || mode === "plain")) {
+      if ((contextual || counts) && correct && (!choices.size || correctKnown) && /^[a-z]{3,24}$/.test(word) && (mode === "auto" || mode === "plain")) {
         const known=choices.size>0;
         for (const key of nearby(word)) for (const item of keys.plain.get(key)) add(item, "edit", known?7:2.5);
         if(!known) add(word, "literal", 0);
@@ -140,7 +140,7 @@ export function createIME(sentences = demoCorpus, { contextual = false, counts =
       }
     }
     if (!choices.size) add(word, "literal");
-    if (contextual && choices.size > maxCandidates) {
+    if ((contextual || counts) && choices.size > maxCandidates) {
       const ranked = [...choices.values()].sort((a,b)=> a.penalty-b.penalty || (unigrams.get(b.word)??0)-(unigrams.get(a.word)??0) || a.word.localeCompare(b.word,"vi"));
       const literal = choices.get(word);
       const keep=ranked.slice(0,maxCandidates);
