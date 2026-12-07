@@ -9,7 +9,7 @@ const kifa=new KiFa({model,smoothing:manifest.smoothing});
 console.log(kifa.restore("toi dang nghien cuu tieng viet").text);
 console.log(kifa.correct("toi yeu tiengg viet"));
 ```
-API normalize, process, restore, correct, predict, evaluate, explain. Plain uses model; other modes retain legacy. Optional correctKnown experimental, high edit penalty. Protects common URLs, emails, mixed identifiers and numeric patterns, not full NER. Offsets UTF-16 NFC. 4,000 UTF-16 units, 24 MiB serialized model. Model not bundled in npm tarball. Browser downloads static same-origin data on explicit request, not text. Built-in fallback is demo only.
+API normalize, process, restore, correct, predict, evaluate, explain. Plain uses model; other modes retain legacy. Optional correctKnown experimental, high edit penalty. Protects common URLs, emails, mixed identifiers and numeric patterns, not full NER. Offsets UTF-16 NFC. 4,000 UTF-16 units, 24 MiB serialized model. Model not bundled in npm tarball. Browser downloads static same-origin data automatically on opening Bộ gõ, not text. Default plain mode uses verified deployed Vcorplus; no silent sample fallback. Built-in fallback is demo only.
 ## Rebuild
 Clone pinned Vcorplus and run its verifier. In KiFa:
 ```sh

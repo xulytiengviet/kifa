@@ -184,3 +184,6 @@ Người phát hành kiểm tra báo cáo của commit bằng `npm run release:c
 - Quy ước gõ tiếng Việt. [Hướng dẫn UniKey](https://www.unikey.org/support/ukmanual.html)
 
 Lõi tìm kiếm, học, đóng gói và bộ gõ trong kho này được viết cho KiFa. Tệp converter được giữ nguyên theo bản cung cấp, SHA-256 `8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708`.
+
+## Published Vcorplus model — Public RC
+The actual trained model is committed at `models/vcorplus.json` (10,153,087 bytes, SHA-256 `6f5a03f8df70b3439027b907630ef9607ba9c764d67ab32fd3bbf7f8c71db0c3`), alongside manifest and full report. The browser automatically loads and verifies it when opening Bộ gõ; default plain mode uses this model, not a sample. Fail closed if model fails; sample only by explicit selection or other typing modes. Held-out sample 773 spans / 7,671 units: SER 8.02%, folded SER synthetic typo 2.18%, candidate recall 99.78%. Targets <5% and <2% not met. Model assets CC BY-SA 4.0 as described in models/README.md; source code MIT. This is not Stable.

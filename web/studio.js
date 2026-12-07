@@ -7,7 +7,8 @@ const typing = byId("typing");
 const method = byId("method");
 const ime = createIME();
 const contextIME = createContextIME();
-let vcor=null;
+let vcor=null, loading=null;
+const EXPECTED_VCOR_SHA="6f5a03f8df70b3439027b907630ef9607ba9c764d67ab32fd3bbf7f8c71db0c3";
 const MAX_MODEL=24*1024*1024;
 const reference = ["-------0000++++000----", "0000++++++000----0000", "++0000-----000+++++"];
 const model = { ...DEFAULT_MODEL, weight: 0.35, ngram: trainNGram(reference.map(parseTrits), { order: 3 }) };
@@ -144,13 +145,20 @@ function showIME() {
   const options = { mode, correct: byId("correct").checked };
   // Preserve legacy mixed/explicit key decoding; contextual lattice targets plain text.
   const choice=byId("ime-algorithm").value,enhanced=choice!=="legacy"&&mode==="plain",useVcor=enhanced&&choice==="vcor"&&vcor;
+  if(enhanced&&choice==="vcor"&&!vcor){
+    byId("cqn").textContent=byId("cvss").textContent="—";
+    byId("ime-detail").textContent="Chưa có kết quả: cần nạp mô hình Vcorplus đã kiểm chứng.";
+    byId("ime-score").textContent="Chưa có kết quả để đo.";
+    byId("suggestions").replaceChildren();ambiguity.hidden=true;
+    return;
+  }
   const engine=enhanced?contextIME:ime;
   const out=useVcor?vcor.process(typing.value,options):engine.restore(typing.value,options);
   byId("cqn").textContent = out.text || "—";
   byId("cvss").textContent = out.cvss || "—";
   const edits = out.tokens.filter(t => t.source === "edit").length;
   const ambiguous = out.tokens.filter(t => t.candidates.length > 1).length;
-  byId("ime-detail").textContent = (useVcor?"Vcorplus · Trigram":enhanced?"Trigram mẫu":"Bigram") + " · " + out.tokens.length + " âm tiết/từ · " + edits + " đề xuất sửa ký tự · " + ambiguous + " vị trí nhiều ứng viên (không phải tỷ lệ sai).";
+  byId("ime-detail").textContent = (useVcor?"Vcorplus-20M · Trigram":enhanced?"Trigram mẫu (đối chứng)":"Bigram mẫu (đối chứng)") + " · " + out.tokens.length + " âm tiết/từ · " + edits + " đề xuất sửa ký tự · " + ambiguous + " vị trí nhiều ứng viên (không phải tỷ lệ sai).";
   showIMEScore();
   const explanations = out.tokens.filter(t => t.cvss?.candidates.length > 1);
   ambiguity.textContent = explanations.map(t => t.input + " → " + t.cvss.candidates.join(" / ")).join(" · ");
@@ -173,24 +181,30 @@ function showIME() {
   suggestions.replaceChildren(...buttons);
 }
 
-async function loadVcor(){
+function loadVcor(){
+ if(vcor)return Promise.resolve(vcor);
+ if(loading)return loading;
+ loading=loadVcorOnce().finally(()=>{loading=null;});return loading;
+}
+async function loadVcorOnce(){
  const status=byId("vcor-status"),button=byId("vcor-load");button.disabled=true;status.textContent="Đang tải mô hình tĩnh và kiểm tra SHA-256…";
  try{
   const base=new URL("../models/",import.meta.url),m=await fetch(new URL("vcorplus-manifest.json",base),{cache:"no-cache",redirect:"error"});if(!m.ok)throw Error("manifest unavailable");
-  const manifest=await m.json();if(manifest.schema!=="kifa-model-manifest-v1"||!Number.isSafeInteger(manifest.bytes)||manifest.bytes<1||manifest.bytes>MAX_MODEL)throw Error("manifest invalid");
+  const manifest=await m.json();if(manifest.schema!=="kifa-model-manifest-v1"||!Number.isSafeInteger(manifest.bytes)||manifest.bytes<1||manifest.bytes>MAX_MODEL||manifest.sha256!==EXPECTED_VCOR_SHA)throw Error("manifest invalid");
   const response=await fetch(new URL("vcorplus.json",base),{redirect:"error"});if(!response.ok||!response.body)throw Error("model unavailable");
   const reader=response.body.getReader(),bytes=new Uint8Array(manifest.bytes);let offset=0;
   while(true){const {done,value}=await reader.read();if(done)break;if(offset+value.length>bytes.length){await reader.cancel();throw Error("model size mismatch");}bytes.set(value,offset);offset+=value.length;}
   if(offset!==bytes.length)throw Error("model size mismatch");
   vcor=new KiFa({model:await readVerifiedModel(bytes,manifest.sha256),smoothing:manifest.smoothing});
-  status.textContent="Vcorplus 1.0.0 · Mô hình đã nạp, SHA-256 khớp manifest. Xem báo cáo benchmark.";
-  byId("ime-algorithm").value="vcor";byId("ime-mode").value="plain";showIME();
- }catch{status.textContent="Chưa có mô hình Vcorplus hợp lệ hoặc tải thất bại. Đang dùng mẫu; chưa tuyên bố huấn luyện 20M.";}
+  status.textContent="ĐÃ NẠP · Vcorplus-20M 1.0.0 · SHA-256 hợp lệ · 10,15 MB · xử lý cục bộ.";
+  showIME();return vcor;
+ }catch{status.textContent="Lỗi nạp mô hình Vcorplus. Nhấn Thử nạp lại. Không tự động chuyển sang corpus mẫu.";showIME();}
  finally{button.disabled=false;}
 }
 function showIMEScore() {
   const reference = byId("ime-reference").value;
   const score = byId("ime-score");
+  if(byId("cqn").textContent==="—"){score.textContent="Chưa có kết quả để đo.";return;}
   if (!reference.trim() || !typing.value.trim()) { score.textContent = "Chưa có văn bản đối chứng — chưa đo."; return; }
   try {
     const m = evaluateText(byId("cqn").textContent,reference);
@@ -238,6 +252,7 @@ function activate(tab) {
     byId(item.getAttribute("aria-controls")).hidden = !active;
   }
   if (tab === tabs[0]) drawChart();
+  if(tab.id==="tab-ime"&&!vcor)loadVcor();
 }
 for (const tab of tabs) {
   tab.addEventListener("click", () => activate(tab));
@@ -264,14 +279,15 @@ byId("signal-reset").addEventListener("click", () => {
 });
 typing.addEventListener("input", showIME);
 byId("vcor-load").addEventListener("click",loadVcor);
-byId("ime-algorithm").addEventListener("change",()=>{if(byId("ime-algorithm").value==="vcor"&&!vcor)byId("vcor-status").textContent="Chưa nạp mô hình Vcorplus; nhấn nút nạp. Kết quả hiện dùng mẫu."});
+byId("ime-algorithm").addEventListener("change",()=>{if(byId("ime-algorithm").value==="vcor"&&!vcor)loadVcor();});
 byId("ime-reference").addEventListener("input", showIMEScore);
 for (const id of ["ime-mode", "correct", "ime-algorithm"]) byId(id).addEventListener("change", showIME);
 byId("ime-reset").addEventListener("click", () => {
   typing.value = typing.defaultValue;
-  byId("ime-mode").value = "auto";
-  byId("correct").checked = false;
-  byId("ime-algorithm").value = "context";
+  byId("ime-mode").value = "plain";
+  byId("correct").checked = true;
+  byId("ime-algorithm").value = "vcor";
+  if(!vcor)loadVcor();
   byId("ime-reference").value = "";
   showIME();
 });
