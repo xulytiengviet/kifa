@@ -46,5 +46,5 @@ def main():
                 for j,x in enumerate(p):assert abs(x-sum(v for v,s in paths if s[t]==j)/z)<1e-10
                 if name=='posterior':assert abs(p[r['states'][t]]-max(p))<1e-10
     for f in data['frames']:assert decode(f['hex'])==f['x']
-    print(f"CONFORMANCE PASS: {len(data['cases'])} exhaustive finite-state cases; {len(data['frames'])} JS/Python KTF1 vectors; C MAP {len(data[\'cases\']) if native else 0} cases.")
+    print(f"CONFORMANCE PASS: {len(data['cases'])} exhaustive finite-state cases; {len(data['frames'])} JS/Python KTF1 vectors; C MAP {len(data['cases']) if native else 0} cases.")
 if __name__=='__main__':main()
