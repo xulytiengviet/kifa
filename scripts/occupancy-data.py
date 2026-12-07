@@ -9,7 +9,11 @@ for name,expected in FILES.items():
     hashes[name]=hashlib.sha256(raw).hexdigest()
     rows=[]
     with (ROOT/name).open(newline="",encoding="utf-8-sig") as fh:
-        for r in csv.DictReader(fh):
+        reader=csv.reader(fh);header=next(reader)
+        assert header==["date","Temperature","Humidity","Light","CO2","HumidityRatio","Occupancy"]
+        for row in reader:
+            assert len(row)==8 and row[0].isdigit()
+            r=dict(zip(header,row[1:]))
             assert r["date"] not in seen, "duplicate timestamp across splits"
             seen.add(r["date"]);y=int(r["Occupancy"]);assert y in (0,1)
             rows.append([float(r["Light"]),float(r["CO2"]),y])
