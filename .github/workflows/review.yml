@@ -28,6 +28,21 @@ jobs:
           KIFA_TSC="$RUNNER_TEMP/kifa-types/node_modules/typescript/bin/tsc" npm run test:package -- --types
           KIFA_TSC="$RUNNER_TEMP/kifa-types/node_modules/typescript/bin/tsc" npm run test:language-package -- --types
       - if: matrix.node == 22
+        run: npm run test:conformance
+      - if: matrix.node == 22
+        run: npm run test:fuzz -- 1000000
+      - if: matrix.node == 22
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: LuisM78/Occupancy-detection-data
+          ref: ba2b1d7b53a71292ff61b867d3e16f0e539c7eb6
+          path: .occupancy-upstream
+          persist-credentials: false
+      - if: matrix.node == 22
+        run: |
+          python3 scripts/occupancy-data.py .occupancy-upstream "$RUNNER_TEMP/occupancy.json"
+          node examples/occupancy-benchmark.mjs "$RUNNER_TEMP/occupancy.json"
+      - if: matrix.node == 22
         run: npm run bench:signal
       - if: matrix.node == 22
         run: npm run bench:ime

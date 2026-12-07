@@ -58,3 +58,5 @@ export function signalToText(observations, model = DEFAULT_MODEL, { ime = create
 export {posteriorDecode,fitSignal,selectSignalModel,EdgeFilter,TritQuantizer,signalMetrics} from "./signal.js";
 export {packPacket,unpackPacket,packStream,unpackStream} from "./transport.js";
 export {postprocessText} from "./postprocess.js";
+
+export {solveSequence,GENERAL_LIMITS,KifaError} from "./general.js";

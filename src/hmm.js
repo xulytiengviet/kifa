@@ -77,9 +77,12 @@ function maximize(counts, old) {
 }
 
 export function baumWelch(sequences, initialModel = DEFAULT_MODEL, { iterations = 15, tolerance = 1e-7 } = {}) {
-  if (!Number.isSafeInteger(iterations) || iterations < 0) throw new RangeError("invalid iterations");
+  if (!Number.isSafeInteger(iterations) || iterations < 0 || iterations > 100) throw new RangeError("invalid iterations");
   if (!Number.isFinite(tolerance) || tolerance < 0) throw new RangeError("invalid tolerance");
-  const data = Array.from(sequences);
+  const data=[];let total=0;
+  for(const seq of sequences){if(data.length>=4096||(total+=seq.length)>250000)throw new RangeError("EM training budget");data.push(seq);}
+  const memory=initialModel.weight?Math.max(1,(initialModel.ngram?.order??1)-1):1;
+  if(total*3**memory*(iterations+1)>50_000_000)throw new RangeError("EM work budget");
   if (!data.some(sequence => sequence.length > 0)) throw new RangeError("need at least one observation");
   let model = structuredClone(initialModel);
   let step = expectation(data, model);
