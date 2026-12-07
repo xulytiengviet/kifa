@@ -62,9 +62,9 @@ function residualDecode(p,adapter,n){
 }
 // Caller supplies and authenticates dictionary/adapter; SHA checks integrity, not authenticity.
 export async function reconstructEncode(input,{shared,adapter}={}){
- input=bytes(input);if(input.length>MAX)throw RangeError("input budget");input=input.slice();let mode=0,payload=input,side=new Uint8Array(32);
+ input=bytes(input);if(input.length>MAX)throw RangeError("input budget");input=Uint8Array.from(input);let mode=0,payload=input,side=new Uint8Array(32);
  const choose=(m,p,id=new Uint8Array(32))=>{if(p.length<payload.length){mode=m;payload=p;side=id;}};
- if(shared!==undefined){const raw=bytes(shared);if(raw.length>8+4096*256)throw Error("dictionary byte budget");const snapshot=raw.slice(),d=dictionary(snapshot);choose(1,recipe(input,d),await digest(snapshot));}
+ if(shared!==undefined){const raw=bytes(shared);if(raw.length>8+4096*256)throw Error("dictionary byte budget");const snapshot=Uint8Array.from(raw),d=dictionary(snapshot);choose(1,recipe(input,d),await digest(snapshot));}
  const per=periodic(input);if(per)choose(2,per);
  try{const s=td.decode(input);if(eq(te.encode(s),input)&&/^[a-z ]+$/.test(s)){choose(3,b27encode(s));}
  if(adapter){const id=adapterId(adapter),c=adapter.encode(s);if(typeof c==="string"&&c.length<=MAX&&/^[a-z ]+$/.test(c)&&adapter.decode(c)===s&&eq(te.encode(s),input))choose(4,b27encode(c),id);const r=cvnssResidual(s,adapter);if(r)choose(5,r,id);}}
@@ -72,9 +72,9 @@ export async function reconstructEncode(input,{shared,adapter}={}){
  const frame=new Uint8Array(HEADER+payload.length);frame.set(te.encode("KRF1"));frame[4]=mode;new DataView(frame.buffer).setUint32(5,input.length);frame.set(side,9);frame.set(await digest(input),41);frame.set(payload,HEADER);return frame;
 }
 export async function reconstructDecode(frame,{shared,adapter}={}){
- bytes(frame);if(frame.length<HEADER||frame.length>HEADER+MAX||!magic(frame,"KRF1"))throw Error("frame bounds");frame=frame.slice();const n=new DataView(frame.buffer).getUint32(5),mode=frame[4],side=frame.subarray(9,41),p=frame.subarray(HEADER);if(n>MAX)throw Error("output budget");let out;
+ bytes(frame);if(frame.length<HEADER||frame.length>HEADER+MAX||!magic(frame,"KRF1"))throw Error("frame bounds");frame=Uint8Array.from(frame);const n=new DataView(frame.buffer).getUint32(5),mode=frame[4],side=frame.subarray(9,41),p=frame.subarray(HEADER);if(n>MAX)throw Error("output budget");let out;
  if(mode!==1&&mode!==4&&mode!==5&&side.some(Boolean))throw Error("unexpected side information");
- if(mode===0)out=p.slice();else if(mode===1){const raw=bytes(shared);if(raw.length>8+4096*256)throw Error("dictionary byte budget");const snapshot=raw.slice();const d=dictionary(snapshot);if(!eq(await digest(snapshot),side))throw Error("dictionary digest mismatch");out=expand(p,d,n);}
+ if(mode===0)out=p.slice();else if(mode===1){const raw=bytes(shared);if(raw.length>8+4096*256)throw Error("dictionary byte budget");const snapshot=Uint8Array.from(raw);const d=dictionary(snapshot);if(!eq(await digest(snapshot),side))throw Error("dictionary digest mismatch");out=expand(p,d,n);}
  else if(mode===2){if(!p.length||p.length>64||p.length>=n)throw Error("period bounds");out=Uint8Array.from({length:n},(_,i)=>p[i%p.length]);}
  else if(mode===3||mode===4){const s=b27decode(p);if(mode===4){if(!eq(adapterId(adapter),side))throw Error("converter digest mismatch");out=te.encode(adapter.decode(s));}else out=te.encode(s);}
  else if(mode===5){if(!eq(adapterId(adapter),side))throw Error("converter digest mismatch");out=residualDecode(p,adapter,n);}

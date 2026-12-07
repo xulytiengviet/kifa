@@ -6,7 +6,7 @@ const quant=x=>x>0?1:x<0?-1:0;
 const shift=(h,x)=>{h.shift();h.push(x);};
 export function neuralPredictor(model){
  if(!(model instanceof Uint8Array)||model.length!==N||MAGIC.some((v,i)=>model[i]!==v)||model.subarray(5).some(x=>x>2))throw RangeError("neural model");
- const m=model.slice(),h=[3,3,3,3],offset=5+W*I;
+ const m=Uint8Array.from(model),h=[3,3,3,3],offset=5+W*I;
  // Precompute every context, deterministic small lookup derived from actual weights.
  const table=new Uint8Array(256);
  for(let q=0;q<256;q++){const ctx=[q>>6,(q>>4)&3,(q>>2)&3,q&3],a=hidden(m,ctx);a.push(1);table[q]=best([0,1,2].map(k=>a.reduce((s,v,j)=>s+v*(m[offset+k*(W+1)+j]-1),0)));}

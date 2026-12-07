@@ -204,3 +204,5 @@ footer { border-top: 1px solid var(--edge); }
 .ime-result { border: 1px solid var(--edge); background: white; padding: .75rem; }
 .ime-result output { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media(max-width:540px){.nav nav{justify-content:flex-start;gap:.35rem .8rem;}}
+
+.table-scroll{max-width:100%;overflow-x:auto}.universal-output{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}#universal-framework textarea{width:100%;box-sizing:border-box}#universal-framework button{margin-top:0.5rem}

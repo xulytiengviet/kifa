@@ -3,7 +3,7 @@ import {sha256,hexDigest,equalBytes} from "./predictive.js";
 const CHUNK=4096,MAXTOTAL=16777216,MAXOBJECTS=16384,MAXMANIFEST=524288,te=new TextEncoder(),td=new TextDecoder("utf-8",{fatal:true});
 const hash=async b=>hexDigest(await sha256(b)),validId=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const validName=x=>typeof x==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$/.test(x)&&x!=="."&&x!=="..";
-const bytes=(b,max)=>{if(!(b instanceof Uint8Array)||b.length>max)throw RangeError("knowledge byte budget");return b.slice();};
+const bytes=(b,max)=>{if(!(b instanceof Uint8Array)||b.length>max)throw RangeError("knowledge byte budget");return Uint8Array.from(b);};
 function parse(raw){
  const r=JSON.parse(td.decode(raw));if(!r||r.schema!=="KKS1"||!Number.isSafeInteger(r.version)||r.version<0||r.version>0xffffffff||(r.version===0?r.parent!==null:!validId(r.parent))||!Array.isArray(r.files)||r.files.length>128)throw Error("manifest schema");
  let last="",total=0;const files=[];

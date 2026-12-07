@@ -19,6 +19,10 @@ try{
  writeFileSync(join(dir,"consumer.mjs"),[
  'import assert from "node:assert/strict";',
  'import {solveSequence} from "kifa-tdvnh/general";',
+ 'import {universalEncode,universalDecode} from "kifa-tdvnh/universal";',
+ 'import {hmmPredictor} from "kifa-tdvnh/predictive";',
+ 'import {KnowledgeStore} from "kifa-tdvnh/knowledge";',
+ 'const store=new KnowledgeStore();await store.publish([{name:"hmm",bytes:hmmPredictor()}]);const raw=new Uint8Array([1,2,3]);assert.deepEqual(await universalDecode(await universalEncode(raw,{models:[store.read("hmm")]}),{models:[store.read("hmm")]}),raw);',
  'assert.deepEqual(solveSequence({initial:[1],transition:[[1]],emission:[[1]]},[0]).states,[0]);',
  'import {KiFa,VCOR_REVISION,VCOR_MANIFEST,readVerifiedModel} from "kifa-tdvnh/language";',
  'import {createHash} from "node:crypto";',
@@ -32,7 +36,7 @@ try{
  ].join("\n"));
  run(process.execPath,["consumer.mjs"],dir);
  if(process.argv.includes("--types")){
-  writeFileSync(join(dir,"consumer.mts"),'import {KiFa,type Result,type Model} from "kifa-tdvnh/language";\ndeclare const model:Model;\nconst k=new KiFa({model,smoothing:[2,3]});\nconst r:Result=k.process("toi",{mode:"plain",correct:true});\nconsole.log(r.text);\n');
+  writeFileSync(join(dir,"consumer.mts"),'import {KiFa,type Result,type Model} from "kifa-tdvnh/language";\ndeclare const model:Model;\nconst k=new KiFa({model,smoothing:[2,3]});\nconst r:Result=k.process("toi",{mode:"plain",correct:true});\nconsole.log(r.text);\nimport {universalEncode,universalDecode} from "kifa-tdvnh/universal";\nimport {trainNeural} from "kifa-tdvnh/neural";\nimport {KnowledgeStore} from "kifa-tdvnh/knowledge";\nconst s=new KnowledgeStore();const m=trainNeural([[0,1,-1]]);const p=universalEncode(m,{models:[m]});p.then(f=>universalDecode(f,{models:[m]}));\nconsole.log(s.head);\n');
   const args=["--strict","--noEmit","--module","nodenext","--target","es2022","consumer.mts"];
   if(process.env.KIFA_TSC)run(process.execPath,[process.env.KIFA_TSC,...args],dir);else run("tsc",args,dir);
  }
