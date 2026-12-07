@@ -22,3 +22,4 @@ No held-out text redistribution. CI stages assets in data branch. Targets SER <5
 
 ## SDK distribution acceptance
 Run `npm run test:language-package` to exercise the private package from a fresh consumer directory without network access; `-- --types` additionally checks declarations. CI checks Node 20/22/24 on Linux and Node 22 on Windows/macOS. This is not a public npm release. Model artifacts are not included in the package. A separately reviewed distribution policy is required for the supplied converter.\n
+For model promotion run `npm run gate:quality`. Its nonzero exit status must not be bypassed or reported as Stable. RC model may remain available with transparent benchmark. Verify model hash and rerun browser checks before replacing the published model.

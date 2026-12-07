@@ -31,7 +31,8 @@
     "bench:ime": "node examples/ime-benchmark.js",
     "bench:vcor": "node scripts/benchmark-vcor.mjs",
     "test:language-package": "node scripts/check-language.mjs",
-    "test:vcor-release": "node scripts/check-vcor-release.mjs"
+    "test:vcor-release": "node scripts/check-vcor-release.mjs",
+    "gate:quality": "node scripts/quality-gate.mjs"
   },
   "engines": {
     "node": ">=20"
