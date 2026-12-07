@@ -29,7 +29,8 @@
     "bench": "node examples/benchmark.js",
     "demo": "node examples/vietnamese.js",
     "bench:ime": "node examples/ime-benchmark.js",
-    "bench:vcor": "node scripts/benchmark-vcor.mjs"
+    "bench:vcor": "node scripts/benchmark-vcor.mjs",
+    "test:language-package": "node scripts/check-language.mjs"
   },
   "engines": {
     "node": ">=20"
