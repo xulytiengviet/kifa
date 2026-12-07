@@ -54,3 +54,7 @@ export function signalToText(observations, model = DEFAULT_MODEL, { ime = create
   const base27 = tritsToBase27(result.path);
   return { ...result, base27, ...ime.restore(base27, { mode: "cvss" }) };
 }
+
+export {posteriorDecode,fitSignal,selectSignalModel,EdgeFilter,TritQuantizer,signalMetrics} from "./signal.js";
+export {packPacket,unpackPacket,packStream,unpackStream} from "./transport.js";
+export {postprocessText} from "./postprocess.js";
