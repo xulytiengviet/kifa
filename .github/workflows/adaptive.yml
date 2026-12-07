@@ -1,0 +1,37 @@
+name: KiFa adaptive validation
+on:
+  push:
+    branches: [experiment/vcor-adaptive]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: xulytiengviet/Vcorplus
+          ref: 12755876b4e60dd2d1e502696ea312471c023020
+          path: .vcor-upstream
+          sparse-checkout: |
+            data/v1/validation
+            data/v1/test
+            data/v1/manifest.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: python3 scripts/sample-vcor.py .vcor-upstream/data/v1 "$RUNNER_TEMP/heldout.json"
+      - run: npm test
+      - run: node --max-old-space-size=4096 scripts/benchmark-adaptive.mjs models/vcorplus.json "$RUNNER_TEMP/heldout.json" "$RUNNER_TEMP/adaptive-report.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adaptive-report
+          path: ${{ runner.temp }}/adaptive-report.json
+          if-no-files-found: error
