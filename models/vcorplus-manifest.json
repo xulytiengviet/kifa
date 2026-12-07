@@ -1,0 +1,28 @@
+{
+  "schema": "kifa-model-manifest-v1",
+  "sha256": "6f5a03f8df70b3439027b907630ef9607ba9c764d67ab32fd3bbf7f8c71db0c3",
+  "bytes": 10153087,
+  "smoothing": [
+    30,
+    60
+  ],
+  "dataset": "Vcorplus-20M",
+  "version": "1.0.0",
+  "revision": "12755876b4e60dd2d1e502696ea312471c023020",
+  "training": {
+    "records": 365222,
+    "sentences": 940718,
+    "sourceTokens": {
+      "tatoeba": 265835,
+      "kubernetes": 41397,
+      "vie1934": 849661,
+      "uvw": 23938040
+    },
+    "observedTokens": 25094933,
+    "retainedTokens": 24566623,
+    "sourceWords": 19196879,
+    "pruned": true
+  },
+  "license": "CC-BY-SA-4.0",
+  "report": "vcorplus-report.json"
+}
