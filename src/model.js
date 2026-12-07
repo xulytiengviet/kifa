@@ -14,6 +14,7 @@ export function checkTrits(sequence) {
   if (!Array.isArray(sequence) && !(sequence instanceof Int8Array)) {
     throw new TypeError("expected a trit array or Int8Array");
   }
+  if (sequence.length > 1_048_576) throw new RangeError("trit array limit");
   for (const trit of sequence) {
     if (trit !== -1 && trit !== 0 && trit !== 1) throw new RangeError("expected trits -1, 0, +1");
   }
@@ -21,7 +22,7 @@ export function checkTrits(sequence) {
 }
 
 function checkOrder(order) {
-  if (!Number.isSafeInteger(order) || order < 1) throw new RangeError("order must be a positive integer");
+  if (!Number.isSafeInteger(order) || order < 1 || order > 5) throw new RangeError("order must be in [1,5]");
 }
 
 export function logAdd(a, b) {
@@ -49,7 +50,9 @@ export function trainNGram(sequences, { order = 3, alpha = 0.5 } = {}) {
   checkOrder(order);
   if (!Number.isFinite(alpha) || alpha <= 0) throw new RangeError("alpha must be positive");
   const counts = new Map([["", [0, 0, 0]]]);
+  let total=0, count=0;
   for (const sequence of sequences) {
+    if(++count>4096 || (total+=sequence.length)>2_000_000) throw new RangeError("training budget");
     let history = "";
     for (const trit of checkTrits(sequence)) {
       const digit = trit + 1;
@@ -82,6 +85,7 @@ export function compileModel(model = DEFAULT_MODEL) {
   if (ngram) {
     checkOrder(ngram.order);
     if (!ngram.rows || !Object.hasOwn(ngram.rows, "")) throw new RangeError("ngram needs a unigram row");
+    if(Object.keys(ngram.rows).length>121)throw new RangeError("ngram row budget");
     for (const [key, row] of Object.entries(ngram.rows)) {
       if (!/^[012]*$/.test(key) || key.length >= ngram.order) throw new RangeError("invalid ngram context");
       distribution(row, "ngram row");
@@ -120,6 +124,7 @@ export function compileModel(model = DEFAULT_MODEL) {
 
   return observations => {
     checkTrits(observations);
+    if(observations.length>16384||observations.length*3**memory>1048576)throw new RangeError("inference budget");
     return {
       start: "", length: observations.length,
       edges(time, history) {

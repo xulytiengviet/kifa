@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#b9c9cf">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <meta name="description" content="KiFa 0.4.0-rc.1: thuật toán khôi phục tín hiệu tam phân, HMM, N-gram, bộ gõ tiếng Việt CVNSS4.0 và SDK nén KTF1. Bản đánh giá công khai.">
+  <meta name="description" content="KiFa 0.5.0-rc.1: thuật toán khôi phục tín hiệu tam phân, HMM, N-gram, bộ gõ tiếng Việt CVNSS4.0 và SDK nén KTF1. Bản đánh giá công khai.">
   <link rel="canonical" href="https://xulytiengviet.github.io/kifa/">
-  <title>KiFa 0.4.0-rc.1 · Thuật toán tam phân và SDK KTF1</title>
+  <title>KiFa 0.5.0-rc.1 · Thuật toán tam phân và SDK KTF1</title>
   <link rel="stylesheet" href="./web/site.css">
   <script type="module" src="./web/studio.js"></script>
 </head>
@@ -16,7 +16,7 @@
   <a class="skip" href="#noi-dung">Đến nội dung</a>
   <header class="top"><div class="wrap nav">
     <a class="brand" href="#noi-dung"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>KiFa</a>
-    <nav aria-label="Điều hướng chính"><a href="#nguyen-ly">Giới thiệu</a><a href="#thuat-toan">Thuật toán</a><a href="#du-lieu">Dữ liệu</a><a href="#thu-nghiem">Studio</a><a href="#tab-ime">Bộ gõ</a><a href="#benchmark-vcor">Benchmark Bộ gõ</a><a href="#signal-benchmark">Tín hiệu</a><a href="#cach-dung">SDK</a><a href="#phat-hanh">Phát hành</a><a href="https://github.com/xulytiengviet/kifa">GitHub ↗</a></nav>
+    <nav aria-label="Điều hướng chính"><a href="#nguyen-ly">Giới thiệu</a><a href="#thuat-toan">Thuật toán</a><a href="#du-lieu">Dữ liệu</a><a href="#thu-nghiem">Studio</a><a href="#tab-ime">Bộ gõ</a><a href="#benchmark-vcor">Benchmark Bộ gõ</a><a href="#signal-benchmark">Tín hiệu</a><a href="#cach-dung">SDK</a><a href="#open-spec">Đặc tả</a><a href="#phat-hanh">Phát hành</a><a href="https://github.com/xulytiengviet/kifa">GitHub ↗</a></nav>
   </div></header>
   <main id="noi-dung" class="wrap desktop">
     <aside class="desktop-rail" aria-label="Lối tắt KiFa">
@@ -35,7 +35,7 @@
         <div class="bar"><span class="mini-icon" aria-hidden="true">K</span><span>kifa.exe</span><span class="window-tag">01 / CORE</span></div>
         <div class="window-body">
         <p class="kicker">Xử lý tín hiệu tam phân</p><p class="fine">Phát triển: Long Ngo · <a href="https://github.com/xulytiengviet/kifa/blob/main/LICENSE">MIT</a> (mã nguồn KiFa)</p>
-        <p class="fine">0.4.0-rc.1 · Bản đánh giá công khai</p>
+        <p class="fine">0.5.0-rc.1 · Bản đánh giá công khai</p>
         <h1 id="title">Thuật toán <strong>KiFa</strong></h1>
         <p class="lead">KiFa (Ternary Dijkstra–Viterbi N-Gram Huffman) kết hợp HMM và N-gram để tìm đường trạng thái tam phân có xác suất cao nhất (MAP), ước lượng hậu nghiệm và đóng gói chuỗi đã khôi phục thành KTF1. Bộ gõ tiếng Việt và cầu nối CVNSS4.0/Base27 là các ứng dụng của lõi này.</p>
         <div class="actions"><a class="button primary" href="#nguyen-ly">Xem nguyên lý ↓</a><a class="button" href="#thu-nghiem">Thử trên tín hiệu</a></div>
@@ -148,10 +148,10 @@ inspectFrame(frame).frameBytes; // 32 byte
 decodeFrame(frame);             // 240 trit</code></pre>
       </div>
     </section>
-    <section class="section" id="phat-hanh" aria-labelledby="release-title">
+    <section class="section" id="open-spec"><h2>KiFa Universal 0.5 — Open Specification</h2><div class="architecture"><article><h3>Toán học đúng</h3><p>HMM hữu hạn 1–64 trạng thái; MAP, posterior và chi phí tùy biến; ngữ nghĩa missing observation.</p></article><article><h3>Đặc tả và dữ liệu</h3><p>Đặc tả 0001–0005, KTF1/KTP1, dữ liệu thực có nguồn gốc và phân chia nhóm.</p></article><article><h3>SDK và kiểm chứng</h3><p>ESM/TypeScript, oracle Python vét cạn, fuzz codec và giới hạn tài nguyên. Chưa có native SDK hoặc chứng nhận bên ngoài.</p></article></div><p class="fine">Mục tiêu 90/100 chưa được xác nhận. RC được phép công khai; Stable cần toàn bộ cổng nghiệm thu. <a href="https://github.com/xulytiengviet/kifa/tree/main/spec">Open Specification ↗</a> · <a href="https://github.com/xulytiengviet/kifa/blob/main/docs/readiness.md">Readiness ↗</a></p></section><section class="section" id="phat-hanh" aria-labelledby="release-title">
       <h2 id="release-title">Phiên bản và phạm vi kiểm chứng</h2>
       <div class="architecture">
-        <article><h3>0.4.0-rc.1 · Bản đánh giá công khai</h3><p>Nhánh phát triển: main. Nguồn GitHub Pages: gh-pages. Đây là RC công khai, không phải Stable hay bản được chứng nhận pentest độc lập.</p></article>
+        <article><h3>0.5.0-rc.1 · Bản đánh giá công khai</h3><p>Nhánh phát triển: main. Nguồn GitHub Pages: gh-pages. Đây là RC công khai, không phải Stable hay bản được chứng nhận pentest độc lập.</p></article>
         <article><h3>Kiểm thử tái lập</h3><p>Chạy <code>npm test</code>, <code>npm run test:package</code>, <code>npm run test:browser</code> và <code>npm run bench</code>. <a href="https://github.com/xulytiengviet/kifa/actions">Kết quả CI theo commit ↗</a></p></article>
         <article><h3>Tài liệu chuẩn</h3><p><a href="https://github.com/xulytiengviet/kifa/blob/main/README.md">Đặc tả, kiến trúc và CLI ↗</a><br><a href="https://github.com/xulytiengviet/kifa/blob/main/docs/security-review.md">Nghiệm thu bảo mật ↗</a></p></article>
       </div>
@@ -159,5 +159,5 @@ decodeFrame(frame);             // 240 trit</code></pre>
     </section>
     </div>
   </main>
-  <footer><div class="wrap foot"><a class="task-start" href="#noi-dung"><span aria-hidden="true">▣</span> KiFa / Start</a><div class="task-links"><a href="#thu-nghiem">Studio</a><a href="#cach-dung">SDK</a></div><span class="task-status">0.4.0-rc.1 · Long Ngo · MIT (mã nguồn KiFa)</span><a href="https://github.com/xulytiengviet/kifa">Kho mã nguồn ↗</a></div></footer>
+  <footer><div class="wrap foot"><a class="task-start" href="#noi-dung"><span aria-hidden="true">▣</span> KiFa / Start</a><div class="task-links"><a href="#thu-nghiem">Studio</a><a href="#cach-dung">SDK</a></div><span class="task-status">0.5.0-rc.1 · Long Ngo · MIT (mã nguồn KiFa)</span><a href="https://github.com/xulytiengviet/kifa">Kho mã nguồn ↗</a></div></footer>
 </body></html>

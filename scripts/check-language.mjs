@@ -18,6 +18,8 @@ try{
  assert.equal(manifest.private,true);assert.deepEqual(Object.keys(manifest.dependencies??{}),[]);
  writeFileSync(join(dir,"consumer.mjs"),[
  'import assert from "node:assert/strict";',
+ 'import {solveSequence} from "kifa-tdvnh/general";',
+ 'assert.deepEqual(solveSequence({initial:[1],transition:[[1]],emission:[[1]]},[0]).states,[0]);',
  'import {KiFa,VCOR_REVISION,VCOR_MANIFEST,readVerifiedModel} from "kifa-tdvnh/language";',
  'import {createHash} from "node:crypto";',
  'const m={schema:"kifa-ngram-v1",dataset:"Vcorplus-20M",version:"1.0.0",revision:VCOR_REVISION,manifestSha256:VCOR_MANIFEST,words:[["",0],["tôi",9],["yêu",9]],bigrams:[[0,1,9],[1,2,9]],trigrams:[[0,0,1,9],[0,1,2,9]]};',
