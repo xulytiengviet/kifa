@@ -2,7 +2,7 @@
 
 KiFa triển khai **Ternary Dijkstra–Viterbi N-Gram Huffman** để khôi phục chuỗi trit nhiễu, ước lượng độ tin cậy của từng vị trí và đóng gói chuỗi đã khôi phục. Ứng dụng tiếng Việt nối bộ gõ Telex, VNI, chữ không dấu và bộ chuyển đổi CVNSS4.0 với cùng lõi tam phân.
 
-Nhánh này chứa **KiFa 0.2.0-rc.1**, bản đánh giá gồm giao diện DevOS và SDK nén KTF1 độc lập cho Node.js 20+ và trình duyệt. Lõi, SDK và CLI chạy ngoại tuyến, có 0 phụ thuộc npm lúc chạy. Điều kiện phát hành là báo cáo pentest đạt toàn bộ phạm vi đã thống nhất cho đúng commit. [Hồ sơ nghiệm thu](docs/security-review.md) · [Tích hợp SDK](packages/codec/README.md)
+Nhánh `main` chứa **KiFa 0.2.0-rc.1 · Bản đánh giá công khai**, gồm giao diện DevOS Desktop và SDK nén KTF1 độc lập cho Node.js 20+ và trình duyệt. Lõi, SDK và CLI chạy ngoại tuyến, có 0 phụ thuộc npm lúc chạy. GitHub Pages lấy nguồn từ `gh-pages`. Bản RC được công khai theo quyết định của người quản lý dự án, chưa được chứng nhận pentest độc lập và không phải Stable. Quy trình nghiệm thu chính thức vẫn yêu cầu báo cáo pentest đạt toàn bộ phạm vi đã thống nhất cho đúng commit. [Hồ sơ nghiệm thu](docs/security-review.md) · [Tích hợp SDK](packages/codec/README.md)
 
 [Trang công khai hiện hành](https://xulytiengviet.github.io/kifa/) · [Ứng dụng](https://xulytiengviet.github.io/kifa/#ung-dung)
 
@@ -12,12 +12,12 @@ Nhánh này chứa **KiFa 0.2.0-rc.1**, bản đánh giá gồm giao diện DevO
 - Chọn **Giải mã**, nhập `-0++` hoặc `-1,0,+1,+1`, rồi đổi giữa A*, Viterbi và Dijkstra. Đường bậc thang hiển thị quan sát và đường MAP. **Vị trí đổi** đếm chỗ hai chuỗi khác nhau. Muốn đo số lỗi thật cần một chuỗi sạch đối chiếu.
 - Chọn **Nén KTF1** để xem byte trước/sau, phần tiêu đề và kết quả so từng trit sau giải nén. Với 240 trit −1, khung thô chiếm 61 byte, khung Huffman chiếm 32 byte, gồm tiêu đề 16 byte.
 - Chọn **Bộ gõ** và thử `tooi ye6u tieng Vidf` ở chế độ **Tự nhận diện**. Chọn **CVNSS4.0** rồi nhập `ses` để xem cả hai cách đọc. Bấm một gợi ý để nối âm tiết tiếp theo.
-- Trang dùng cùng mã nguồn với CLI. Dữ liệu nhập và quá trình suy luận ở trên thiết bị. Từ thư mục gốc của nhánh đánh giá, chạy `python -m http.server 8000 --bind 127.0.0.1` rồi mở `http://127.0.0.1:8000/`.
+- Trang dùng cùng mã nguồn với CLI. Dữ liệu nhập và quá trình suy luận ở trên thiết bị. Từ thư mục gốc của nhánh `main`, chạy `python -m http.server 8000 --bind 127.0.0.1` rồi mở `http://127.0.0.1:8000/`.
 
 ## Chạy ngay
 
 ~~~sh
-git clone --branch review/codec-sdk-devos-0.2 https://github.com/xulytiengviet/kifa.git
+git clone --branch main https://github.com/xulytiengviet/kifa.git
 cd kifa
 npm test
 npm run test:package
@@ -158,11 +158,11 @@ Benchmark dùng 24 chuỗi sạch để học N-gram và 32 chuỗi kiểm tra �
 
 Gộp các đường đã khôi phục vào một khung cho **388 byte** ở dạng Huffman và **628 byte** ở dạng thô, tính cả tiêu đề. Các số liệu này mô tả bộ tín hiệu tổng hợp có hạt giống cố định. Chất lượng gõ tiếng Việt trên corpus độc lập và độ chính xác trên dữ liệu cảm biến thực tế chưa được đo. [Mã tái lập benchmark](examples/benchmark.js)
 
-## Đánh giá trước phát hành
+## Kiểm thử và phát hành
 
-`npm test` chạy các đối chiếu thuật toán, kiểm tra KTF1, CLI và điều kiện nghiệm thu. `npm run test:package` đóng gói và cài tarball vào dự án ESM riêng ở chế độ ngoại tuyến. Thêm `-- --types` khi có TypeScript. `npm run test:browser` kiểm tra giao diện thật tại 1280, 390 và 320 px ở địa chỉ loopback dưới tiền tố `/kifa/`. Đặt `KIFA_BROWSER` tới Chromium/Chrome nếu lệnh `google-chrome` không có trong PATH. Trong CI các job chỉ có quyền đọc nội dung kho.
+`npm test` chạy các đối chiếu thuật toán, kiểm tra KTF1, CLI và điều kiện nghiệm thu. `npm run test:package` đóng gói và cài tarball vào dự án ESM riêng ở chế độ ngoại tuyến. Thêm `-- --types` khi có TypeScript. `npm run test:browser` kiểm tra giao diện thật tại 1280, 390 và 320 px ở địa chỉ loopback dưới tiền tố `/kifa/`. Đặt `KIFA_BROWSER` tới Chromium/Chrome nếu lệnh `google-chrome` không có trong PATH. Trong CI các job chỉ có quyền đọc nội dung kho. CI chạy khi mở pull request hoặc cập nhật `main`; kết quả phải đối chiếu theo từng commit.
 
-Người phát hành kiểm tra báo cáo của commit bằng `npm run release:check -- /path/to/report.json`. Lệnh yêu cầu SHA-256 đã được người nghiệm thu duyệt từ kênh riêng. Chỉ khi tất cả ca đều đạt và mọi phát hiện đã được đóng, luồng `release:pages` mới cập nhật đồng thời `main` và `gh-pages`. Tài liệu nghiệm thu nêu phạm vi của cổng cục bộ và quyền ghi trực tiếp trên GitHub. [Quy trình nghiệm thu](docs/security-review.md)
+Người phát hành kiểm tra báo cáo của commit bằng `npm run release:check -- /path/to/report.json`. Lệnh yêu cầu SHA-256 đã được người nghiệm thu duyệt từ kênh riêng. Chỉ khi tất cả ca đều đạt và mọi phát hiện đã được đóng, luồng `release:pages` mới cập nhật đồng thời `main` và `gh-pages`. Tài liệu nghiệm thu nêu phạm vi của cổng cục bộ và quyền ghi trực tiếp trên GitHub. Ngoại lệ công khai RC không thay thế nghiệm thu chính thức. SDK vẫn là gói private, cài từ tarball, chưa phát hành lên npm. [Quy trình nghiệm thu](docs/security-review.md)
 
 ## Tài liệu tham khảo
 

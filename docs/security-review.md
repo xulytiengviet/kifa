@@ -1,6 +1,6 @@
 # Nghiệm thu bảo mật KiFa
 
-Bản `0.2.0-rc.1` dành cho đánh giá trên nhánh riêng. Điều kiện đưa ra sử dụng là **100% ca pentest trong phạm vi đã thống nhất đạt**, mỗi ca có bằng chứng và mọi phát hiện đã được khắc phục, kiểm tra lại trên đúng commit. Người phụ trách nghiệm thu xác nhận phạm vi, kết quả và bằng chứng. Tỷ lệ này có mẫu số là số ca đã thống nhất. Kiểm thử tự động của dự án cung cấp bằng chứng kỹ thuật bổ trợ.
+Bản **0.2.0-rc.1 · Bản đánh giá công khai** đã được phép công khai trên GitHub Pages theo quyết định của người quản lý dự án mà chưa có xác nhận pentest độc lập. Đây không phải bản Stable hoặc chứng nhận an toàn. Điều kiện nghiệm thu chính thức vẫn là **100% ca pentest trong phạm vi đã thống nhất đạt**, mỗi ca có bằng chứng và mọi phát hiện đã được khắc phục, kiểm tra lại trên đúng commit. Người phụ trách nghiệm thu xác nhận phạm vi, kết quả và bằng chứng. Tỷ lệ này có mẫu số là số ca đã thống nhất. Kiểm thử tự động của dự án cung cấp bằng chứng kỹ thuật bổ trợ.
 
 | Mã phạm vi tối thiểu | Đối tượng nghiệm thu |
 |---|---|
@@ -23,6 +23,6 @@ Lưu JSON UTF-8 ngoài checkout. Trường bắt buộc ở cấp gốc gồm `s
 2. Từ checkout sạch của đúng commit, chạy `npm run release:check -- /path/to/report.json`. Thiếu báo cáo, sửa nội dung, đổi commit, thiếu ca, ca trùng, ca chưa đạt hoặc phát hiện còn mở đều chặn luồng.
 3. Chỉ sau khi nghiệm thu, người được phép phát hành dùng `npm run release:pages -- /path/to/report.json`. Lệnh kiểm tra lại hồ sơ, chạy bộ test và thử cài tarball rồi cập nhật `main` và `gh-pages` trong một lần đẩy Git nguyên tử, không ép ghi đè. Lệnh này không phát hành gói npm.
 
-GitHub Pages đang lấy nguồn từ nhánh `gh-pages`. Cổng trên áp dụng cho lệnh phát hành của dự án. Lệnh đẩy Git trực tiếp của tài khoản có quyền ghi chịu sự quản lý của ruleset/branch protection trên GitHub. CI của nhánh đánh giá chỉ chạy kiểm tra, không có bước triển khai.
+GitHub Pages đang lấy nguồn từ nhánh `gh-pages`. Cổng trên áp dụng cho lệnh phát hành của dự án. Lệnh đẩy Git trực tiếp của tài khoản có quyền ghi chịu sự quản lý của ruleset/branch protection trên GitHub. CI trên pull request và khi cập nhật `main` chỉ chạy kiểm tra, không có bước triển khai. Công khai RC bằng cập nhật nhánh trực tiếp là ngoại lệ do người quản lý quyết định; không được ghi nhận như một lần nghiệm thu pentest.
 
 [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)

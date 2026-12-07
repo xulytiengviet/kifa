@@ -1,10 +1,10 @@
 # KiFa Codec SDK
 
-Bộ nén một khung KTF1 cho chuỗi trit cân bằng `−1, 0, +1`. SDK độc lập với mô hình HMM, bộ gõ và từ điển. Bản `0.2.0-rc.1` dành cho đánh giá trước phát hành. Dùng ESM trong Node.js 20+ hoặc trình duyệt hiện đại, có khai báo TypeScript đi kèm.
+Bộ nén một khung KTF1 cho chuỗi trit cân bằng `−1, 0, +1`. SDK độc lập với mô hình HMM, bộ gõ và từ điển. **KiFa 0.2.0-rc.1 · Bản đánh giá công khai**. Chưa được chứng nhận pentest độc lập, không phải Stable và chưa phát hành lên npm. Dùng ESM trong Node.js 20+ hoặc trình duyệt hiện đại, có khai báo TypeScript đi kèm.
 
 ## Tích hợp bản đánh giá
 
-Trong thư mục gốc của bản đánh giá, chạy `npm pack ./packages/codec`. Trong dự án tiêu thụ, chạy `npm install ./xulytiengviet-kifa-codec-0.2.0-rc.1.tgz` với đường dẫn thực tới tệp vừa tạo. Với trình duyệt, phục vụ `index.js` của SDK từ máy chủ của ứng dụng rồi nhập đường dẫn tương đối trong mô-đun ES. Tên gói trong ví dụ dùng cho bản cài từ tarball.
+Trong thư mục gốc của nhánh `main`, chạy `npm pack ./packages/codec`. Trong dự án tiêu thụ, chạy `npm install ./xulytiengviet-kifa-codec-0.2.0-rc.1.tgz` với đường dẫn thực tới tệp vừa tạo. Với trình duyệt, phục vụ `index.js` của SDK từ máy chủ của ứng dụng rồi nhập đường dẫn tương đối trong mô-đun ES. Tên gói trong ví dụ dùng cho bản cài từ tarball.
 
 ~~~js
 import { encodeFrame, inspectFrame, decodeFrame } from "@xulytiengviet/kifa-codec";
