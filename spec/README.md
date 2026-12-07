@@ -6,3 +6,5 @@ Author Long Ngo. MIT original text. Normative project draft, not ISO/RFC certifi
 [0007 Predictive reconstruction](0007-predictive.md).
 
 [0008 Ternary neural predictor](0008-neural.md).
+
+[0009 Content-addressed knowledge](0009-knowledge.md).

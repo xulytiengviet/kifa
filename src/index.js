@@ -66,3 +66,5 @@ export {trainDictionary,cvnssAdapter,reconstructEncode,reconstructDecode,RECONST
 export {trainPredictor,hmmPredictor,predictiveEncode,predictiveDecode,PREDICTIVE_LIMIT} from "./predictive.js";
 
 export {trainNeural,NEURAL_PROFILE} from "./neural.js";
+
+export {KnowledgeStore,KNOWLEDGE_LIMITS} from "./knowledge.js";

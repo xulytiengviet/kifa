@@ -210,3 +210,6 @@ KRP1 uses deterministic N-gram or integer HMM, modulo-three residual and KTF1. E
 
 ### v0.8 neural profile
 464-byte KPM1 tiny ternary autoregressive classifier, integer inference, deterministic training. Not Microsoft BitNet or a Transformer. [Neural profile](spec/0008-neural.md).
+
+### v0.9 knowledge profile
+KKS1 immutable SHA-256 chunks, versioned manifests, delta synchronization and transactional import. In-memory reference; no remote server. [Specification](spec/0009-knowledge.md).
