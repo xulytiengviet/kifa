@@ -1,4 +1,5 @@
-import { DEFAULT_MODEL, createIME, formatTrits, parseTrits, recover, trainNGram } from "../src/index.js";
+import { DEFAULT_MODEL, createIME, decode, formatTrits, forwardBackward, parseTrits, recover, trainNGram } from "../src/index.js";
+import { decodeFrame, encodeFrame, inspectFrame } from "../packages/codec/index.js";
 
 const byId = id => document.getElementById(id);
 const signal = byId("observed");
@@ -9,6 +10,33 @@ const reference = ["-------0000++++000----", "0000++++++000----0000", "++0000---
 const model = { ...DEFAULT_MODEL, weight: 0.35, ngram: trainNGram(reference.map(parseTrits), { order: 3 }) };
 const canvas = byId("scope");
 let traces = { observed: [], path: [] };
+const percent = new Intl.NumberFormat("vi", { style: "percent", maximumFractionDigits: 2 });
+
+function showPulse() {
+  const short = document.querySelector('input[name="pulse"]:checked').value === "short";
+  const observed = parseTrits(short ? "--0--" : "---000---");
+  const mid = Math.floor(observed.length / 2);
+  const { path } = decode(observed, DEFAULT_MODEL);
+  const probability = forwardBackward(observed, DEFAULT_MODEL).posterior[mid][path[mid] + 1];
+  const grid = byId("pulse-grid");
+  grid.replaceChildren();
+  for (const [title, className, values] of [["Quan sát", "observation", observed], ["Suy ra", "estimate", path]]) {
+    const label = document.createElement("span");
+    label.textContent = title;
+    const cells = document.createElement("div");
+    cells.className = "pulse-row " + className;
+    values.forEach((v, i) => {
+      const cell = document.createElement("span");
+      cell.className = i === mid ? "trit center" : "trit";
+      cell.textContent = ["−1", "0", "+1"][v + 1];
+      cells.append(cell);
+    });
+    grid.append(label, cells);
+  }
+  byId("pulse-result").textContent = (short ? "Xung đơn được làm phẳng." : "Đoạn ba mẫu 0 được giữ lại.") +
+    " Tại mẫu " + (mid + 1) + ", xác suất hậu nghiệm của mức " + ["−1", "0", "+1"][path[mid] + 1] +
+    " là " + percent.format(probability) + ".";
+}
 
 function drawChart() {
   const { width, height } = canvas.getBoundingClientRect();
@@ -23,8 +51,8 @@ function drawChart() {
   const x = i => count === 1 ? (left + right) / 2 : left + i * (right - left) / Math.max(1, count - 1);
   const y = v => bottom - (v + 1) * (bottom - top) / 2;
   ctx.font = '10px "IBM Plex Mono", Consolas, monospace';
-  ctx.strokeStyle = "#34564d";
-  ctx.fillStyle = "#b0c8bc";
+  ctx.strokeStyle = "#506276";
+  ctx.fillStyle = "#cad7e3";
   for (const v of [-1, 0, 1]) {
     ctx.beginPath();
     ctx.moveTo(left, y(v));
@@ -36,7 +64,7 @@ function drawChart() {
   const ticks = Math.min(count, width < 320 ? 4 : 6);
   for (let t = 0; t < ticks; t++) {
     const i = Math.round(t * (count - 1) / Math.max(1, ticks - 1));
-    ctx.strokeStyle = "#25483e";
+    ctx.strokeStyle = "#354759";
     ctx.beginPath();
     ctx.moveTo(x(i), top);
     ctx.lineTo(x(i), bottom);
@@ -63,8 +91,8 @@ function drawChart() {
       ctx.fill();
     }
   }
-  drawSteps(traces.path, "#88e7b5", 3.2, []);
-  drawSteps(traces.observed, "#f6bf77", 1.65, [4, 4]);
+  drawSteps(traces.path, "#81e1ee", 3.2, []);
+  drawSteps(traces.observed, "#ffd285", 1.65, [4, 4]);
 }
 
 function showSignal() {
@@ -72,10 +100,11 @@ function showSignal() {
   let message = "";
   let observed = [];
   try {
+    if (signal.value.length > signal.maxLength) throw new RangeError("length");
     observed = parseTrits(signal.value);
     if (observed.length > 256) message = "Bản thử hiển thị tối đa 256 trit. CLI hỗ trợ chuỗi dài hơn.";
   } catch {
-    message = "Nhập dạng -0++ hoặc -1,0,+1,+1.";
+    message = "Nhập tối đa 256 trit, dạng -0++ hoặc -1,0,+1,+1.";
   }
   signal.setAttribute("aria-invalid", String(Boolean(message)));
   error.textContent = message;
@@ -96,13 +125,22 @@ function showSignal() {
 }
 
 function showIME() {
+  const ambiguity = byId("ambiguity");
+  if (typing.value.length > typing.maxLength) {
+    typing.setAttribute("aria-invalid", "true");
+    byId("cqn").textContent = byId("cvss").textContent = "—";
+    byId("suggestions").replaceChildren();
+    ambiguity.textContent = "Bàn thử nhận tối đa " + typing.maxLength + " ký tự.";
+    ambiguity.hidden = false;
+    return;
+  }
+  typing.setAttribute("aria-invalid", "false");
   const mode = byId("ime-mode").value;
   const options = { mode, correct: byId("correct").checked };
   const out = ime.restore(typing.value, options);
   byId("cqn").textContent = out.text || "—";
   byId("cvss").textContent = out.cvss || "—";
   const explanations = out.tokens.filter(t => t.cvss?.candidates.length > 1);
-  const ambiguity = byId("ambiguity");
   ambiguity.textContent = explanations.map(t => t.input + " → " + t.cvss.candidates.join(" / ")).join(" · ");
   ambiguity.hidden = !explanations.length;
   const suggestions = byId("suggestions");
@@ -123,7 +161,38 @@ function showIME() {
   suggestions.replaceChildren(...buttons);
 }
 
-const tabs = [byId("tab-signal"), byId("tab-ime")];
+const codecInput = byId("codec-input");
+const codecMode = byId("codec-mode");
+function showCodec() {
+  const status = byId("codec-status");
+  try {
+    if (codecInput.value.length > codecInput.maxLength) throw new RangeError("length");
+    const trits = parseTrits(codecInput.value);
+    const limits = { maxTrits: 1200, maxFrameBytes: 2048 };
+    const frame = encodeFrame(trits, { mode: codecMode.value, ...limits });
+    const raw = encodeFrame(trits, { mode: "raw", ...limits });
+    const info = inspectFrame(frame, limits);
+    const restored = decodeFrame(frame, limits);
+    const matches = restored.length === trits.length && restored.every((v, i) => v === trits[i]);
+    byId("codec-size").textContent = info.frameBytes + " byte";
+    byId("codec-raw").textContent = raw.length + " byte";
+    byId("codec-header").textContent = info.headerBytes + " byte";
+    status.textContent = (info.mode === "huffman" ? "Huffman khối" : "Đóng gói thô") + " · " +
+      (matches ? "Khớp " + info.tritCount + "/" + trits.length + " trit sau giải nén." : "Chuỗi đọc lại khác đầu vào.");
+    codecInput.setAttribute("aria-invalid", "false");
+  } catch {
+    for (const id of ["codec-size", "codec-raw", "codec-header"]) byId(id).textContent = "—";
+    status.textContent = "Nhập tối đa 1.200 trit dạng -0++ hoặc -1,0,+1.";
+    codecInput.setAttribute("aria-invalid", "true");
+  }
+}
+function resetCodec() {
+  codecInput.value = "-".repeat(240);
+  codecMode.value = "auto";
+  showCodec();
+}
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
 function activate(tab) {
   for (const item of tabs) {
     const active = item === tab;
@@ -138,16 +207,17 @@ for (const tab of tabs) {
   tab.addEventListener("keydown", event => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const target = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[1] : tabs[1 - tabs.indexOf(tab)];
+    const offset = event.key === "ArrowLeft" ? -1 : 1;
+    const target = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) :
+      tabs[(tabs.indexOf(tab) + offset + tabs.length) % tabs.length];
     activate(target);
     target.focus();
   });
 }
-byId("try-ime").addEventListener("click", () => {
-  activate(tabs[1]);
-  byId("thu-nghiem").scrollIntoView({ block: "nearest" });
-  typing.focus({ preventScroll: true });
-});
+for (const radio of document.querySelectorAll('input[name="pulse"]')) radio.addEventListener("change", showPulse);
+codecInput.addEventListener("input", showCodec);
+codecMode.addEventListener("change", showCodec);
+byId("codec-reset").addEventListener("click", resetCodec);
 signal.addEventListener("input", showSignal);
 method.addEventListener("change", showSignal);
 byId("signal-reset").addEventListener("click", () => {
@@ -164,5 +234,7 @@ byId("ime-reset").addEventListener("click", () => {
   showIME();
 });
 new ResizeObserver(drawChart).observe(canvas.parentElement);
+showPulse();
+resetCodec();
 showSignal();
 showIME();

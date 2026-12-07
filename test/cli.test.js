@@ -42,3 +42,18 @@ test("CLI exposes all input channels and suggestions", () => {
   assert.equal(ime.text, "tôi yêu tiếng Việt");
   assert.equal(JSON.parse(run("predict", "sinh", "--limit", "1"))[0].word, "viên");
 });
+
+test("CLI pack and unpack enforce explicit byte and trit budgets before writing output", t => {
+  const dir = mkdtempSync(join(tmpdir(), "kifa-budget-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const frame = join(dir, "candidate.ktf");
+  const low = call("pack", "-0+", frame, "--max-trits", "2");
+  assert.equal(low.status, 1);
+  assert.throws(() => readFileSync(frame), { code: "ENOENT" });
+  run("pack", "-0+", frame, "--max-trits", "3", "--max-bytes", "14");
+  assert.equal(run("unpack", frame, "--max-trits", "3", "--max-bytes", "14"), "-0+");
+  assert.equal(call("unpack", frame, "--max-bytes", "13").status, 1);
+  assert.equal(call("unpack", frame, "--max-trits", "2").status, 1);
+  assert.equal(call("unpack", frame, "--max-bytes", "1e6").status, 1);
+  assert.equal(call("unpack", dir).status, 1);
+});

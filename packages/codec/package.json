@@ -1,0 +1,14 @@
+{
+  "name": "@xulytiengviet/kifa-codec",
+  "version": "0.2.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "KiFa KTF1 · Bộ nén tam phân cho Node.js và trình duyệt",
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./index.js", "default": "./index.js" }
+  },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "README.md"],
+  "repository": { "type": "git", "url": "https://github.com/xulytiengviet/kifa.git", "directory": "packages/codec" },
+  "engines": { "node": ">=20" }
+}

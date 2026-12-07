@@ -1,13 +1,20 @@
 {
   "name": "kifa-tdvnh",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "private": true,
   "type": "module",
-  "description": "Thuật toán KiFa cho giải mã tín hiệu tam phân, nén Huffman khối và bộ gõ tiếng Việt theo ngữ cảnh",
-  "exports": "./src/index.js",
+  "description": "Thuật toán KiFa cho tín hiệu tam phân, SDK nén KTF1 và bộ gõ tiếng Việt theo ngữ cảnh",
+  "exports": {
+    ".": "./src/index.js",
+    "./codec": { "types": "./packages/codec/index.d.ts", "import": "./packages/codec/index.js", "default": "./packages/codec/index.js" }
+  },
   "bin": { "kifa": "./bin/kifa.js" },
   "scripts": {
     "test": "node --test",
+    "test:package": "node scripts/check-package.mjs",
+    "test:browser": "node scripts/check-browser.mjs",
+    "release:check": "node scripts/release.mjs check",
+    "release:pages": "node scripts/release.mjs pages",
     "bench": "node examples/benchmark.js",
     "demo": "node examples/vietnamese.js"
   },
