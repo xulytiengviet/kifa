@@ -7,3 +7,5 @@ External data benchmark added: UCI Occupancy Detection 357 (Candanedo 2016, CC B
 CI run 47751922361: 44/44 tests, 160 JS/Python exhaustive cases, 160 C MAP cases, 300 JS/Python KTF1 vectors, 1,000,000 deterministic codec mutations (197,973 structurally accepted; 802,027 typed rejected; zero observed crashes), five jobs passed. UCI aggregate report: [occupancy-benchmark.json](../models/occupancy-benchmark.json). Posterior 644/12,417 errors, emission-only 640/12,417; no measured general superiority. Native C only Linux verified; JavaScript portability Windows/macOS/Linux. Not 90/100 yet.
 
 0.6 RC adds experimental KRF1/KRD1. Its new decoder requires separate independent security review and fuzzing; the previous KTF1 fuzz result is not KRF1 evidence. No 90/100 claim.
+
+0.6 reconstruction evidence: 49/49 tests, 5 CI jobs, 8 controlled exact roundtrips, matching supplied converter SHA-256. No independent KRF1 fuzz or security evaluation, no video reproduction, no Stable claim.

@@ -4,7 +4,7 @@
 
 KiFa triển khai **Ternary Dijkstra–Viterbi N-Gram Huffman** để khôi phục chuỗi trit nhiễu, ước lượng độ tin cậy của từng vị trí và đóng gói chuỗi đã khôi phục. Ứng dụng tiếng Việt nối bộ gõ Telex, VNI, chữ không dấu và bộ chuyển đổi CVNSS4.0 với cùng lõi tam phân.
 
-Nhánh `main` chứa **KiFa 0.5.0-rc.1 · Bản đánh giá công khai**, gồm giao diện DevOS Desktop và SDK nén KTF1 độc lập cho Node.js 20+ và trình duyệt. Lõi, SDK và CLI chạy ngoại tuyến, có 0 phụ thuộc npm lúc chạy. GitHub Pages lấy nguồn từ `gh-pages`. Bản RC được công khai theo quyết định của người quản lý dự án, chưa được chứng nhận pentest độc lập và không phải Stable. Quy trình nghiệm thu chính thức vẫn yêu cầu báo cáo pentest đạt toàn bộ phạm vi đã thống nhất cho đúng commit. [Hồ sơ nghiệm thu](docs/security-review.md) · [Tích hợp SDK](packages/codec/README.md)
+Nhánh `main` chứa **KiFa 0.6.0-rc.1 · Bản đánh giá công khai**, gồm giao diện DevOS Desktop và SDK nén KTF1 độc lập cho Node.js 20+ và trình duyệt. Lõi, SDK và CLI chạy ngoại tuyến, có 0 phụ thuộc npm lúc chạy. GitHub Pages lấy nguồn từ `gh-pages`. Bản RC được công khai theo quyết định của người quản lý dự án, chưa được chứng nhận pentest độc lập và không phải Stable. Quy trình nghiệm thu chính thức vẫn yêu cầu báo cáo pentest đạt toàn bộ phạm vi đã thống nhất cho đúng commit. [Hồ sơ nghiệm thu](docs/security-review.md) · [Tích hợp SDK](packages/codec/README.md)
 
 [Trang công khai hiện hành](https://xulytiengviet.github.io/kifa/) · [Ứng dụng](https://xulytiengviet.github.io/kifa/#ung-dung)
 
@@ -202,3 +202,5 @@ Native reference: [C11 MAP ABI](native/c/README.md), checked against the Python 
 
 ## KiFa 0.6 RC — Universal Adaptive Reconstruction
 [Research profile](docs/reconstruction.md) · [KRF1/KRD1 specification](spec/0006-reconstruction.md). Exact reconstruction with shared fixed blocks, sparse residual, bounded periodic recipe, Base27/KTF1 and reversible CVNSS4.0. Run npm run bench:reconstruction. No claim to reproduce Jan Sloot or exceed information bounds.
+
+Measured reconstruction: [8 exact roundtrips](models/reconstruction-benchmark.json), 49 tests and five CI jobs passed (47763091145). CVNSS converter SHA-256 matches supplied version 5.0.0-audit-safe. Shared exact 32768→1609 bytes plus 4104-byte KRD1; random 32768→32841; CVNSS residual 16966→8200, Brotli 480. Do not claim general superiority. 
