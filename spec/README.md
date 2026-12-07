@@ -4,3 +4,5 @@ Author Long Ngo. MIT original text. Normative project draft, not ISO/RFC certifi
 [KIFA-SPEC-0006: KRF1 reconstruction / KRD1 shared dictionary](0006-reconstruction.md) — experimental exact profile, independent of inference.
 
 [0007 Predictive reconstruction](0007-predictive.md).
+
+[0008 Ternary neural predictor](0008-neural.md).

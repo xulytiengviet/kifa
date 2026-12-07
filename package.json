@@ -1,6 +1,6 @@
 {
   "name": "kifa-tdvnh",
-  "version": "0.7.0-rc.1",
+  "version": "0.8.0-rc.1",
   "private": true,
   "type": "module",
   "description": "Thuật toán KiFa cho tín hiệu tam phân, SDK nén KTF1 và bộ gõ tiếng Việt theo ngữ cảnh",
@@ -35,6 +35,10 @@
     "./predictive": {
       "types": "./src/predictive.d.ts",
       "import": "./src/predictive.js"
+    },
+    "./neural": {
+      "types": "./src/neural.d.ts",
+      "import": "./src/neural.js"
     }
   },
   "bin": {

@@ -207,3 +207,6 @@ Measured reconstruction: [8 exact roundtrips](models/reconstruction-benchmark.js
 
 ### v0.7 predictive profile
 KRP1 uses deterministic N-gram or integer HMM, modulo-three residual and KTF1. Exact model SHA-256 and output SHA-256. [Specification](spec/0007-predictive.md).
+
+### v0.8 neural profile
+464-byte KPM1 tiny ternary autoregressive classifier, integer inference, deterministic training. Not Microsoft BitNet or a Transformer. [Neural profile](spec/0008-neural.md).

@@ -1,5 +1,6 @@
 // KRP1: deterministic prediction + modulo-three residual + KTF1.
 import {encodeFrame,decodeFrame} from "../packages/codec/index.js";
+import {neuralPredictor} from "./neural.js";
 export const PREDICTIVE_LIMIT=262144;
 const H=72,S=1024;
 const te=new TextEncoder();
@@ -33,6 +34,7 @@ export function predictor(model){
  let prior=rows[0].slice();const scale=x=>{const sum=x.reduce((a,b)=>a+b,0),p=x.map(v=>Math.floor(v*S/sum));p[best(x)]+=S-p.reduce((a,b)=>a+b,0);return p;};
  return {predict:()=>best([0,1,2].map(j=>prior.reduce((s,p,i)=>s+p*rows[4+i][j],0))),observe:v=>{const post=scale(prior.map((p,i)=>p*rows[4+i][v]));prior=scale([0,1,2].map(j=>post.reduce((s,p,i)=>s+p*rows[1+i][j],0)));}};
  }
+ if(m[4]===2)return neuralPredictor(m);
  throw RangeError("unknown predictor type");
 }
 export async function predictiveEncode(input,model){

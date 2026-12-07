@@ -64,3 +64,5 @@ export {solveSequence,GENERAL_LIMITS,KifaError} from "./general.js";
 export {trainDictionary,cvnssAdapter,reconstructEncode,reconstructDecode,RECONSTRUCTION_LIMITS} from "./reconstruction.js";
 
 export {trainPredictor,hmmPredictor,predictiveEncode,predictiveDecode,PREDICTIVE_LIMIT} from "./predictive.js";
+
+export {trainNeural,NEURAL_PROFILE} from "./neural.js";
