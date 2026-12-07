@@ -56,6 +56,8 @@ function main([action, reportPath, ...extra]) {
     run(process.execPath, ["scripts/check-package.mjs"]);
     run(process.execPath, ["scripts/conformance.mjs"]);
     run(process.execPath, ["scripts/fuzz-codec.mjs", "1000000"]);
+    run(process.execPath, ["scripts/conformance-predictive.mjs"]);
+    run(process.execPath, ["scripts/fuzz-reconstruction.mjs", "100000"]);
     run(process.execPath, ["scripts/quality-gate.mjs"]);
     run(process.execPath, ["scripts/stable-gate.mjs", process.env.KIFA_READINESS_REPORT ?? ""]);
     run("git", ["push", "--atomic", "origin", commit + ":refs/heads/main", commit + ":refs/heads/gh-pages"]);

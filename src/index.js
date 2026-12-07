@@ -62,3 +62,11 @@ export {postprocessText} from "./postprocess.js";
 export {solveSequence,GENERAL_LIMITS,KifaError} from "./general.js";
 
 export {trainDictionary,cvnssAdapter,reconstructEncode,reconstructDecode,RECONSTRUCTION_LIMITS} from "./reconstruction.js";
+
+export {trainPredictor,hmmPredictor,predictiveEncode,predictiveDecode,PREDICTIVE_LIMIT} from "./predictive.js";
+
+export {trainNeural,NEURAL_PROFILE} from "./neural.js";
+
+export {KnowledgeStore,KNOWLEDGE_LIMITS} from "./knowledge.js";
+
+export {bytesToPredictiveTrits,universalEncode,universalDecode,knowledgeOptions} from "./universal.js";

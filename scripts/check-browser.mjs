@@ -30,7 +30,7 @@ const server = createServer(async (request, response) => {
   }
   const path = pathname === "/kifa/" ? "index.html" : pathname.replace(/^\/kifa\//, "");
   const source = pathname === "/checks.js" ? new URL("scripts/browser-checks.js", root) :
-    (pathname.startsWith("/kifa/") && /^(index\.html|web\/(studio\.js|site\.css)|src\/[\w-]+\.js|vendor\/cvnss4-converter\.js|packages\/codec\/index\.js|models\/vcorplus(?:-manifest|-report)?\.json)$/.test(path) ? new URL(path, root) : null);
+    (pathname.startsWith("/kifa/") && /^(index\.html|web\/(studio\.js|universal-studio\.js|site\.css)|src\/[\w-]+\.js|vendor\/cvnss4-converter\.js|packages\/codec\/index\.js|models\/vcorplus(?:-manifest|-report)?\.json)$/.test(path) ? new URL(path, root) : null);
   if (!source || request.method !== "GET") { response.writeHead(404).end(); return; }
   try {
     const data = await readFile(source);
@@ -51,7 +51,7 @@ try {
   browser.on("exit", code => fail(new Error("browser exited " + code + "\n" + diagnostic)));
   timeout = setTimeout(() => fail(new Error("browser timeout\n" + diagnostic)), 45000);
   await result;
-  console.log("Chromium UI passed at 1280, 390 and 320 px: pulses, decoding, SDK round-trip, IME, tabs, inputs and page width.");
+  console.log("Chromium UI passed at 1280, 390 and 320 px: pulses, decoding, SDK round-trip, IME, universal exact byte reconstruction, tabs, inputs and page width.");
 } finally {
   clearTimeout(timeout);
   if (browser?.pid && browser.exitCode === null && browser.signalCode === null) {

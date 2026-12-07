@@ -3,6 +3,6 @@ message: "If you use KiFa, please cite this software."
 title: "KiFa: Finite-State Sequence Inference, Recovery and Ternary Compression"
 authors:
   - name: "Long Ngo"
-version: "0.5.0-rc.1"
+version: "1.0.0-rc.1"
 repository-code: "https://github.com/xulytiengviet/kifa"
 license: MIT

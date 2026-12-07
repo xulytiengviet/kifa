@@ -59,6 +59,9 @@ async function render(width) {
   fit();
   id("tab-ime").dispatchEvent(new win.KeyboardEvent("keydown", { key: "Home", bubbles: true }));
   check(doc.activeElement === id("tab-signal") && !id("panel-signal").hidden, "Home and focus");
+  enter("universal-input","hòa hoà iên yên 😀");id("universal-run").click();
+  const until=Date.now()+10000;while(id("universal-run").disabled&&Date.now()<until)await new Promise(r=>setTimeout(r,50));
+  check(text("universal-result").includes("PASS")&&text("universal-output")==="hòa hoà iên yên 😀","universal byte-exact browser demo: "+text("universal-result").slice(0,300));fit();
   check(!doc.querySelector("script:not([src])") && !doc.querySelector("[style]"), "self-contained policy");
   const ids = [...doc.querySelectorAll("[id]")].map(el => el.id);
   check(new Set(ids).size === ids.length, "unique document IDs");

@@ -1,9 +1,9 @@
 {
   "name": "kifa-tdvnh",
-  "version": "0.6.0-rc.1",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
-  "description": "Thuật toán KiFa cho tín hiệu tam phân, SDK nén KTF1 và bộ gõ tiếng Việt theo ngữ cảnh",
+  "description": "KiFa Universal Adaptive Sequence Inference and Ternary Information Processing Framework",
   "exports": {
     ".": "./src/index.js",
     "./codec": {
@@ -31,6 +31,22 @@
     "./reconstruction": {
       "types": "./src/reconstruction.d.ts",
       "import": "./src/reconstruction.js"
+    },
+    "./predictive": {
+      "types": "./src/predictive.d.ts",
+      "import": "./src/predictive.js"
+    },
+    "./neural": {
+      "types": "./src/neural.d.ts",
+      "import": "./src/neural.js"
+    },
+    "./knowledge": {
+      "types": "./src/knowledge.d.ts",
+      "import": "./src/knowledge.js"
+    },
+    "./universal": {
+      "types": "./src/universal.d.ts",
+      "import": "./src/universal.js"
     }
   },
   "bin": {
@@ -53,7 +69,10 @@
     "test:conformance": "node scripts/conformance.mjs",
     "test:fuzz": "node scripts/fuzz-codec.mjs",
     "gate:stable": "node scripts/stable-gate.mjs",
-    "bench:reconstruction": "node examples/reconstruction-bench.mjs"
+    "bench:reconstruction": "node examples/reconstruction-bench.mjs",
+    "test:predictive-conformance": "node scripts/conformance-predictive.mjs",
+    "test:fuzz-reconstruction": "node scripts/fuzz-reconstruction.mjs",
+    "bench:universal": "node examples/universal-benchmark.mjs"
   },
   "engines": {
     "node": ">=20"

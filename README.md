@@ -204,3 +204,15 @@ Native reference: [C11 MAP ABI](native/c/README.md), checked against the Python 
 [Research profile](docs/reconstruction.md) · [KRF1/KRD1 specification](spec/0006-reconstruction.md). Exact reconstruction with shared fixed blocks, sparse residual, bounded periodic recipe, Base27/KTF1 and reversible CVNSS4.0. Run npm run bench:reconstruction. No claim to reproduce Jan Sloot or exceed information bounds.
 
 Measured reconstruction: [8 exact roundtrips](models/reconstruction-benchmark.json), 49 tests and five CI jobs passed (47763091145). CVNSS converter SHA-256 matches supplied version 5.0.0-audit-safe. Shared exact 32768→1609 bytes plus 4104-byte KRD1; random 32768→32841; CVNSS residual 16966→8200, Brotli 480. Do not claim general superiority. 
+
+### v0.7 predictive profile
+KRP1 uses deterministic N-gram or integer HMM, modulo-three residual and KTF1. Exact model SHA-256 and output SHA-256. [Specification](spec/0007-predictive.md).
+
+### v0.8 neural profile
+464-byte KPM1 tiny ternary autoregressive classifier, integer inference, deterministic training. Not Microsoft BitNet or a Transformer. [Neural profile](spec/0008-neural.md).
+
+### v0.9 knowledge profile
+KKS1 immutable SHA-256 chunks, versioned manifests, delta synchronization and transactional import. In-memory reference; no remote server. [Specification](spec/0009-knowledge.md).
+
+## KiFa Universal 1.0 RC
+[Unified profile](spec/0010-universal.md): `universalEncode` chooses smallest full KRF1/KUF1 among supplied predictors and raw fallback; `knowledgeOptions` binds shared data to KKS1 snapshot. C11 predictive transform, 120 cross-language vectors and scoped reconstruction fuzz. External BitNet weights/LLM, hardware, independent pentest and external reproduction not complete. Public RC only.

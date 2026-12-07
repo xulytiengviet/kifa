@@ -9,3 +9,5 @@ CI run 47751922361: 44/44 tests, 160 JS/Python exhaustive cases, 160 C MAP cases
 0.6 RC adds experimental KRF1/KRD1. Its new decoder requires separate independent security review and fuzzing; the previous KTF1 fuzz result is not KRF1 evidence. No 90/100 claim.
 
 0.6 reconstruction evidence: 49/49 tests, 5 CI jobs, 8 controlled exact roundtrips, matching supplied converter SHA-256. No independent KRF1 fuzz or security evaluation, no video reproduction, no Stable claim.
+
+1.0 RC cumulative v0.7 predictive, v0.8 tiny ternary neural classifier, v0.9 in-memory versioned KKS1, 0010 unified exact bytes. C11 transform subset and targeted fuzz added. Stable gates remain closed pending independently verified reports; no claim of 90/100, actual BitNet deployment or production native SDK. 

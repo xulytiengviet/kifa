@@ -28,3 +28,5 @@ GitHub Pages đang lấy nguồn từ nhánh `gh-pages`. Cổng trên áp dụng
 [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
 
 Stable: thêm báo cáo readiness độc lập, digest được duyệt, 90/100 và các gate bắt buộc (spec/0005-release.md). RC exception không làm thay đổi điều kiện Stable.
+
+1.0 RC additional threat scope: KRP1/KPM1, KUF1, KRF1 mode 5, KKS1 snapshot import/replay and capacity, native C transform. No external review; SHA-256 integrity does not authenticate malicious sources. RC only. Buffer copies before asynchronous checks prevent mutable shared views. 
