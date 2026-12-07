@@ -1,5 +1,5 @@
 """Independent exhaustive finite-state oracle and KTF1 decoder; stdlib only."""
-import itertools,json,math,sys
+import itertools,json,math,sys,ctypes as C
 def decode(h):
     b=bytes.fromhex(h);assert b[:4]==b'KTF1';mode=b[4];n=int.from_bytes(b[5:9],'big');d=int.from_bytes(b[9:13],'big');offset=13;codes={}
     if mode:
@@ -18,6 +18,11 @@ def decode(h):
     assert not prefix and all(x==-1 for x in out[n:]);return out[:n]
 def main():
     data=json.load(sys.stdin)
+    native=None
+    if len(sys.argv)>1:
+        native=C.CDLL(sys.argv[1]).kifa_map_v1
+        native.argtypes=[C.c_size_t,C.c_size_t,C.POINTER(C.c_double),C.POINTER(C.c_double),C.POINTER(C.c_double),C.c_size_t,C.POINTER(C.c_int32),C.POINTER(C.c_int32),C.POINTER(C.c_double)]
+        native.restype=C.c_int
     for c in data['cases']:
         model,o=c['model'],c['o'];m=len(model['initial']);paths=[]
         for s in itertools.product(range(m),repeat=len(o)):
@@ -28,11 +33,18 @@ def main():
             paths.append((p,s))
         z=sum(p for p,_ in paths);pmax=max(p for p,_ in paths);found=tuple(c['map']['states'])
         assert math.isclose(dict((s,p) for p,s in paths)[found],pmax,rel_tol=1e-10)
+        if native:
+            k=len(model['emission'][0]);n=len(o)
+            dbl=lambda a:(C.c_double*len(a))(*a)
+            obs=(C.c_int32*n)(*[-1 if x is None else x for x in o]);out=(C.c_int32*n)();cost=C.c_double()
+            assert native(m,k,dbl(model['initial']),dbl(sum(model['transition'],[])),dbl(sum(model['emission'],[])),n,obs,out,C.byref(cost))==0
+            assert math.isclose(dict((s,p) for p,s in paths)[tuple(out)],pmax,rel_tol=1e-10)
+            assert abs(cost.value+math.log(pmax))<1e-10
         for name in ['map','posterior']:
             r=c[name];assert abs(r['logLikelihood']-math.log(z))<1e-10
             for t,p in enumerate(r['posterior']):
                 for j,x in enumerate(p):assert abs(x-sum(v for v,s in paths if s[t]==j)/z)<1e-10
                 if name=='posterior':assert abs(p[r['states'][t]]-max(p))<1e-10
     for f in data['frames']:assert decode(f['hex'])==f['x']
-    print(f"CONFORMANCE PASS: {len(data['cases'])} exhaustive finite-state cases; {len(data['frames'])} JS/Python KTF1 vectors.")
+    print(f"CONFORMANCE PASS: {len(data['cases'])} exhaustive finite-state cases; {len(data['frames'])} JS/Python KTF1 vectors; C MAP {len(data[\'cases\']) if native else 0} cases.")
 if __name__=='__main__':main()

@@ -63,6 +63,7 @@
     "README.md",
     "LICENSE",
     "NOTICE",
-    "spec"
+    "spec",
+    "native/c"
   ]
 }

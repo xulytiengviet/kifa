@@ -1,2 +1,4 @@
 # KIFA-SPEC-0004: conformance
 Run npm test, npm run test:conformance (Python3 stdlib), npm run test:fuzz -- 1000000, npm run bench:signal, npm run test:vcor-release. Conformance uses JS solver outputs checked against exhaustive enumeration in Python (160 cases, M2..4, T1..5, missing observations) and independent Python KTF1 decoding (300 deterministic vectors); no external assessor. Fuzzer mutates valid frames and generates malformed bytes; checks bounded output, typed rejection and accepted-frame roundtrip. Report exact counts/seed; zero crashes only within tested scope. Current oracle does not implement complete hostile-input validation; native interoperability and independent reproduction pending.
+
+On Linux, compile the separate C11 MAP implementation with warnings-as-errors and compare all 160 cases to exhaustive Python. C is a reference ABI subset, not a production SDK.

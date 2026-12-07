@@ -195,3 +195,5 @@ Quality promotion: `npm run gate:quality` checks the report against the actual m
 
 ## KiFa Universal 0.5 RC
 [Open specification](spec/README.md) · [Readiness](docs/readiness.md). General finite-state discrete HMM, MAP / posterior / cost objectives, missing observations, bounded resources. Ternary specialization remains. Run `npm run test:conformance` (Python oracle), `npm run test:fuzz -- 1000000`, `npm run gate:stable -- REPORT` (external approved evidence required). Owner RC exception is not Stable bypass. No claim of 90/100 yet.
+
+Native reference: [C11 MAP ABI](native/c/README.md), checked against the Python oracle on Linux. No native package registry release yet.
