@@ -213,3 +213,6 @@ KRP1 uses deterministic N-gram or integer HMM, modulo-three residual and KTF1. E
 
 ### v0.9 knowledge profile
 KKS1 immutable SHA-256 chunks, versioned manifests, delta synchronization and transactional import. In-memory reference; no remote server. [Specification](spec/0009-knowledge.md).
+
+## KiFa Universal 1.0 RC
+[Unified profile](spec/0010-universal.md): `universalEncode` chooses smallest full KRF1/KUF1 among supplied predictors and raw fallback; `knowledgeOptions` binds shared data to KKS1 snapshot. C11 predictive transform, 120 cross-language vectors and scoped reconstruction fuzz. External BitNet weights/LLM, hardware, independent pentest and external reproduction not complete. Public RC only.

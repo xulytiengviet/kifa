@@ -43,6 +43,12 @@ jobs:
           python3 scripts/occupancy-data.py .occupancy-upstream "$RUNNER_TEMP/occupancy.json"
           node examples/occupancy-benchmark.mjs "$RUNNER_TEMP/occupancy.json"
       - if: matrix.node == 22
+        run: npm run test:predictive-conformance
+      - if: matrix.node == 22
+        run: npm run test:fuzz-reconstruction -- 10000
+      - if: matrix.node == 22
+        run: npm run bench:universal -- .occupancy-upstream
+      - if: matrix.node == 22
         run: npm run bench:reconstruction
       - if: matrix.node == 22
         run: npm run bench:signal

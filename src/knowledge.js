@@ -1,6 +1,6 @@
 // Content-addressed immutable memory store; no filesystem/network side effects.
 import {sha256,hexDigest,equalBytes} from "./predictive.js";
-const CHUNK=4096,MAXTOTAL=4194304,MAXOBJECTS=4096,MAXMANIFEST=262144,te=new TextEncoder(),td=new TextDecoder("utf-8",{fatal:true});
+const CHUNK=4096,MAXTOTAL=16777216,MAXOBJECTS=16384,MAXMANIFEST=524288,te=new TextEncoder(),td=new TextDecoder("utf-8",{fatal:true});
 const hash=async b=>hexDigest(await sha256(b)),validId=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const validName=x=>typeof x==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$/.test(x)&&x!=="."&&x!=="..";
 const bytes=(b,max)=>{if(!(b instanceof Uint8Array)||b.length>max)throw RangeError("knowledge byte budget");return b.slice();};
@@ -14,7 +14,7 @@ function parse(raw){
 function refs(r){return new Set(r.files.flatMap(f=>f[2]));}
 export class KnowledgeStore{
  #objects=new Map();#head=null;#manifest=null;#size=0;#max;
- constructor({maxBytes=16*1024*1024}={}){if(!Number.isSafeInteger(maxBytes)||maxBytes<CHUNK||maxBytes>64*1024*1024)throw RangeError("store budget");this.#max=maxBytes;}
+ constructor({maxBytes=32*1024*1024}={}){if(!Number.isSafeInteger(maxBytes)||maxBytes<CHUNK||maxBytes>64*1024*1024)throw RangeError("store budget");this.#max=maxBytes;}
  get head(){return this.#head;}
  get version(){return this.#manifest===null?null:this.#manifest.parsed.version;}
  get stats(){return {objects:this.#objects.size,bytes:this.#size,head:this.#head,version:this.version};}

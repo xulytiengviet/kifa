@@ -68,3 +68,5 @@ export {trainPredictor,hmmPredictor,predictiveEncode,predictiveDecode,PREDICTIVE
 export {trainNeural,NEURAL_PROFILE} from "./neural.js";
 
 export {KnowledgeStore,KNOWLEDGE_LIMITS} from "./knowledge.js";
+
+export {bytesToPredictiveTrits,universalEncode,universalDecode,knowledgeOptions} from "./universal.js";
