@@ -12,8 +12,8 @@ export function validateModel(m){
   for(const [rows,k] of [[m.bigrams,2],[m.trigrams,3]]){let last=-1;for(const r of rows){if(!Array.isArray(r)||r.length!==k+1||!int(r[k],1,40000000))throw new TypeError("ngram row");let code=0;for(let i=0;i<k;i++){if(!int(r[i],i===k-1?1:0,m.words.length-1))throw new TypeError("word ID");code=code*m.words.length+r[i];}if(code<=last)throw new TypeError("duplicate or unordered ngram");last=code;}}
   return m;
 }
-export function createVcorIME(model,{smoothing=[2,3],contextual=true,maxCandidates=24,correctKnown=false}={}){
- return createIME([],{counts:validateModel(model),contextual,smoothing,maxCandidates,correctKnown});
+export function createVcorIME(model,{smoothing=[2,3],contextual=true,maxCandidates=24,correctKnown=false,observedWeight=0,unknownEditPenalty=2.5,knownEditPenalty=7}={}){
+ return createIME([],{counts:validateModel(model),contextual,smoothing,maxCandidates,correctKnown,observedWeight,unknownEditPenalty,knownEditPenalty});
 }
 const protectedPattern=/(?:https?:\/\/|www\.)[^\s<>]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?<![\p{L}\p{N}_])(?:[A-Za-z]+[0-9][A-Za-z0-9_./-]*|[A-Za-z0-9]+_[A-Za-z0-9_]+|[0-9]+(?:[.,:/-][0-9]+)*)(?![\p{L}\p{N}_])/gu;
 export class KiFa{
