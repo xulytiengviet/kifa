@@ -2,6 +2,9 @@ name: KiFa adaptive validation
 on:
   push:
     branches: [experiment/vcor-adaptive]
+  pull_request:
+    branches: [main]
+    paths: ['src/ime.js', 'src/language.js', 'scripts/benchmark-adaptive.mjs', '.github/workflows/adaptive.yml']
   workflow_dispatch:
 permissions:
   contents: read
