@@ -1,2 +1,4 @@
 # KiFa UARF — Long Ngo
 Universal Adaptive Reconstruction Framework. Use shared reference plus exact residual, bounded periodic generator, Base27/KTF1 and reversible CVNSS4.0 only. No claim of reproducing Sloot's undocumented original. No universal fixed-size keys. Run npm run bench:reconstruction; compares hot/cold dictionary costs, raw, gzip, Brotli and preset-dictionary deflate. Exact bytes verified with SHA-256. Converter identity supplied by trusted caller, not independently authenticated by adapter. HMM/General solver remains a separate inference layer: predictions are uncertain, not lossless compression. Future work: content-addressed chunks, entropy-coded residual, model-assisted prediction with exact residual, independent real corpus/video benchmarks.
+
+Mode 5 adds exact per-word residuals, preserving orthographic variants when canonical decoding differs. It does not correct the source text or rely on contextual guessing.
