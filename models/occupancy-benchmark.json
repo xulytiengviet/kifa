@@ -1,0 +1,345 @@
+{
+  "schema": "kifa-occupancy-bench-v1",
+  "dataset": "UCI Occupancy Detection 357",
+  "doi": "10.24432/C5X01N",
+  "license": "CC-BY-4.0",
+  "revision": "ba2b1d7b53a71292ff61b867d3e16f0e539c7eb6",
+  "sha256": {
+    "datatraining.txt": "b2c4d0ce2b9e4e453c476f7125ef31aeec2d1f5c7f5572d0e80de3df6521ab56",
+    "datatest.txt": "1b92c7c1b2838963464fa891a610cf3c5db4becb7189189b29b330107a584c7f",
+    "datatest2.txt": "d026d1bd5aeccd4aff4f3b3710d48e40613bd5fc370db7e61bbdcaa50d985095"
+  },
+  "train": 6514,
+  "validation": 1629,
+  "features": [
+    "Light",
+    "CO2"
+  ],
+  "cuts": [
+    [
+      0,
+      0,
+      123
+    ],
+    [
+      437,
+      447,
+      498
+    ]
+  ],
+  "validationMetrics": {
+    "majority": {
+      "n": 1629,
+      "errors": 588,
+      "errorRate": 0.36095764272559855,
+      "accuracy": 0.6390423572744015,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "brier": null,
+      "confusion": [
+        [
+          1041,
+          0
+        ],
+        [
+          588,
+          0
+        ]
+      ]
+    },
+    "emissionOnly": {
+      "n": 1629,
+      "errors": 17,
+      "errorRate": 0.010435850214855739,
+      "accuracy": 0.9895641497851443,
+      "precision": 0.9982547993019197,
+      "recall": 0.9727891156462585,
+      "f1": 0.9853574504737296,
+      "brier": 0.01032757967180938,
+      "confusion": [
+        [
+          1040,
+          1
+        ],
+        [
+          16,
+          572
+        ]
+      ]
+    },
+    "causal": {
+      "n": 1629,
+      "errors": 15,
+      "errorRate": 0.009208103130755065,
+      "accuracy": 0.990791896869245,
+      "precision": 1,
+      "recall": 0.9744897959183674,
+      "f1": 0.9870801033591732,
+      "brier": 0.00837385268107928,
+      "confusion": [
+        [
+          1041,
+          0
+        ],
+        [
+          15,
+          573
+        ]
+      ]
+    },
+    "map": {
+      "n": 1629,
+      "errors": 14,
+      "errorRate": 0.008594229588704727,
+      "accuracy": 0.9914057704112953,
+      "precision": 0.9982638888888888,
+      "recall": 0.9778911564625851,
+      "f1": 0.9879725085910653,
+      "brier": null,
+      "confusion": [
+        [
+          1040,
+          1
+        ],
+        [
+          13,
+          575
+        ]
+      ]
+    },
+    "posterior": {
+      "n": 1629,
+      "errors": 14,
+      "errorRate": 0.008594229588704727,
+      "accuracy": 0.9914057704112953,
+      "precision": 0.9982638888888888,
+      "recall": 0.9778911564625851,
+      "f1": 0.9879725085910653,
+      "brier": 0.007490531058014188,
+      "confusion": [
+        [
+          1040,
+          1
+        ],
+        [
+          13,
+          575
+        ]
+      ]
+    }
+  },
+  "test": {
+    "datatest.txt": {
+      "majority": {
+        "n": 2665,
+        "errors": 972,
+        "errorRate": 0.3647279549718574,
+        "accuracy": 0.6352720450281426,
+        "precision": null,
+        "recall": 0,
+        "f1": 0,
+        "brier": null,
+        "confusion": [
+          [
+            1693,
+            0
+          ],
+          [
+            972,
+            0
+          ]
+        ]
+      },
+      "emissionOnly": {
+        "n": 2665,
+        "errors": 90,
+        "errorRate": 0.03377110694183865,
+        "accuracy": 0.9662288930581614,
+        "precision": 0.9289883268482491,
+        "recall": 0.9825102880658436,
+        "f1": 0.955,
+        "brier": 0.03106197861987192,
+        "confusion": [
+          [
+            1620,
+            73
+          ],
+          [
+            17,
+            955
+          ]
+        ]
+      },
+      "causal": {
+        "n": 2665,
+        "errors": 92,
+        "errorRate": 0.03452157598499062,
+        "accuracy": 0.9654784240150094,
+        "precision": 0.928849902534113,
+        "recall": 0.9804526748971193,
+        "f1": 0.953953953953954,
+        "brier": 0.034221174197232335,
+        "confusion": [
+          [
+            1620,
+            73
+          ],
+          [
+            19,
+            953
+          ]
+        ]
+      },
+      "map": {
+        "n": 2665,
+        "errors": 90,
+        "errorRate": 0.03377110694183865,
+        "accuracy": 0.9662288930581614,
+        "precision": 0.9289883268482491,
+        "recall": 0.9825102880658436,
+        "f1": 0.955,
+        "brier": null,
+        "confusion": [
+          [
+            1620,
+            73
+          ],
+          [
+            17,
+            955
+          ]
+        ]
+      },
+      "posterior": {
+        "n": 2665,
+        "errors": 90,
+        "errorRate": 0.03377110694183865,
+        "accuracy": 0.9662288930581614,
+        "precision": 0.9289883268482491,
+        "recall": 0.9825102880658436,
+        "f1": 0.955,
+        "brier": 0.032970870857916695,
+        "confusion": [
+          [
+            1620,
+            73
+          ],
+          [
+            17,
+            955
+          ]
+        ]
+      }
+    },
+    "datatest2.txt": {
+      "majority": {
+        "n": 9752,
+        "errors": 2049,
+        "errorRate": 0.21011074651353567,
+        "accuracy": 0.7898892534864643,
+        "precision": null,
+        "recall": 0,
+        "f1": 0,
+        "brier": null,
+        "confusion": [
+          [
+            7703,
+            0
+          ],
+          [
+            2049,
+            0
+          ]
+        ]
+      },
+      "emissionOnly": {
+        "n": 9752,
+        "errors": 550,
+        "errorRate": 0.05639868744872847,
+        "accuracy": 0.9436013125512716,
+        "precision": 0.7890474354030081,
+        "recall": 0.9985358711566618,
+        "f1": 0.8815165876777251,
+        "brier": 0.0505586709567269,
+        "confusion": [
+          [
+            7156,
+            547
+          ],
+          [
+            3,
+            2046
+          ]
+        ]
+      },
+      "causal": {
+        "n": 9752,
+        "errors": 553,
+        "errorRate": 0.056706316652994256,
+        "accuracy": 0.9432936833470057,
+        "precision": 0.7890262751159196,
+        "recall": 0.9965836993655441,
+        "f1": 0.8807418589605348,
+        "brier": 0.05593410057633487,
+        "confusion": [
+          [
+            7157,
+            546
+          ],
+          [
+            7,
+            2042
+          ]
+        ]
+      },
+      "map": {
+        "n": 9752,
+        "errors": 558,
+        "errorRate": 0.057219031993437246,
+        "accuracy": 0.9427809680065627,
+        "precision": 0.7866205305651672,
+        "recall": 0.9985358711566618,
+        "f1": 0.88,
+        "brier": null,
+        "confusion": [
+          [
+            7148,
+            555
+          ],
+          [
+            3,
+            2046
+          ]
+        ]
+      },
+      "posterior": {
+        "n": 9752,
+        "errors": 554,
+        "errorRate": 0.056808859721082856,
+        "accuracy": 0.9431911402789172,
+        "precision": 0.7878321139776665,
+        "recall": 0.9985358711566618,
+        "f1": 0.8807576409814895,
+        "brier": 0.05611456491725817,
+        "confusion": [
+          [
+            7152,
+            551
+          ],
+          [
+            3,
+            2046
+          ]
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "External real-world data, in-project evaluation not third-party assessment; single room, binary labels, not ternary or industrial safety.",
+    "Train chronological 80%, validation remainder, original test files untouched; same observations for all methods; no hyperparameter search.",
+    "MAP and posterior use future samples; causal and emission-only do not. No comparison to published best model."
+  ],
+  "evaluatedCommit": "528a2c648a1f32d127a2709e75dc9d8bed9885c4",
+  "runId": 47751922361
+}
