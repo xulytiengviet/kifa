@@ -30,7 +30,7 @@ const server = createServer(async (request, response) => {
   }
   const path = pathname === "/kifa/" ? "index.html" : pathname.replace(/^\/kifa\//, "");
   const source = pathname === "/checks.js" ? new URL("scripts/browser-checks.js", root) :
-    (pathname.startsWith("/kifa/") && /^(index\.html|web\/(studio\.js|universal-studio\.js|site\.css)|src\/[\w-]+\.js|vendor\/cvnss4-converter\.js|packages\/codec\/index\.js|models\/vcorplus(?:-manifest|-report)?\.json)$/.test(path) ? new URL(path, root) : null);
+    (pathname.startsWith("/kifa/") && /^(index\.html|web\/(studio\.js|universal-studio\.js|site\.css)|src\/[\w-]+\.js|vendor\/cvnss4-converter\.js|packages\/codec\/index\.js|models\/(?:vcorplus(?:-manifest|-report)?|universal-knowledge)\.json)$/.test(path) ? new URL(path, root) : null);
   if (!source || request.method !== "GET") { response.writeHead(404).end(); return; }
   try {
     const data = await readFile(source);

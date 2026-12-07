@@ -57,6 +57,8 @@ jobs:
       - if: matrix.node == 22
         run: npm run test:vcor-release
       - if: matrix.node == 22
+        run: npm run test:universal-release
+      - if: matrix.node == 22
         run: npm run test:browser
   portability:
     runs-on: ${{ matrix.os }}

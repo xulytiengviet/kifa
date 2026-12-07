@@ -72,7 +72,8 @@
     "bench:reconstruction": "node examples/reconstruction-bench.mjs",
     "test:predictive-conformance": "node scripts/conformance-predictive.mjs",
     "test:fuzz-reconstruction": "node scripts/fuzz-reconstruction.mjs",
-    "bench:universal": "node examples/universal-benchmark.mjs"
+    "bench:universal": "node examples/universal-benchmark.mjs",
+    "test:universal-release": "node scripts/check-universal-release.mjs"
   },
   "engines": {
     "node": ">=20"

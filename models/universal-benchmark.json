@@ -1,0 +1,215 @@
+{
+  "schema": "kifa-universal-bench-v1",
+  "seed": 20261207,
+  "rows": [
+    {
+      "scenario": "structured-base27",
+      "trainBytes": 16000,
+      "testBytes": 20000,
+      "legacyBytes": 4093,
+      "universalBytes": 4093,
+      "chosenMagic": "KRF1",
+      "predictive": [
+        {
+          "modelBytes": 18,
+          "frameBytes": 4092
+        },
+        {
+          "modelBytes": 47,
+          "frameBytes": 6285
+        },
+        {
+          "modelBytes": 464,
+          "frameBytes": 5146
+        }
+      ],
+      "knowledgeObjectBytes": 529,
+      "manifestBytes": 303,
+      "fullSharedBytes": 4925,
+      "gzipBytes": 2128,
+      "brotliBytes": 1477,
+      "exact": true
+    },
+    {
+      "scenario": "unseen-random",
+      "trainBytes": 8000,
+      "testBytes": 12000,
+      "legacyBytes": 12073,
+      "universalBytes": 12073,
+      "chosenMagic": "KRF1",
+      "predictive": [
+        {
+          "modelBytes": 18,
+          "frameBytes": 14024
+        },
+        {
+          "modelBytes": 47,
+          "frameBytes": 14485
+        },
+        {
+          "modelBytes": 464,
+          "frameBytes": 14485
+        }
+      ],
+      "knowledgeObjectBytes": 529,
+      "manifestBytes": 303,
+      "fullSharedBytes": 12905,
+      "gzipBytes": 12023,
+      "brotliBytes": 12004,
+      "exact": true
+    },
+    {
+      "scenario": "UCI-occupancy-CSV-test1",
+      "trainBytes": 32768,
+      "testBytes": 32768,
+      "legacyBytes": 32841,
+      "universalBytes": 31397,
+      "chosenMagic": "KUF1",
+      "predictive": [
+        {
+          "modelBytes": 18,
+          "frameBytes": 31401
+        },
+        {
+          "modelBytes": 47,
+          "frameBytes": 31356
+        },
+        {
+          "modelBytes": 464,
+          "frameBytes": 32402
+        }
+      ],
+      "knowledgeObjectBytes": 529,
+      "manifestBytes": 303,
+      "fullSharedBytes": 32229,
+      "gzipBytes": 8591,
+      "brotliBytes": 6437,
+      "exact": true
+    },
+    {
+      "scenario": "UCI-occupancy-CSV-test2",
+      "trainBytes": 32768,
+      "testBytes": 32768,
+      "legacyBytes": 32841,
+      "universalBytes": 31250,
+      "chosenMagic": "KUF1",
+      "predictive": [
+        {
+          "modelBytes": 18,
+          "frameBytes": 31209
+        },
+        {
+          "modelBytes": 47,
+          "frameBytes": 31376
+        },
+        {
+          "modelBytes": 464,
+          "frameBytes": 32488
+        }
+      ],
+      "knowledgeObjectBytes": 529,
+      "manifestBytes": 303,
+      "fullSharedBytes": 32082,
+      "gzipBytes": 8691,
+      "brotliBytes": 6634,
+      "exact": true
+    }
+  ],
+  "snapshots": {
+    "structured-base27": {
+      "root": "3569793a7b72610c938d95472614ec19df25423333c25611ca730584da5aba47",
+      "manifestBase64": "eyJzY2hlbWEiOiJLS1MxIiwidmVyc2lvbiI6MCwicGFyZW50IjpudWxsLCJmaWxlcyI6W1sibW9kZWwwIiwxOCxbIjE2YjYzNTNlYjVhNWZhY2I2YTMwNzFhZjM5MjBmMTZkZTU4YzEyMjY1ZjA5YzIxOTJkZTVmN2NkNDU1NTdkODgiXV0sWyJtb2RlbDEiLDQ3LFsiYjU3MGM0MjZiNjBmMzE0ODlkOTVmNjY5NTE2N2JkNTAwZTRiMjlmYWMyMGMwNTBjMWYzOTI1MTc5MGY2NDM0NyJdXSxbIm1vZGVsMiIsNDY0LFsiMzdjY2JlN2UxYzY5MmNkNDk1MzQ5YTllZDRlMzA2OGUyODBhNGRkOGZhOGM2MTFkZTRjNGExZGYyNjAyN2FkZiJdXV19",
+      "objects": [
+        {
+          "id": "16b6353eb5a5facb6a3071af3920f16de58c12265f09c2192de5f7cd45557d88",
+          "base64": "S1BNMQAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "id": "b570c426b60f31489d95f6695167bd500e4b29fac20c050c1f39251790f64347",
+          "base64": "S1BNMQEBVgFVAVUDZgBNAE0ATQNmAE0ATQBNA2YDhAA+AD4APgOEAD4APgA+A4Q="
+        },
+        {
+          "id": "37ccbe7e1c692cd495349a9ed4e3068e280a4dd8fa8c611de4c4a1df26027adf",
+          "base64": "S1BNMQIBAQECAQABAgECAAAAAAABAgABAQACAQAAAQABAgECAgEBAgIAAgEAAQABAAEAAAEAAgEAAQECAQAAAAECAAAAAgAAAQICAAAAAgIAAgIAAgEBAAEBAQABAAABAAIAAgIBAgICAQICAgAAAQEBAAICAAICAQAAAQICAQIBAQABAQABAQAAAQAAAAICAQAAAAABAAIAAQIAAQIAAQEBAgEAAQECAgAAAQEAAgECAQECAgICAQABAgACAQIBAAACAgIAAQICAQECAQIAAAICAQEAAgABAgABAQICAQAAAQEBAQIAAQECAQACAQABAgECAQACAQECAQEAAQECAgICAAAAAgEBAQACAAEBAQACAgICAgIAAgEBAQACAgAAAgECAQIBAQIAAQEBAQICAAIAAQAAAgIAAAIBAAICAAIBAAEAAAICAQEAAgEBAQABAAEBAQABAAIAAQABAQABAQIBAQICAgACAgABAAABAAICAAIBAAEBAAEAAAAAAgECAgAAAgAAAQABAAACAgAAAAIAAAIAAgACAAECAgACAgAAAQICAAACAgIAAgIAAgECAAEAAgACAAICAgECAgAAAgICAgICAgIAAQICAgACAAA="
+        }
+      ]
+    },
+    "unseen-random": {
+      "root": "3a44e8270eccaf38fccffb4296541fd9d4082a8a58a26ae08dfc80eb35dbee14",
+      "manifestBase64": "eyJzY2hlbWEiOiJLS1MxIiwidmVyc2lvbiI6MCwicGFyZW50IjpudWxsLCJmaWxlcyI6W1sibW9kZWwwIiwxOCxbIjE2YjYzNTNlYjVhNWZhY2I2YTMwNzFhZjM5MjBmMTZkZTU4YzEyMjY1ZjA5YzIxOTJkZTVmN2NkNDU1NTdkODgiXV0sWyJtb2RlbDEiLDQ3LFsiYjU3MGM0MjZiNjBmMzE0ODlkOTVmNjY5NTE2N2JkNTAwZTRiMjlmYWMyMGMwNTBjMWYzOTI1MTc5MGY2NDM0NyJdXSxbIm1vZGVsMiIsNDY0LFsiNTliMzE5YTEzOTRjYTI5YzgzYzk2ZjM0NGI5NjE2NWMwMDI2ZmFiODdmZjY5MDVlZjRjOWU2MWVkM2QyMGZkYyJdXV19",
+      "objects": [
+        {
+          "id": "16b6353eb5a5facb6a3071af3920f16de58c12265f09c2192de5f7cd45557d88",
+          "base64": "S1BNMQAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "id": "b570c426b60f31489d95f6695167bd500e4b29fac20c050c1f39251790f64347",
+          "base64": "S1BNMQEBVgFVAVUDZgBNAE0ATQNmAE0ATQBNA2YDhAA+AD4APgOEAD4APgA+A4Q="
+        },
+        {
+          "id": "59b319a1394ca29c83c96f344b96165c0026fab87ff6905ef4c9e61ed3d20fdc",
+          "base64": "S1BNMQIBAQECAQABAgECAAAAAAABAgABAQACAQAAAQABAgECAgEBAgIAAgEAAQABAAEAAAEAAgEAAQECAQAAAAECAAAAAgAAAQICAAAAAgIAAgIAAgEBAAEBAQABAAABAAIAAgIBAgICAQICAgAAAQEBAAICAAICAQAAAQICAQIBAQABAQABAQAAAQAAAAICAQAAAAABAAIAAQIAAQIAAQEBAgEAAQECAgAAAQEAAgECAQECAgICAQABAgACAQIBAAACAgIAAQICAQECAQIAAAICAQEAAgABAgABAQICAQAAAQEBAQIAAQECAQACAQABAgECAQACAQECAQEAAQECAgICAAAAAgEBAQACAAEBAQACAgICAgIAAgEBAQACAgAAAgECAQIBAQIAAQEBAQICAAIAAQAAAgIAAAIBAAICAAIBAAEAAAICAQEAAgEBAQABAAEBAQABAAIAAQABAQABAQIBAQICAgACAgABAAABAAICAAIBAAEBAAEAAAAAAgECAgAAAgACAgIAAgECAgEAAgAAAAABAAAAAAEBAAECAAAAAAAAAAACAQACAgICAAEBAgIAAAACAgIAAgIAAgIAAQICAgIAAgICAgECAgICAAA="
+        }
+      ]
+    },
+    "UCI-occupancy-CSV-test1": {
+      "root": "56d2fb99056aa5890a3ad4f4abe51224499b9ceb3b5499ce50da406071d52e63",
+      "manifestBase64": "eyJzY2hlbWEiOiJLS1MxIiwidmVyc2lvbiI6MCwicGFyZW50IjpudWxsLCJmaWxlcyI6W1sibW9kZWwwIiwxOCxbIjkyZmFhNjMyZjU4OTVhYjUwOGQ2YzI5NzBkN2I3M2NlNGI4ZGQzZWU3MzQ3ODVmODYzMGU5NTcyYjE2YmQyOWIiXV0sWyJtb2RlbDEiLDQ3LFsiYjU3MGM0MjZiNjBmMzE0ODlkOTVmNjY5NTE2N2JkNTAwZTRiMjlmYWMyMGMwNTBjMWYzOTI1MTc5MGY2NDM0NyJdXSxbIm1vZGVsMiIsNDY0LFsiY2RlYWVmZDBlNmE4MTk1YjJkYTYzOTFkNzk3MWRkZjNmOTgzYTM0YTE3ZjQzMzVkYzY1MDhkMDA5YTE4MDJkNSJdXV19",
+      "objects": [
+        {
+          "id": "92faa632f5895ab508d6c2970d7b73ce4b8dd3ee734785f8630e9572b16bd29b",
+          "base64": "S1BNMQAAAAAAAQIAAAIBAAAA"
+        },
+        {
+          "id": "b570c426b60f31489d95f6695167bd500e4b29fac20c050c1f39251790f64347",
+          "base64": "S1BNMQEBVgFVAVUDZgBNAE0ATQNmAE0ATQBNA2YDhAA+AD4APgOEAD4APgA+A4Q="
+        },
+        {
+          "id": "cdeaefd0e6a8195b2da6391d7971ddf3f983a34a17f4335dc6508d009a1802d5",
+          "base64": "S1BNMQIBAQECAQABAgECAAAAAAABAgABAQACAQAAAQABAgECAgEBAgIAAgEAAQABAAEAAAEAAgEAAQECAQAAAAECAAAAAgAAAQICAAAAAgIAAgIAAgEBAAEBAQABAAABAAIAAgIBAgICAQICAgAAAQEBAAICAAICAQAAAQICAQIBAQABAQABAQAAAQAAAAICAQAAAAABAAIAAQIAAQIAAQEBAgEAAQECAgAAAQEAAgECAQECAgICAQABAgACAQIBAAACAgIAAQICAQECAQIAAAICAQEAAgABAgABAQICAQAAAQEBAQIAAQECAQACAQABAgECAQACAQECAQEAAQECAgICAAAAAgEBAQACAAEBAQACAgICAgIAAgEBAQACAgAAAgECAQIBAQIAAQEBAQICAAIAAQAAAgIAAAIBAAICAAIBAAEAAAICAQEAAgEBAQABAAEBAQABAAIAAQABAQABAQIBAQICAgACAgABAAABAAICAAIBAAEBAAEAAAAAAgECAgAAAgACAQIAAgACAQIBAQIAAAAAAAAAAAIAAgACAAIBAgACAgAAAAAAAgICAgICAAIAAQACAAEAAAECAAACAgICAgACAgIAAgIAAAIBAQA="
+        }
+      ]
+    },
+    "UCI-occupancy-CSV-test2": {
+      "root": "56d2fb99056aa5890a3ad4f4abe51224499b9ceb3b5499ce50da406071d52e63",
+      "manifestBase64": "eyJzY2hlbWEiOiJLS1MxIiwidmVyc2lvbiI6MCwicGFyZW50IjpudWxsLCJmaWxlcyI6W1sibW9kZWwwIiwxOCxbIjkyZmFhNjMyZjU4OTVhYjUwOGQ2YzI5NzBkN2I3M2NlNGI4ZGQzZWU3MzQ3ODVmODYzMGU5NTcyYjE2YmQyOWIiXV0sWyJtb2RlbDEiLDQ3LFsiYjU3MGM0MjZiNjBmMzE0ODlkOTVmNjY5NTE2N2JkNTAwZTRiMjlmYWMyMGMwNTBjMWYzOTI1MTc5MGY2NDM0NyJdXSxbIm1vZGVsMiIsNDY0LFsiY2RlYWVmZDBlNmE4MTk1YjJkYTYzOTFkNzk3MWRkZjNmOTgzYTM0YTE3ZjQzMzVkYzY1MDhkMDA5YTE4MDJkNSJdXV19",
+      "objects": [
+        {
+          "id": "92faa632f5895ab508d6c2970d7b73ce4b8dd3ee734785f8630e9572b16bd29b",
+          "base64": "S1BNMQAAAAAAAQIAAAIBAAAA"
+        },
+        {
+          "id": "b570c426b60f31489d95f6695167bd500e4b29fac20c050c1f39251790f64347",
+          "base64": "S1BNMQEBVgFVAVUDZgBNAE0ATQNmAE0ATQBNA2YDhAA+AD4APgOEAD4APgA+A4Q="
+        },
+        {
+          "id": "cdeaefd0e6a8195b2da6391d7971ddf3f983a34a17f4335dc6508d009a1802d5",
+          "base64": "S1BNMQIBAQECAQABAgECAAAAAAABAgABAQACAQAAAQABAgECAgEBAgIAAgEAAQABAAEAAAEAAgEAAQECAQAAAAECAAAAAgAAAQICAAAAAgIAAgIAAgEBAAEBAQABAAABAAIAAgIBAgICAQICAgAAAQEBAAICAAICAQAAAQICAQIBAQABAQABAQAAAQAAAAICAQAAAAABAAIAAQIAAQIAAQEBAgEAAQECAgAAAQEAAgECAQECAgICAQABAgACAQIBAAACAgIAAQICAQECAQIAAAICAQEAAgABAgABAQICAQAAAQEBAQIAAQECAQACAQABAgECAQACAQECAQEAAQECAgICAAAAAgEBAQACAAEBAQACAgICAgIAAgEBAQACAgAAAgECAQIBAQIAAQEBAQICAAIAAQAAAgIAAAIBAAICAAIBAAEAAAICAQEAAgEBAQABAAEBAQABAAIAAQABAQABAQIBAQICAgACAgABAAABAAICAAIBAAEBAAEAAAAAAgECAgAAAgACAQIAAgACAQIBAQIAAAAAAAAAAAIAAgACAAIBAgACAgAAAAAAAgICAgICAAIAAQACAAEAAAECAAACAgICAgACAgIAAgIAAAIBAQA="
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Controlled synthetic + first 32768 bytes of each original UCI file (pinned external repo from existing CI), not an independent assessor or full dataset.",
+    "Predictive sizes include KRP1 but not KUF1 mapping header; universalBytes includes full chosen frame. FullShared counts all three models and manifest even if not used.",
+    "No executable, converter or transport overhead counted; no actual BitNet/Transformer or video.",
+    "N-gram and neural trained only on train bytes; HMM default engineered. Compare compression not semantics."
+  ],
+  "evaluatedCommit": "4a5458e7f815238d7cd986d76347c6bc952ee494",
+  "runId": 47766120215,
+  "conformance": {
+    "unitTests": 57,
+    "ciJobs": 5,
+    "finiteStateOracle": 160,
+    "cMap": 160,
+    "ktf1Vectors": 300,
+    "predictiveVectors": 120,
+    "ktf1Fuzz": 1000000,
+    "reconstructionFuzz": 10000,
+    "reconstructionFuzzCoverage": {
+      "KRF1": 8544,
+      "KUF1": 756,
+      "KRP1": 700
+    }
+  }
+}

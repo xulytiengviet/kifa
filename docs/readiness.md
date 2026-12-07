@@ -11,3 +11,5 @@ CI run 47751922361: 44/44 tests, 160 JS/Python exhaustive cases, 160 C MAP cases
 0.6 reconstruction evidence: 49/49 tests, 5 CI jobs, 8 controlled exact roundtrips, matching supplied converter SHA-256. No independent KRF1 fuzz or security evaluation, no video reproduction, no Stable claim.
 
 1.0 RC cumulative v0.7 predictive, v0.8 tiny ternary neural classifier, v0.9 in-memory versioned KKS1, 0010 unified exact bytes. C11 transform subset and targeted fuzz added. Stable gates remain closed pending independently verified reports; no claim of 90/100, actual BitNet deployment or production native SDK. 
+
+1.0 RC evidence: CI 47766120215: 57/57, 5/5, 120 predictive C/JS vectors, 10,000 mutated reconstruction frames rejected (KRF1 8544, KUF1 756, KRP1 700); legacy 1M KTF1 fuzz. Published 3 distinct KKS1 roots; browser demo uses pinned root. UCI prefixes improved vs KRF1 but Brotli remains better. No production or independent readiness claim.

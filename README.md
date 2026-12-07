@@ -216,3 +216,6 @@ KKS1 immutable SHA-256 chunks, versioned manifests, delta synchronization and tr
 
 ## KiFa Universal 1.0 RC
 [Unified profile](spec/0010-universal.md): `universalEncode` chooses smallest full KRF1/KUF1 among supplied predictors and raw fallback; `knowledgeOptions` binds shared data to KKS1 snapshot. C11 predictive transform, 120 cross-language vectors and scoped reconstruction fuzz. External BitNet weights/LLM, hardware, independent pentest and external reproduction not complete. Public RC only.
+
+### 1.0 RC published shared models
+[Measured benchmark](models/universal-benchmark.json) includes four snapshot records (three distinct roots), model and manifest costs. [Demo snapshot](models/universal-knowledge.json) is pinned in the browser and verified before use. `npm run test:universal-release` verifies persisted snapshots. CI 47766120215: 57 tests, five jobs, 120 predictive C/JS vectors and 10,000 mutated reconstruction frames rejected. UCI CSV prefixes only; no claim of compression superiority or independent certification.

@@ -6,3 +6,5 @@ Mode 5 adds exact per-word residuals, preserving orthographic variants when cano
 [Measured report](../models/reconstruction-benchmark.json). Mode 4 and 5 both selected on distinct synthetic Vietnamese examples; 8/8 exact. 49/49 tests, 5/5 CI. KRF1 has only targeted malformed-input tests; prior million-case fuzz applies to KTF1, not KRF1. No external review or video validation.
 
 1.0 RC: KRP1/KPM1, KKS1 and KUF1 unify deterministic prediction and knowledge snapshots. See specs 0007–0010. KRF1 remains backward-readable. No actual neural video codec or BitNet runtime integration.
+
+1.0 RC [benchmark and snapshots](../models/universal-benchmark.json), [pinned browser demo snapshot](../models/universal-knowledge.json). Shared model total 529 bytes, manifest 303 bytes. Train/test separated as specified in benchmark. Snapshot hash is integrity and identity, not a signature. Actual Vcorplus/BitNet models not included in these snapshots.
