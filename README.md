@@ -199,3 +199,6 @@ Quality promotion: `npm run gate:quality` checks the report against the actual m
 Native reference: [C11 MAP ABI](native/c/README.md), checked against the Python oracle on Linux. No native package registry release yet.
 
 [Universal real-data benchmark](models/occupancy-benchmark.json): UCI Occupancy Detection (CC BY 4.0), 12,417 original test records. 44 tests, 160 exhaustive JS/Python and C MAP cases, 300 KTF1 vectors, 1M fuzz mutations passed in CI run 47751922361. No general performance or 90/100 claim.
+
+## KiFa 0.6 RC — Universal Adaptive Reconstruction
+[Research profile](docs/reconstruction.md) · [KRF1/KRD1 specification](spec/0006-reconstruction.md). Exact reconstruction with shared fixed blocks, sparse residual, bounded periodic recipe, Base27/KTF1 and reversible CVNSS4.0. Run npm run bench:reconstruction. No claim to reproduce Jan Sloot or exceed information bounds.

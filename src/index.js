@@ -60,3 +60,5 @@ export {packPacket,unpackPacket,packStream,unpackStream} from "./transport.js";
 export {postprocessText} from "./postprocess.js";
 
 export {solveSequence,GENERAL_LIMITS,KifaError} from "./general.js";
+
+export {trainDictionary,cvnssAdapter,reconstructEncode,reconstructDecode,RECONSTRUCTION_LIMITS} from "./reconstruction.js";
