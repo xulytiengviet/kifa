@@ -28,6 +28,8 @@ jobs:
           KIFA_TSC="$RUNNER_TEMP/kifa-types/node_modules/typescript/bin/tsc" npm run test:package -- --types
           KIFA_TSC="$RUNNER_TEMP/kifa-types/node_modules/typescript/bin/tsc" npm run test:language-package -- --types
       - if: matrix.node == 22
+        run: npm run bench:signal
+      - if: matrix.node == 22
         run: npm run bench:ime
       - if: matrix.node == 22
         run: npm run test:vcor-release
