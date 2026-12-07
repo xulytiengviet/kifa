@@ -56,6 +56,7 @@ assert.deepEqual(decodeFrame(frame), recovered);
 console.log(JSON.stringify({
   trainSeed: 20261206, testSeed: 20261207, trainSequences: training.length, testSequences: testing.length,
   observedErrors: testing.reduce((sum, x) => sum + errors(x.clean, x.noisy), 0),
+  hmmOnlyErrors: testing.reduce((sum, x) => sum + errors(x.clean, decode(x.noisy, DEFAULT_MODEL).path), 0),
   results, frameMode: frame[4] ? "huffman" : "raw", frameBytes: frame.length,
   rawFrameBytes: encodeFrame(recovered, { mode: "raw" }).length
 }, null, 2));

@@ -35,9 +35,9 @@ export function tritsToBase27(trits) {
   return chars.join("");
 }
 
-export function recover(observations, model = DEFAULT_MODEL, { method = "viterbi", frameMode = "auto" } = {}) {
+export function recover(observations, model = DEFAULT_MODEL, { method = "viterbi", frameMode = "auto", maxTrits, maxFrameBytes } = {}) {
   const result = decode(observations, model, { method });
-  return { ...result, frame: encodeFrame(result.path, { mode: frameMode }) };
+  return { ...result, frame: encodeFrame(result.path, { mode: frameMode, maxTrits, maxFrameBytes }) };
 }
 
 export function textToSignal(text, { ime = createIME(), ...options } = {}) {
