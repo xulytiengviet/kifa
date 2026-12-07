@@ -152,6 +152,17 @@ Benchmark dùng 24 chuỗi sạch để học N-gram và 32 chuỗi kiểm tra �
 
 Gộp các đường đã khôi phục vào một khung cho **388 byte** ở dạng Huffman và **628 byte** ở dạng thô, tính cả tiêu đề. Các số liệu này mô tả bộ tín hiệu tổng hợp có hạt giống cố định. Chất lượng gõ tiếng Việt trên corpus độc lập và độ chính xác trên dữ liệu cảm biến thực tế chưa được đo. [Mã tái lập benchmark](examples/benchmark.js)
 
+## Xuất bản các bản cập nhật
+
+Mã nguồn nằm trên `main`. GitHub Pages theo dõi thư mục gốc của nhánh `gh-pages` và phục vụ trực tiếp các mô-đun ES. Sau khi chạy kiểm thử trên `main`, đẩy cùng commit tới hai nhánh để trang và CLI cùng phiên bản.
+
+~~~sh
+npm test
+git push origin main main:gh-pages
+~~~
+
+[Kết quả triển khai Pages](https://github.com/xulytiengviet/kifa/actions)
+
 ## Tài liệu tham khảo
 
 - HMM, Viterbi và ước lượng tham số bằng EM. [Jurafsky & Martin, Hidden Markov Models](https://web.stanford.edu/~jurafsky/slp3/A.pdf)

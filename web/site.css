@@ -38,6 +38,10 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .nav nav a:hover, .doc-link:hover, .text-action:hover, .foot a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 .repo { border-left: 1px solid var(--line); padding-left: clamp(.7rem, 2vw, 2rem); }
 .repo span { margin-left: .2em; }
+.out-arrow { display: inline-block; position: relative; width: .7em; height: .7em; vertical-align: .02em; }
+.out-arrow::before, .out-arrow::after { content: ""; position: absolute; right: .04em; top: .04em; }
+.out-arrow::before { width: .45em; height: .45em; border-top: 1.5px solid; border-right: 1.5px solid; }
+.out-arrow::after { width: .75em; border-top: 1.5px solid; transform-origin: right; transform: rotate(-45deg); }
 .hero { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: clamp(28px, 5.6vw, 90px); align-items: center; padding-block: clamp(44px, 5.7vw, 92px); }
 .eyebrow { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.1rem; font-size: .73rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--green); }
 .rule { display: inline-block; width: 23px; height: 2px; background: currentColor; }
