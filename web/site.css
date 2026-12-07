@@ -200,3 +200,7 @@ footer { border-top: 1px solid var(--edge); }
   .paper { padding: .65rem; }
   table { font-size: .78rem; }
 }
+
+.ime-result { border: 1px solid var(--edge); background: white; padding: .75rem; }
+.ime-result output { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media(max-width:540px){.nav nav{justify-content:flex-start;gap:.35rem .8rem;}}

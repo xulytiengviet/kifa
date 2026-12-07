@@ -26,4 +26,6 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/kifa-types" --no-audit --no-fund --ignore-scripts typescript@5.9.3
           KIFA_TSC="$RUNNER_TEMP/kifa-types/node_modules/typescript/bin/tsc" npm run test:package -- --types
       - if: matrix.node == 22
+        run: npm run bench:ime
+      - if: matrix.node == 22
         run: npm run test:browser
