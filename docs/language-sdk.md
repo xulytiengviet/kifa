@@ -1,4 +1,4 @@
-# KiFa Language SDK — Long Ngo · 0.3.0-rc.1
+# KiFa Language SDK — Long Ngo · 0.4.0-rc.1
 MIT code; separate model license. Node 20+ and browser ESM. Typed export `kifa-tdvnh/language` (private local package, not npm registry). Import from clone or local tarball after vendor license review.
 ```js
 import {KiFa,readVerifiedModel} from "kifa-tdvnh/language";

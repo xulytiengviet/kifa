@@ -1,6 +1,6 @@
 # Nghiệm thu bảo mật KiFa
 
-Bản **0.3.0-rc.1 · Bản đánh giá công khai** đã được phép công khai trên GitHub Pages theo quyết định của người quản lý dự án mà chưa có xác nhận pentest độc lập. Đây không phải bản Stable hoặc chứng nhận an toàn. Điều kiện nghiệm thu chính thức vẫn là **100% ca pentest trong phạm vi đã thống nhất đạt**, mỗi ca có bằng chứng và mọi phát hiện đã được khắc phục, kiểm tra lại trên đúng commit. Người phụ trách nghiệm thu xác nhận phạm vi, kết quả và bằng chứng. Tỷ lệ này có mẫu số là số ca đã thống nhất. Kiểm thử tự động của dự án cung cấp bằng chứng kỹ thuật bổ trợ.
+Bản **0.4.0-rc.1 · Bản đánh giá công khai** đã được phép công khai trên GitHub Pages theo quyết định của người quản lý dự án mà chưa có xác nhận pentest độc lập. Đây không phải bản Stable hoặc chứng nhận an toàn. Điều kiện nghiệm thu chính thức vẫn là **100% ca pentest trong phạm vi đã thống nhất đạt**, mỗi ca có bằng chứng và mọi phát hiện đã được khắc phục, kiểm tra lại trên đúng commit. Người phụ trách nghiệm thu xác nhận phạm vi, kết quả và bằng chứng. Tỷ lệ này có mẫu số là số ca đã thống nhất. Kiểm thử tự động của dự án cung cấp bằng chứng kỹ thuật bổ trợ.
 
 | Mã phạm vi tối thiểu | Đối tượng nghiệm thu |
 |---|---|
