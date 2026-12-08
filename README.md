@@ -219,3 +219,13 @@ KKS1 immutable SHA-256 chunks, versioned manifests, delta synchronization and tr
 
 ### 1.0 RC published shared models
 [Measured benchmark](models/universal-benchmark.json) includes four snapshot records (three distinct roots), model and manifest costs. [Demo snapshot](models/universal-knowledge.json) is pinned in the browser and verified before use. `npm run test:universal-release` verifies persisted snapshots. CI 47766120215: 57 tests, five jobs, 120 predictive C/JS vectors and 10,000 mutated reconstruction frames rejected. UCI CSV prefixes only; no claim of compression superiority or independent certification.
+
+## Unified CVNSS4.0 ecosystem — contract v1
+
+CVNSS4.0 là DNA ngôn ngữ; Base27 và Trit là nền tảng toán học; TinyKk là lõi trí tuệ cấu trúc; ViNano là nhà máy huấn luyện và chưng cất mô hình sinh; KiFa là cơ chế suy luận; Vcorplus là nền tảng dữ liệu; KokaKola là hướng phát triển compiler và native execution.
+
+**Vai trò của kho này:** Cơ chế suy luận / probabilistic inference. Sử dụng đồ thị ứng viên, xác suất và chi phí đã khai báo; giữ các mã CVNSS nhập nhằng đến bước xếp hạng. Không bảo đảm tối ưu ngoài lưới đã định nghĩa.
+
+[Hợp đồng máy đọc v1.0.0 (immutable revision)](https://github.com/xulytiengviet/TinyKk/blob/322d3dea0b97df5a0da448cdecf4a9a5ebca7b6c/specs/unified-ecosystem.v1.json) · [Registry hiện hành](https://github.com/xulytiengviet/TinyKk/blob/main/specs/unified-ecosystem.v1.json) · [Verifier](https://github.com/xulytiengviet/TinyKk/blob/main/scripts/verify_unified_ecosystem.py).
+
+Trao đổi nguyên văn CQN/UTF-8 và feature IDs có fingerprint; token IDs, trọng số, model ABI, wire formats và native ABI vẫn độc lập. Các pin và giấy phép hiện hữu giữ nguyên. Hợp đồng kiến trúc không phải bằng chứng CI, huấn luyện, hiệu năng hay tương thích runtime hoàn chỉnh.
